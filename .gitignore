@@ -1,0 +1,19 @@
+# Python / Backend
+backend/__pycache__/
+backend/.venv/
+*.pyc
+
+# Node / Frontend
+node_modules/
+/dist
+/build
+
+# Environnement et Secrets
+.env
+.env.local
+
+# Système et Logs
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
