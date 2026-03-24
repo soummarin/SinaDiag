@@ -1,0 +1,53 @@
+[
+  {
+    "id": "U001",
+    "firstName": "ss",
+    "lastName": "sss",
+    "email": "i.sou@gmail.com",
+    "role": "Etudiant",
+    "password": "souminas"
+  },
+  {
+    "id": "U002",
+    "firstName": "Jane",
+    "lastName": "Doe",
+    "email": "jane.doe@hopital.dz",
+    "role": "Medecin",
+    "password": "password123"
+  },
+  {
+    "id": "U003",
+    "firstName": "inas",
+    "lastName": "soummar",
+    "email": "i.soummar@esi-sba.dz",
+    "role": "Specialiste",
+    "password": "inassoummar"
+  },
+  {
+    "id": "U004",
+    "full_name": "Test User",
+    "firstName": "",
+    "lastName": "",
+    "email": "test@test.com",
+    "role": "Doctor",
+    "password": "password123"
+  },
+  {
+    "id": "U005",
+    "full_name": "inas soummar",
+    "firstName": "",
+    "lastName": "",
+    "email": "inassoummar05@gmail.com",
+    "role": "Doctor",
+    "password": "inassoummar"
+  },
+  {
+    "id": "U006",
+    "full_name": "Test User",
+    "firstName": "",
+    "lastName": "",
+    "email": "test@example.com",
+    "role": "Medecin",
+    "password": "password123"
+  }
+]
