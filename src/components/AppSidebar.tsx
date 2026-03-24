@@ -10,6 +10,8 @@ import {
   Users,
   Settings,
   BrainCircuit,
+  User as UserIcon,
+  LogOut,
 } from "lucide-react";
 import {
   Sidebar,
@@ -25,6 +27,8 @@ import {
 } from "@/components/ui/sidebar";
 import { Link, useLocation } from "react-router-dom";
 import { ModeToggle } from "@/components/mode-toggle";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/context/AuthContext";
 
 const menuItems = [
   {
@@ -67,10 +71,16 @@ const menuItems = [
     url: "/comptes",
     icon: Settings,
   },
+  {
+    title: "Mon Profil",
+    url: "/profile",
+    icon: UserIcon,
+  },
 ];
 
 export function AppSidebar() {
   const location = useLocation();
+  const { logout, user } = useAuth();
 
   return (
     <Sidebar className="border-r border-slate-200 dark:border-slate-700 dark:border-slate-800 dark:bg-slate-900 transition-colors duration-200">
@@ -122,9 +132,13 @@ export function AppSidebar() {
             <FileText className="w-4 h-4 text-medical-600 dark:text-medical-400" />
             <span className="text-sm font-medium text-medical-700 dark:text-medical-300">Version 3.1.2</span>
           </div>
-          <p className="text-xs text-medical-600 dark:text-medical-500">
+          <p className="text-xs text-medical-600 dark:text-medical-500 mb-3">
             Système certifié HAS
           </p>
+          <Button variant="ghost" size="sm" className="w-full justify-start text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30" onClick={logout}>
+            <LogOut className="w-4 h-4 mr-2" />
+            Déconnexion
+          </Button>
         </div>
       </SidebarFooter>
     </Sidebar>
