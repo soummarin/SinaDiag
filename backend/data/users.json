@@ -21,7 +21,9 @@
     "lastName": "soummar",
     "email": "i.soummar@esi-sba.dz",
     "role": "Specialiste",
-    "password": "inassoummar"
+    "password": "123456789",
+    "avatar_url": "http://localhost:8000/avatars/U003.jpg",
+    "two_fa_enabled": true
   },
   {
     "id": "U004",
@@ -39,7 +41,9 @@
     "lastName": "",
     "email": "inassoummar05@gmail.com",
     "role": "Doctor",
-    "password": "inassoummar"
+    "password": "123456789",
+    "avatar_url": "http://localhost:8000/avatars/U005.jpg",
+    "two_fa_enabled": true
   },
   {
     "id": "U006",
@@ -49,5 +53,43 @@
     "email": "test@example.com",
     "role": "Medecin",
     "password": "password123"
+  },
+  {
+    "id": "U007",
+    "full_name": "bb bb",
+    "firstName": "",
+    "lastName": "",
+    "email": "soummarines@gmail.com",
+    "role": "med",
+    "password": "12345678"
+  },
+  {
+    "id": "U008",
+    "full_name": "inas soum",
+    "firstName": "",
+    "lastName": "",
+    "email": "bn.selmaaa@gmail.com",
+    "role": "med",
+    "password": "123456"
+  },
+  {
+    "id": "U009",
+    "full_name": "sarra zer",
+    "firstName": "sarra",
+    "lastName": "zer",
+    "email": "ks.zerguerras@esi-sba.dz",
+    "role": "medecin",
+    "password": "12345678",
+    "two_fa_enabled": true
+  },
+  {
+    "id": "U010",
+    "full_name": "AMINA Fezazi",
+    "firstName": "AMINA",
+    "lastName": "Fezazi",
+    "email": "ak.fezazi@esi-sba.dz",
+    "role": "medecin",
+    "password": "amina123",
+    "avatar_url": "http://localhost:8000/avatars/U010.jpg"
   }
 ]
