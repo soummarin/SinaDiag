@@ -29,7 +29,7 @@ class _HistoryTabState extends ConsumerState<HistoryTab> {
     final records = ref.watch(filteredHistoryProvider);
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         backgroundColor: AppTheme.primary,
         title: _isSearching
@@ -62,8 +62,10 @@ class _HistoryTabState extends ConsumerState<HistoryTab> {
         ],
         automaticallyImplyLeading: false,
       ),
-      body: records.isEmpty
-          ? const Center(
+      body: records.when(
+        data: (list) {
+          if (list.isEmpty) {
+            return const Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -72,12 +74,20 @@ class _HistoryTabState extends ConsumerState<HistoryTab> {
                   Text('Aucune consultation', style: TextStyle(color: AppTheme.textMuted, fontSize: 16)),
                 ],
               ),
-            )
-          : ListView.builder(
+            );
+          }
+          return RefreshIndicator(
+            onRefresh: () async => ref.refresh(historyProvider),
+            child: ListView.builder(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 100),
-              itemCount: records.length,
-              itemBuilder: (context, i) => _HistoryCard(record: records[i], index: i),
+              itemCount: list.length,
+              itemBuilder: (context, i) => _HistoryCard(record: list[i], index: i),
             ),
+          );
+        },
+        loading: () => const Center(child: CircularProgressIndicator(color: AppTheme.primary)),
+        error: (err, _) => Center(child: Text('Erreur: $err', style: const TextStyle(color: AppTheme.error))),
+      ),
     );
   }
 }
@@ -104,7 +114,7 @@ class _HistoryCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppTheme.border),
         boxShadow: AppTheme.cardShadow,
@@ -135,7 +145,7 @@ class _HistoryCard extends StatelessWidget {
                       children: [
                         Text(
                           record.patientName,
-                          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppTheme.textPrimary),
+                          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: Theme.of(context).textTheme.bodyLarge?.color),
                         ),
                         Text(
                           _timeAgo(record.date),
@@ -193,7 +203,7 @@ class _HistoryCard extends StatelessWidget {
                 children: record.symptoms.take(4).map((s) => Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: AppTheme.surface,
+                     color: Theme.of(context).colorScheme.surface,
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(color: AppTheme.border),
                   ),
