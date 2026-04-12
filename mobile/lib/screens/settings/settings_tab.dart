@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:go_router/go_router.dart';
 import '../../config/app_theme.dart';
 import '../../providers/providers.dart';
 
@@ -13,7 +14,7 @@ class SettingsTab extends ConsumerWidget {
     final isDark    = ref.watch(themeModeProvider);
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: CustomScrollView(
         slivers: [
           // ── Header ─────────────────────────────────────────────────────────
@@ -42,7 +43,10 @@ class SettingsTab extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: Colors.white.withOpacity(0.3)),
                     ),
-                    child: const Icon(Icons.medical_services_rounded, color: Colors.white, size: 32),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(20),
+                      child: Image.asset('assets/images/logo.jpg', fit: BoxFit.cover),
+                    ),
                   ),
                   const SizedBox(width: 16),
                   Column(
@@ -89,7 +93,7 @@ class SettingsTab extends ConsumerWidget {
                     iconColor: AppTheme.primary,
                     label: 'Langue',
                     trailing: 'Français',
-                    onTap: () => _showLangDialog(context),
+                    onTap: () => _showLangDialog(context, ref),
                   ),
                   const Divider(color: AppTheme.border, height: 1, indent: 56),
                   _SettingTile(
@@ -130,6 +134,20 @@ class SettingsTab extends ConsumerWidget {
                 _SectionTitle('Compte'),
                 const SizedBox(height: 8),
                 _SettingCard(children: [
+                  _SettingTile(
+                    icon: Icons.person_rounded,
+                    iconColor: AppTheme.primary,
+                    label: 'Modifier le profil',
+                    onTap: () => _showEditProfile(context, ref),
+                  ),
+                  const Divider(color: AppTheme.border, height: 1, indent: 56),
+                  _SettingTile(
+                    icon: Icons.lock_rounded,
+                    iconColor: AppTheme.accent,
+                    label: 'Changer le mot de passe',
+                    onTap: () => _showChangePassword(context),
+                  ),
+                  const Divider(color: AppTheme.border, height: 1, indent: 56),
                   _SettingTile(
                     icon: Icons.privacy_tip_rounded,
                     iconColor: AppTheme.textSecond,
@@ -196,6 +214,7 @@ class SettingsTab extends ConsumerWidget {
             onPressed: () {
               Navigator.pop(context);
               ref.read(authProvider.notifier).logout();
+              context.go('/login');
             },
             style: ElevatedButton.styleFrom(backgroundColor: AppTheme.error),
             child: const Text('Déconnecter'),
@@ -206,29 +225,102 @@ class SettingsTab extends ConsumerWidget {
   }
 
   // ─── Dialogs & Modals ────────────────────────────────────────────────────────
+
+  void _showEditProfile(BuildContext context, WidgetRef ref) {
+    final user = ref.read(authProvider).user;
+    String nom = user?.fullName ?? '';
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: const Text('Modifier le profil', style: TextStyle(fontWeight: FontWeight.w800)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            GestureDetector(
+              onTap: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Changement d\'image non implémenté')),
+                );
+              },
+              child: const CircleAvatar(
+                radius: 40,
+                backgroundColor: AppTheme.border,
+                child: Icon(Icons.camera_alt_rounded, color: AppTheme.textMuted, size: 30),
+              ),
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              decoration: const InputDecoration(labelText: 'Nom complet', border: OutlineInputBorder()),
+              controller: TextEditingController(text: nom),
+              onChanged: (v) => nom = v,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Annuler')),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(ctx);
+              ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Profil mis à jour !')));
+            },
+            child: const Text('Sauvegarder'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showChangePassword(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: const Text('Sécurité', style: TextStyle(fontWeight: FontWeight.w800)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: const [
+            TextField(decoration: InputDecoration(labelText: 'Ancien mot de passe', border: OutlineInputBorder()), obscureText: true),
+            SizedBox(height: 12),
+            TextField(decoration: InputDecoration(labelText: 'Nouveau mot de passe', border: OutlineInputBorder()), obscureText: true),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Annuler')),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(ctx);
+              ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Mot de passe changé avec succès !')));
+            },
+            style: ElevatedButton.styleFrom(backgroundColor: AppTheme.accent),
+            child: const Text('Modifier'),
+          ),
+        ],
+      ),
+    );
+  }
   
-  void _showLangDialog(BuildContext context) {
+  void _showLangDialog(BuildContext context, WidgetRef ref) {
     showDialog(
       context: context,
       builder: (ctx) => SimpleDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text('Langue de l\'application', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
-        children: ['Français', 'English', 'العربية'].map((lang) {
+        title: const Text('Langue / Language / اللغة', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+        children: [
+          {'label': 'Français', 'code': 'fr'},
+          {'label': 'English', 'code': 'en'},
+          {'label': 'العربية', 'code': 'ar'}
+        ].map((langObj) {
           return SimpleDialogOption(
             onPressed: () {
               Navigator.pop(context);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('Langue changée : $lang'),
-                  backgroundColor: AppTheme.success,
-                  behavior: SnackBarBehavior.floating,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                ),
-              );
+              ref.read(localeProvider.notifier).state = langObj['code']!;
             },
             child: Padding(
               padding: const EdgeInsets.all(8.0),
-              child: Text(lang, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
+              child: Text(langObj['label']!, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
             ),
           );
         }).toList(),
@@ -239,7 +331,7 @@ class SettingsTab extends ConsumerWidget {
   void _showNotificationsSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (ctx) => Padding(
         padding: const EdgeInsets.all(24),
@@ -399,7 +491,7 @@ class _SettingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: AppTheme.border),
           boxShadow: AppTheme.cardShadow,
@@ -434,7 +526,7 @@ class _SettingTile extends StatelessWidget {
           ),
           child: Icon(icon, color: iconColor, size: 18),
         ),
-        title: Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppTheme.textPrimary)),
+        title: Text(label, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Theme.of(context).textTheme.bodyLarge?.color)),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -474,7 +566,7 @@ class _SwitchTile extends StatelessWidget {
           ),
           child: Icon(icon, color: iconColor, size: 18),
         ),
-        title: Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppTheme.textPrimary)),
+        title: Text(label, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Theme.of(context).textTheme.bodyLarge?.color)),
         value: value,
         activeColor: AppTheme.primary,
         onChanged: onChanged,

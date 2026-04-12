@@ -40,9 +40,9 @@ class _PatientsTabState extends ConsumerState<PatientsTab> {
     final patientsAsync = ref.watch(filteredPatientsProvider);
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         elevation: 0,
         title: _isSearching
             ? TextField(
@@ -54,16 +54,16 @@ class _PatientsTabState extends ConsumerState<PatientsTab> {
                 ),
                 onChanged: (val) => ref.read(patientSearchProvider.notifier).state = val,
               )
-            : const Text(
-                'Mes Patients',
+            : Text(
+                Tr.get(ref.watch(localeProvider), 'patients'),
                 style: TextStyle(
-                  color: AppTheme.textPrimary,
+                  color: Theme.of(context).textTheme.bodyLarge?.color,
                   fontWeight: FontWeight.w800,
                 ),
               ),
         actions: [
           IconButton(
-            icon: Icon(_isSearching ? Icons.close_rounded : Icons.search_rounded, color: AppTheme.textPrimary),
+            icon: Icon(_isSearching ? Icons.close_rounded : Icons.search_rounded, color: Theme.of(context).iconTheme.color),
             onPressed: () {
               if (_isSearching) {
                 _searchCtrl.clear();
@@ -82,10 +82,10 @@ class _PatientsTabState extends ConsumerState<PatientsTab> {
       body: patientsAsync.when(
         data: (patients) {
           if (patients.isEmpty) {
-            return const Center(
+            return Center(
               child: Text(
-                'Aucun patient trouvé.',
-                style: TextStyle(color: AppTheme.textMuted),
+                Tr.get(ref.watch(localeProvider), 'no_consult'),
+                style: const TextStyle(color: AppTheme.textMuted),
               ),
             );
           }
@@ -126,7 +126,7 @@ class _PatientCard extends StatelessWidget {
     final card = Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppTheme.border),
         boxShadow: AppTheme.cardShadow,
@@ -162,10 +162,10 @@ class _PatientCard extends StatelessWidget {
               children: [
                 Text(
                   patient.fullName,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
-                    color: AppTheme.textPrimary,
+                    color: Theme.of(context).textTheme.bodyLarge?.color,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -252,9 +252,9 @@ class _AddPatientSheetState extends ConsumerState<_AddPatientSheet> {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(24),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surface,
+        borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -263,7 +263,7 @@ class _AddPatientSheetState extends ConsumerState<_AddPatientSheet> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text('Nouveau Patient', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppTheme.textPrimary)),
+              Text('Nouveau Patient', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Theme.of(context).textTheme.bodyLarge?.color)),
               IconButton(icon: const Icon(Icons.close_rounded), onPressed: () => Navigator.pop(context)),
             ],
           ),
