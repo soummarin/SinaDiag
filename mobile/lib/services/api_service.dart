@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
 import '../config/app_config.dart';
 import '../models/models.dart';
 
@@ -105,5 +106,61 @@ class ApiService {
   Future<List<PatientModel>> getPatients({String? token}) async {
     final data = await _get(AppConfig.patients, token: token) as List<dynamic>;
     return data.map((e) => PatientModel.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  // ─── History ─────────────────────────────────────────────────────────────
+
+  Future<List<ConsultationRecord>> getHistory({String? token}) async {
+    final data = await _get(AppConfig.history, token: token) as List<dynamic>;
+    return data.map((e) => ConsultationRecord.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  // ─── Image Scanner (AI & Dataset) ──────────────────────────────────────────
+
+  Future<Map<String, dynamic>> predictImage(XFile imageFile, {String? symptoms, String? token}) async {
+    final uri = Uri.parse('$_base${AppConfig.predictImage}');
+    final request = http.MultipartRequest('POST', uri);
+    
+    if (token != null) {
+      request.headers['Authorization'] = 'Bearer $token';
+    }
+    
+    final bytes = await imageFile.readAsBytes();
+    request.files.add(http.MultipartFile.fromBytes('file', bytes, filename: imageFile.name));
+    if (symptoms != null) {
+      request.fields['symptoms'] = symptoms;
+    }
+    
+    try {
+      final streamedResponse = await request.send().timeout(const Duration(seconds: 30));
+      final response = await http.Response.fromStream(streamedResponse);
+      return _handleResponse(response) as Map<String, dynamic>;
+    } catch (e) {
+      throw ApiException("Erreur lors de l'analyse de l'image. $e");
+    }
+  }
+
+  Future<Map<String, dynamic>> uploadToDataset(XFile imageFile, String label, {String? notes, String? token}) async {
+    final uri = Uri.parse('$_base${AppConfig.datasetUpload}');
+    final request = http.MultipartRequest('POST', uri);
+    
+    if (token != null) {
+      request.headers['Authorization'] = 'Bearer $token';
+    }
+    
+    final bytes = await imageFile.readAsBytes();
+    request.files.add(http.MultipartFile.fromBytes('file', bytes, filename: imageFile.name));
+    request.fields['label'] = label;
+    if (notes != null && notes.isNotEmpty) {
+      request.fields['notes'] = notes;
+    }
+    
+    try {
+      final streamedResponse = await request.send().timeout(const Duration(seconds: 30));
+      final response = await http.Response.fromStream(streamedResponse);
+      return _handleResponse(response) as Map<String, dynamic>;
+    } catch (e) {
+      throw ApiException("Erreur lors de l'upload du dataset. $e");
+    }
   }
 }
