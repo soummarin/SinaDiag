@@ -127,19 +127,10 @@ export function AppSidebar() {
           <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Thème</span>
           <ModeToggle />
         </div>
-        <div className="bg-medical-50 dark:bg-slate-800/50 rounded-lg p-4 border border-medical-100 dark:border-slate-700">
-          <div className="flex items-center space-x-2 mb-2">
-            <FileText className="w-4 h-4 text-medical-600 dark:text-medical-400" />
-            <span className="text-sm font-medium text-medical-700 dark:text-medical-300">Version 3.1.2</span>
-          </div>
-          <p className="text-xs text-medical-600 dark:text-medical-500 mb-3">
-            Système certifié HAS
-          </p>
-          <Button variant="ghost" size="sm" className="w-full justify-start text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30" onClick={logout}>
-            <LogOut className="w-4 h-4 mr-2" />
-            Déconnexion
-          </Button>
-        </div>
+        <Button variant="outline" className="w-full justify-start text-red-500 hover:text-red-600 hover:bg-red-50 border-red-100 dark:border-red-900/30 dark:hover:bg-red-900/20" onClick={logout}>
+          <LogOut className="w-4 h-4 mr-2" />
+          Déconnexion
+        </Button>
       </SidebarFooter>
     </Sidebar>
   );
