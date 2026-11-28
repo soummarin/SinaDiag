@@ -39,7 +39,7 @@ class _HistoryTabState extends ConsumerState<HistoryTab> {
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   hintText: 'Rechercher un patient...',
-                  hintStyle: TextStyle(color: Colors.white.withOpacity(0.6)),
+                  hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                   border: InputBorder.none,
                 ),
                 onChanged: (val) => ref.read(historySearchProvider.notifier).state = val,
@@ -133,7 +133,7 @@ class _HistoryCard extends StatelessWidget {
                     width: 44,
                     height: 44,
                     decoration: BoxDecoration(
-                      color: AppTheme.primary.withOpacity(0.1),
+                      color: AppTheme.primary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(Icons.person_rounded, color: AppTheme.primary, size: 22),
@@ -157,7 +157,7 @@ class _HistoryCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     decoration: BoxDecoration(
-                      color: col.withOpacity(0.1),
+                      color: col.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(

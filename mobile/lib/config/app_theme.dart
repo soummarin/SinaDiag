@@ -46,7 +46,7 @@ class AppTheme {
   // ─── Shadow ──────────────────────────────────────────────────────────────────
   static List<BoxShadow> cardShadow = [
     BoxShadow(
-      color: Colors.black.withOpacity(0.06),
+      color: Colors.black.withValues(alpha: 0.06),
       blurRadius: 20,
       offset: const Offset(0, 4),
     ),
@@ -54,7 +54,7 @@ class AppTheme {
 
   static List<BoxShadow> primaryShadow = [
     BoxShadow(
-      color: primary.withOpacity(0.35),
+      color: primary.withValues(alpha: 0.35),
       blurRadius: 20,
       offset: const Offset(0, 8),
     ),
@@ -70,7 +70,6 @@ class AppTheme {
         primary: primary,
         secondary: accent,
         surface: cardBg,
-        background: background,
         error: error,
       ),
     );
@@ -144,7 +143,7 @@ class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: surface,
-        selectedColor: primary.withOpacity(0.12),
+        selectedColor: primary.withValues(alpha: 0.12),
         secondarySelectedColor: primary,
         labelStyle: GoogleFonts.inter(fontSize: 13, color: textSecond),
         secondaryLabelStyle: GoogleFonts.inter(fontSize: 13, color: primary, fontWeight: FontWeight.w600),
@@ -185,7 +184,6 @@ class AppTheme {
         primary: primary,
         secondary: accent,
         surface: darkCard,
-        background: darkBg,
         error: error,
       ),
     );

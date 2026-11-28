@@ -14,10 +14,12 @@ class HomeTab extends ConsumerWidget {
     final auth     = ref.watch(authProvider);
     final patients = ref.watch(patientsProvider);
     final history  = ref.watch(historyProvider);
+    final stats    = ref.watch(statsProvider);
+    final alerts   = stats.value?.alerts ?? const [];
     final user     = auth.user;
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: CustomScrollView(
         slivers: [
           // ── Header ──────────────────────────────────────────────────────────
@@ -64,7 +66,7 @@ class HomeTab extends ConsumerWidget {
                         onTap: () {
                           showModalBottomSheet(
                             context: context,
-                            backgroundColor: Colors.white,
+                            backgroundColor: Theme.of(context).colorScheme.surface,
                             shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
                             builder: (ctx) => Padding(
                               padding: const EdgeInsets.all(24),
@@ -75,23 +77,34 @@ class HomeTab extends ConsumerWidget {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      const Text('Centre de Notifications', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppTheme.textPrimary)),
+                                      Text('Centre de Notifications', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Theme.of(context).textTheme.bodyLarge?.color)),
                                       IconButton(icon: const Icon(Icons.close_rounded), onPressed: () => Navigator.pop(ctx)),
                                     ],
                                   ),
                                   const SizedBox(height: 16),
-                                  const Center(
-                                    child: Padding(
-                                      padding: EdgeInsets.symmetric(vertical: 32),
-                                      child: Column(
-                                        children: [
-                                          Icon(Icons.notifications_off_rounded, size: 48, color: AppTheme.textMuted),
-                                          SizedBox(height: 16),
-                                          Text('Aucune nouvelle notification', style: TextStyle(color: AppTheme.textMuted, fontSize: 16)),
-                                        ],
+                                  if (alerts.isEmpty)
+                                    const Center(
+                                      child: Padding(
+                                        padding: EdgeInsets.symmetric(vertical: 32),
+                                        child: Column(
+                                          children: [
+                                            Icon(Icons.notifications_off_rounded, size: 48, color: AppTheme.textMuted),
+                                            SizedBox(height: 16),
+                                            Text('Aucune nouvelle notification', style: TextStyle(color: AppTheme.textMuted, fontSize: 16)),
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                  ),
+                                    )
+                                  else
+                                    ...alerts.take(5).map((a) => ListTile(
+                                          contentPadding: EdgeInsets.zero,
+                                          leading: const CircleAvatar(
+                                            backgroundColor: Color(0x1A0284C7),
+                                            child: Icon(Icons.notifications_active_rounded, color: AppTheme.primary, size: 18),
+                                          ),
+                                          title: Text((a['title'] ?? '').toString(), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                                          subtitle: Text((a['desc'] ?? '').toString(), style: const TextStyle(fontSize: 12)),
+                                        )),
                                   const SizedBox(height: 12),
                                 ],
                               ),
@@ -102,7 +115,7 @@ class HomeTab extends ConsumerWidget {
                           width: 48,
                           height: 48,
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.2),
+                            color: Colors.white.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: const Icon(Icons.notifications_outlined, color: Colors.white, size: 22),
@@ -125,7 +138,7 @@ class HomeTab extends ConsumerWidget {
                         const SizedBox(width: 12),
                         _StatChip(
                           icon: Icons.history_edu_rounded,
-                          label: '${history.length}',
+                          label: '${history.value?.length ?? 0}',
                           sub: 'Consultations',
                         ),
                         const SizedBox(width: 12),
@@ -151,21 +164,78 @@ class HomeTab extends ConsumerWidget {
 
                 // ── AI Diagnosis Card ───────────────────────────────────────
                 _AiDiagnosisCard(context: context),
-                const SizedBox(height: 24),
+                const SizedBox(height: 20),
 
-                // ── Section Title ────────────────────────────────────────────
-                const Text(
-                  'Consultations récentes',
+                // ── Modules Cliniques ────────────────────────────────────────
+                Text(
+                  'Modules cliniques',
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.textPrimary,
+                    color: Theme.of(context).textTheme.bodyLarge?.color,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                GridView.count(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: 2.1,
+                  children: [
+                    _QuickModuleCard(
+                      icon: Icons.biotech_rounded,
+                      label: 'Examens',
+                      count: stats.value?.examens ?? 0,
+                      color: AppTheme.primary,
+                      onTap: () => context.push('/examens'),
+                    ),
+                    _QuickModuleCard(
+                      icon: Icons.medication_rounded,
+                      label: 'Ordonnances',
+                      count: stats.value?.ordonnances ?? 0,
+                      color: const Color(0xFF0EA5E9),
+                      onTap: () => context.push('/ordonnances'),
+                    ),
+                    _QuickModuleCard(
+                      icon: Icons.calendar_month_rounded,
+                      label: 'Rendez-vous',
+                      count: stats.value?.rendezvous ?? 0,
+                      color: AppTheme.accent,
+                      onTap: () => context.push('/rendez-vous'),
+                    ),
+                    _QuickModuleCard(
+                      icon: Icons.document_scanner_rounded,
+                      label: 'Scanner IA',
+                      count: null,
+                      color: AppTheme.success,
+                      onTap: () => context.push('/scanner'),
+                    ),
+                    _QuickModuleCard(
+                      icon: Icons.smart_toy_rounded,
+                      label: 'Assistant IA',
+                      count: null,
+                      color: const Color(0xFF6366F1),
+                      onTap: () => context.push('/assistant'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 24),
+
+                // ── Section Title ────────────────────────────────────────────
+                Text(
+                  Tr.get(ref.watch(localeProvider), 'recent_consults'),
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    color: Theme.of(context).textTheme.bodyLarge?.color,
                   ),
                 ),
                 const SizedBox(height: 12),
 
                 // ── Recent consultations ─────────────────────────────────────
-                ...history.take(3).map((c) => _ConsultationCard(record: c)),
+                ...(history.value ?? []).take(3).map((c) => _ConsultationCard(record: c)),
               ]),
             ),
           ),
@@ -190,7 +260,7 @@ class _AiDiagnosisCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(24),
             boxShadow: [
               BoxShadow(
-                color: AppTheme.accent.withOpacity(0.35),
+                color: AppTheme.accent.withValues(alpha: 0.35),
                 blurRadius: 24,
                 offset: const Offset(0, 8),
               ),
@@ -206,7 +276,7 @@ class _AiDiagnosisCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.2),
+                        color: Colors.white.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: const Text(
@@ -268,9 +338,9 @@ class _StatChip extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.15),
+          color: Colors.white.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: Colors.white.withOpacity(0.3)),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
         ),
         child: Row(
           children: [
@@ -306,7 +376,7 @@ class _ConsultationCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppTheme.border),
         boxShadow: AppTheme.cardShadow,
@@ -317,7 +387,7 @@ class _ConsultationCard extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: AppTheme.primary.withOpacity(0.1),
+              color: AppTheme.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(Icons.person_rounded, color: AppTheme.primary, size: 22),
@@ -341,7 +411,7 @@ class _ConsultationCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: confColor.withOpacity(0.12),
+                  color: confColor.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -358,6 +428,70 @@ class _ConsultationCard extends StatelessWidget {
     return GestureDetector(
       onTap: () => context.push('/consultation/${record.id}'),
       child: card,
+    );
+  }
+}
+
+class _QuickModuleCard extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final int? count;
+  final Color color;
+  final VoidCallback onTap;
+
+  const _QuickModuleCard({
+    required this.icon,
+    required this.label,
+    this.count,
+    required this.color,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppTheme.border),
+          boxShadow: AppTheme.cardShadow,
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(icon, color: color, size: 20),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (count != null)
+                    Text(
+                      '$count élément${count! > 1 ? 's' : ''}',
+                      style: const TextStyle(color: AppTheme.textMuted, fontSize: 11),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
