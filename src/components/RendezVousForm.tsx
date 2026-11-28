@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,71 +8,174 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { format } from "date-fns";
+import { format, isValid, parseISO } from "date-fns";
 import { fr } from "date-fns/locale";
 import { CalendarIcon, Clock, User } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
+import type { Patient, RendezVous } from "@/types/medical";
+
+export type RendezVousFormPayload = Omit<RendezVous, "id" | "doctor_id" | "created_at" | "updated_at">;
 
 interface RendezVousFormProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (rdvData: any) => void;
-  editingRdv?: any;
+  onSubmit: (rdvData: RendezVousFormPayload) => void | Promise<void>;
+  editingRdv?: RendezVous | null;
+  patients?: Patient[];
+  initialPatient?: Patient | null;
+  initialDate?: Date;
+  defaultMedecin?: string;
 }
 
-const RendezVousForm = ({ isOpen, onClose, onSubmit, editingRdv }: RendezVousFormProps) => {
-  const [formData, setFormData] = useState({
-    patient: editingRdv?.patient || "",
-    patientId: editingRdv?.patientId || "",
-    type: editingRdv?.type || "",
-    date: editingRdv?.date ? new Date(editingRdv.date) : undefined,
-    heure: editingRdv?.heure || "",
-    duree: editingRdv?.duree || "30 min",
-    medecin: editingRdv?.medecin || "",
-    cabinet: editingRdv?.cabinet || "",
-    motif: editingRdv?.motif || "",
-    telephone: editingRdv?.telephone || "",
-    email: editingRdv?.email || "",
-    notes: editingRdv?.notes || "",
-    statut: editingRdv?.statut || "Programmé"
-  });
+const typeOptions = [
+  "Consultation générale",
+  "Bilan de santé",
+  "Consultation urgente",
+  "Suivi spécialisé",
+  "Consultation préventive",
+];
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onSubmit({
-      ...formData,
-      date: formData.date ? format(formData.date, "yyyy-MM-dd") : "",
-      id: editingRdv?.id || `RDV${String(Math.floor(Math.random() * 1000)).padStart(3, '0')}`
-    });
-    onClose();
+const cabinetOptions = ["Cabinet 1", "Cabinet 2", "Cabinet 3", "Salle d'urgence"];
+
+const heureOptions = [
+  "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30",
+  "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30",
+];
+
+function parseDate(value?: string, fallback?: Date): Date {
+  if (!value) return fallback || new Date();
+  const parsed = parseISO(value);
+  return isValid(parsed) ? parsed : fallback || new Date();
+}
+
+const RendezVousForm = ({
+  isOpen,
+  onClose,
+  onSubmit,
+  editingRdv,
+  patients = [],
+  initialPatient,
+  initialDate,
+  defaultMedecin = "",
+}: RendezVousFormProps) => {
+  const [formData, setFormData] = useState({
+    patient: "",
+    patientId: "",
+    type: "Consultation générale",
+    date: initialDate || new Date(),
+    heure: "09:00",
+    duree: "30 min",
+    medecin: defaultMedecin,
+    cabinet: "Cabinet 1",
+    motif: "",
+    telephone: "",
+    email: "",
+    notes: "",
+    statut: "Programmé",
+  });
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (editingRdv) {
+      setFormData({
+        patient: editingRdv.patient || "",
+        patientId: editingRdv.patientId || "",
+        type: editingRdv.type || "Consultation générale",
+        date: parseDate(editingRdv.date, initialDate),
+        heure: editingRdv.heure || "09:00",
+        duree: editingRdv.duree || "30 min",
+        medecin: editingRdv.medecin || defaultMedecin,
+        cabinet: editingRdv.cabinet || "Cabinet 1",
+        motif: editingRdv.motif || "",
+        telephone: editingRdv.telephone || "",
+        email: editingRdv.email || "",
+        notes: editingRdv.notes || "",
+        statut: editingRdv.statut || "Programmé",
+      });
+    } else if (initialPatient) {
+      const fullName = `${initialPatient.prenom ? `${initialPatient.prenom} ` : ""}${initialPatient.nom}`.trim();
+      setFormData({
+        patient: fullName,
+        patientId: initialPatient.id,
+        type: "Consultation générale",
+        date: initialDate || new Date(),
+        heure: "09:00",
+        duree: "30 min",
+        medecin: defaultMedecin,
+        cabinet: "Cabinet 1",
+        motif: "",
+        telephone: initialPatient.telephone || "",
+        email: initialPatient.email || "",
+        notes: "",
+        statut: "Programmé",
+      });
+    } else {
+      setFormData({
+        patient: "",
+        patientId: "",
+        type: "Consultation générale",
+        date: initialDate || new Date(),
+        heure: "09:00",
+        duree: "30 min",
+        medecin: defaultMedecin,
+        cabinet: "Cabinet 1",
+        motif: "",
+        telephone: "",
+        email: "",
+        notes: "",
+        statut: "Programmé",
+      });
+    }
+  }, [editingRdv, isOpen, initialPatient, initialDate, defaultMedecin]);
+
+  const handlePatientSelect = (patientId: string) => {
+    const found = patients.find((p) => p.id === patientId);
+    if (found) {
+      const fullName = `${found.prenom ? `${found.prenom} ` : ""}${found.nom}`.trim();
+      setFormData((prev) => ({
+        ...prev,
+        patientId: found.id,
+        patient: fullName,
+        telephone: found.telephone || prev.telephone,
+        email: found.email || prev.email,
+      }));
+    }
   };
 
-  const typeOptions = [
-    "Consultation générale",
-    "Bilan de santé", 
-    "Consultation urgente",
-    "Suivi spécialisé",
-    "Consultation préventive"
-  ];
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.type || !formData.heure) {
+      toast.error("Veuillez sélectionner le type et l'heure du rendez-vous.");
+      return;
+    }
+    if (!formData.medecin.trim()) {
+      toast.error("Le nom du médecin est requis.");
+      return;
+    }
 
-  const medecinOptions = [
-    "Dr. Hassan Alami",
-    "Dr. Fatima Zarrouk", 
-    "Dr. Said Benjelloun",
-    "Dr. Rachid Tahiri"
-  ];
-
-  const cabinetOptions = [
-    "Cabinet 1",
-    "Cabinet 2",
-    "Cabinet 3",
-    "Salle d'urgence"
-  ];
-
-  const heureOptions = [
-    "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30",
-    "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30"
-  ];
+    setSubmitting(true);
+    try {
+      await onSubmit({
+        patient: formData.patient.trim(),
+        patientId: formData.patientId.trim(),
+        type: formData.type,
+        date: format(formData.date, "yyyy-MM-dd"),
+        heure: formData.heure,
+        duree: formData.duree,
+        medecin: formData.medecin.trim(),
+        cabinet: formData.cabinet,
+        motif: formData.motif.trim(),
+        telephone: formData.telephone.trim(),
+        email: formData.email.trim(),
+        notes: formData.notes.trim(),
+        statut: formData.statut,
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -86,7 +188,6 @@ const RendezVousForm = ({ isOpen, onClose, onSubmit, editingRdv }: RendezVousFor
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Informations Patient */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
@@ -95,46 +196,64 @@ const RendezVousForm = ({ isOpen, onClose, onSubmit, editingRdv }: RendezVousFor
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              {patients.length > 0 && (
                 <div>
-                  <Label htmlFor="patient">Patient *</Label>
+                  <Label>Sélectionner un patient existant</Label>
+                  <Select value={formData.patientId} onValueChange={handlePatientSelect}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Choisir dans la liste des patients..." />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white dark:bg-slate-900 border shadow-lg z-50">
+                      {patients.map((p) => (
+                        <SelectItem key={p.id} value={p.id}>
+                          {p.prenom ? `${p.prenom} ${p.nom}` : p.nom} ({p.id})
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="rdv-patient">Patient *</Label>
                   <Input
-                    id="patient"
+                    id="rdv-patient"
                     value={formData.patient}
-                    onChange={(e) => setFormData({...formData, patient: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, patient: e.target.value })}
                     placeholder="Nom complet du patient"
                     required
                   />
                 </div>
                 <div>
-                  <Label htmlFor="patientId">ID Patient *</Label>
+                  <Label htmlFor="rdv-patientId">ID Patient (optionnel)</Label>
                   <Input
-                    id="patientId"
+                    id="rdv-patientId"
                     value={formData.patientId}
-                    onChange={(e) => setFormData({...formData, patientId: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, patientId: e.target.value })}
                     placeholder="P001"
-                    required
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="telephone">Téléphone</Label>
+                  <Label htmlFor="rdv-tel">Téléphone</Label>
                   <Input
-                    id="telephone"
+                    id="rdv-tel"
+                    type="tel"
                     value={formData.telephone}
-                    onChange={(e) => setFormData({...formData, telephone: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, telephone: e.target.value })}
                     placeholder="0612345678"
                   />
                 </div>
                 <div>
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="rdv-email">Email</Label>
                   <Input
-                    id="email"
+                    id="rdv-email"
                     type="email"
                     value={formData.email}
-                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="patient@email.com"
                   />
                 </div>
@@ -142,7 +261,6 @@ const RendezVousForm = ({ isOpen, onClose, onSubmit, editingRdv }: RendezVousFor
             </CardContent>
           </Card>
 
-          {/* Détails du Rendez-vous */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
@@ -152,11 +270,8 @@ const RendezVousForm = ({ isOpen, onClose, onSubmit, editingRdv }: RendezVousFor
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="type">Type de consultation *</Label>
-                <Select 
-                  value={formData.type} 
-                  onValueChange={(value) => setFormData({...formData, type: value})}
-                >
+                <Label>Type de consultation *</Label>
+                <Select value={formData.type} onValueChange={(value) => setFormData({ ...formData, type: value })}>
                   <SelectTrigger>
                     <SelectValue placeholder="Sélectionner le type" />
                   </SelectTrigger>
@@ -170,39 +285,29 @@ const RendezVousForm = ({ isOpen, onClose, onSubmit, editingRdv }: RendezVousFor
                 </Select>
               </div>
 
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <Label>Date *</Label>
                   <Popover>
                     <PopoverTrigger asChild>
-                      <Button
-                        variant="outline"
-                        className={cn(
-                          "w-full justify-start text-left font-normal",
-                          !formData.date && "text-muted-foreground"
-                        )}
-                      >
+                      <Button type="button" variant="outline" className="w-full justify-start text-left font-normal">
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {formData.date ? format(formData.date, "PPP", { locale: fr }) : "Sélectionner"}
+                        {format(formData.date, "dd/MM/yyyy", { locale: fr })}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0 bg-white dark:bg-slate-900 border shadow-lg z-50">
                       <Calendar
                         mode="single"
                         selected={formData.date}
-                        onSelect={(date) => setFormData({...formData, date})}
+                        onSelect={(date) => setFormData({ ...formData, date: date || new Date() })}
                         initialFocus
-                        className="pointer-events-auto"
                       />
                     </PopoverContent>
                   </Popover>
                 </div>
                 <div>
-                  <Label htmlFor="heure">Heure *</Label>
-                  <Select 
-                    value={formData.heure} 
-                    onValueChange={(value) => setFormData({...formData, heure: value})}
-                  >
+                  <Label>Heure *</Label>
+                  <Select value={formData.heure} onValueChange={(value) => setFormData({ ...formData, heure: value })}>
                     <SelectTrigger>
                       <SelectValue placeholder="Heure" />
                     </SelectTrigger>
@@ -216,11 +321,8 @@ const RendezVousForm = ({ isOpen, onClose, onSubmit, editingRdv }: RendezVousFor
                   </Select>
                 </div>
                 <div>
-                  <Label htmlFor="duree">Durée</Label>
-                  <Select 
-                    value={formData.duree} 
-                    onValueChange={(value) => setFormData({...formData, duree: value})}
-                  >
+                  <Label>Durée</Label>
+                  <Select value={formData.duree} onValueChange={(value) => setFormData({ ...formData, duree: value })}>
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
@@ -234,31 +336,20 @@ const RendezVousForm = ({ isOpen, onClose, onSubmit, editingRdv }: RendezVousFor
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="medecin">Médecin *</Label>
-                  <Select 
-                    value={formData.medecin} 
-                    onValueChange={(value) => setFormData({...formData, medecin: value})}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Sélectionner le médecin" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-white dark:bg-slate-900 border shadow-lg z-50">
-                      {medecinOptions.map((medecin) => (
-                        <SelectItem key={medecin} value={medecin}>
-                          {medecin}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <Label htmlFor="rdv-medecin">Médecin *</Label>
+                  <Input
+                    id="rdv-medecin"
+                    value={formData.medecin}
+                    onChange={(e) => setFormData({ ...formData, medecin: e.target.value })}
+                    placeholder="Dr. ..."
+                    required
+                  />
                 </div>
                 <div>
-                  <Label htmlFor="cabinet">Cabinet</Label>
-                  <Select 
-                    value={formData.cabinet} 
-                    onValueChange={(value) => setFormData({...formData, cabinet: value})}
-                  >
+                  <Label>Cabinet</Label>
+                  <Select value={formData.cabinet} onValueChange={(value) => setFormData({ ...formData, cabinet: value })}>
                     <SelectTrigger>
                       <SelectValue placeholder="Sélectionner le cabinet" />
                     </SelectTrigger>
@@ -274,11 +365,8 @@ const RendezVousForm = ({ isOpen, onClose, onSubmit, editingRdv }: RendezVousFor
               </div>
 
               <div>
-                <Label htmlFor="statut">Statut</Label>
-                <Select 
-                  value={formData.statut} 
-                  onValueChange={(value) => setFormData({...formData, statut: value})}
-                >
+                <Label>Statut</Label>
+                <Select value={formData.statut} onValueChange={(value) => setFormData({ ...formData, statut: value })}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -294,7 +382,6 @@ const RendezVousForm = ({ isOpen, onClose, onSubmit, editingRdv }: RendezVousFor
             </CardContent>
           </Card>
 
-          {/* Motif et Notes */}
           <Card>
             <CardHeader>
               <CardTitle>Motif et Notes</CardTitle>
@@ -305,7 +392,7 @@ const RendezVousForm = ({ isOpen, onClose, onSubmit, editingRdv }: RendezVousFor
                 <Textarea
                   id="motif"
                   value={formData.motif}
-                  onChange={(e) => setFormData({...formData, motif: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, motif: e.target.value })}
                   placeholder="Raison de la consultation..."
                   rows={2}
                   required
@@ -316,7 +403,7 @@ const RendezVousForm = ({ isOpen, onClose, onSubmit, editingRdv }: RendezVousFor
                 <Textarea
                   id="notes"
                   value={formData.notes}
-                  onChange={(e) => setFormData({...formData, notes: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                   placeholder="Informations complémentaires..."
                   rows={2}
                 />
@@ -328,8 +415,8 @@ const RendezVousForm = ({ isOpen, onClose, onSubmit, editingRdv }: RendezVousFor
             <Button type="button" variant="outline" onClick={onClose}>
               Annuler
             </Button>
-            <Button type="submit" className="medical-gradient">
-              {editingRdv ? "Modifier" : "Créer"} le RDV
+            <Button type="submit" className="medical-gradient" disabled={submitting}>
+              {submitting ? "Enregistrement..." : editingRdv ? "Modifier le RDV" : "Créer le RDV"}
             </Button>
           </div>
         </form>

@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,62 +8,134 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent } from "@/components/ui/card";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { format } from "date-fns";
+import { format, isValid, parseISO } from "date-fns";
 import { fr } from "date-fns/locale";
 import { CalendarIcon, Stethoscope } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
+import type { Examen, Patient } from "@/types/medical";
+
+export type ExamenFormPayload = Omit<Examen, "id" | "doctor_id" | "created_at" | "updated_at">;
 
 interface ExamenFormProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (examenData: any) => void;
-  editingExamen?: any;
+  onSubmit: (examenData: ExamenFormPayload) => void | Promise<void>;
+  editingExamen?: Examen | null;
+  patients?: Patient[];
+  defaultMedecin?: string;
 }
 
-const ExamenForm = ({ isOpen, onClose, onSubmit, editingExamen }: ExamenFormProps) => {
+const typeOptions = [
+  { value: "clinique", label: "Clinique" },
+  { value: "paraclinique", label: "Paraclinique" },
+  { value: "orientation", label: "Orientation" },
+  { value: "evacuation", label: "Évacuation" },
+];
+
+const categorieOptions: Record<string, string[]> = {
+  clinique: ["Consultation générale", "Consultation spécialisée", "Bilan de santé"],
+  paraclinique: ["Analyse sanguine", "Radiographie", "ECG", "Échographie"],
+  orientation: ["Spécialiste cardiologue", "Spécialiste neurologue", "Spécialiste endocrinologue"],
+  evacuation: ["Urgence hospitalière", "Transfert spécialisé"],
+};
+
+function parseDate(value?: string): Date {
+  if (!value) return new Date();
+  const parsed = parseISO(value);
+  return isValid(parsed) ? parsed : new Date();
+}
+
+const ExamenForm = ({
+  isOpen,
+  onClose,
+  onSubmit,
+  editingExamen,
+  patients = [],
+  defaultMedecin = "",
+}: ExamenFormProps) => {
   const [formData, setFormData] = useState({
-    patient: editingExamen?.patient || "",
-    patientId: editingExamen?.patientId || "",
-    type: editingExamen?.type || "",
-    categorie: editingExamen?.categorie || "",
-    date: editingExamen?.date ? new Date(editingExamen.date) : undefined,
-    medecin: editingExamen?.medecin || "",
-    diagnostic: editingExamen?.diagnostic || "",
-    orientation: editingExamen?.orientation || "",
-    urgence: editingExamen?.urgence || "Normal",
-    statut: editingExamen?.statut || "En attente"
+    patient: "",
+    patientId: "",
+    type: "",
+    categorie: "",
+    date: new Date() as Date | undefined,
+    medecin: defaultMedecin,
+    diagnostic: "",
+    orientation: "",
+    urgence: "Normal",
+    statut: "En attente",
   });
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    if (editingExamen) {
+      setFormData({
+        patient: editingExamen.patient || "",
+        patientId: editingExamen.patientId || "",
+        type: editingExamen.type || "",
+        categorie: editingExamen.categorie || "",
+        date: parseDate(editingExamen.date),
+        medecin: editingExamen.medecin || defaultMedecin,
+        diagnostic: editingExamen.diagnostic || "",
+        orientation: editingExamen.orientation || "",
+        urgence: editingExamen.urgence || "Normal",
+        statut: editingExamen.statut || "En attente",
+      });
+    } else {
+      setFormData({
+        patient: "",
+        patientId: "",
+        type: "",
+        categorie: "",
+        date: new Date(),
+        medecin: defaultMedecin,
+        diagnostic: "",
+        orientation: "",
+        urgence: "Normal",
+        statut: "En attente",
+      });
+    }
+  }, [editingExamen, isOpen, defaultMedecin]);
+
+  const handlePatientSelect = (patientId: string) => {
+    const found = patients.find((p) => p.id === patientId);
+    if (found) {
+      const fullName = `${found.prenom ? `${found.prenom} ` : ""}${found.nom}`.trim();
+      setFormData((prev) => ({ ...prev, patientId: found.id, patient: fullName }));
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    onSubmit({
-      ...formData,
-      date: formData.date ? format(formData.date, "yyyy-MM-dd") : "",
-      id: editingExamen?.id || `EX${String(Math.floor(Math.random() * 1000)).padStart(3, '0')}`
-    });
-    onClose();
+    if (!formData.type || !formData.categorie) {
+      toast.error("Veuillez sélectionner le type et la catégorie de l'examen.");
+      return;
+    }
+    if (!formData.medecin.trim()) {
+      toast.error("Le nom du médecin est requis.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      await onSubmit({
+        patient: formData.patient.trim(),
+        patientId: formData.patientId.trim(),
+        type: formData.type,
+        categorie: formData.categorie,
+        date: formData.date ? format(formData.date, "yyyy-MM-dd") : format(new Date(), "yyyy-MM-dd"),
+        medecin: formData.medecin.trim(),
+        diagnostic: formData.diagnostic.trim(),
+        orientation: formData.orientation.trim(),
+        urgence: formData.urgence,
+        statut: formData.statut,
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
-
-  const typeOptions = [
-    { value: "clinique", label: "Clinique" },
-    { value: "paraclinique", label: "Paraclinique" },
-    { value: "orientation", label: "Orientation" },
-    { value: "evacuation", label: "Évacuation" }
-  ];
-
-  const categorieOptions = {
-    clinique: ["Consultation générale", "Consultation spécialisée", "Bilan de santé"],
-    paraclinique: ["Analyse sanguine", "Radiographie", "ECG", "Échographie"],
-    orientation: ["Spécialiste cardiologue", "Spécialiste neurologue", "Spécialiste endocrinologue"],
-    evacuation: ["Urgence hospitalière", "Transfert spécialisé"]
-  };
-
-  const medecinOptions = [
-    "Dr. Hassan Alami",
-    "Dr. Fatima Zarrouk", 
-    "Dr. Said Benjelloun",
-    "Dr. Rachid Tahiri"
-  ];
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -79,37 +150,52 @@ const ExamenForm = ({ isOpen, onClose, onSubmit, editingExamen }: ExamenFormProp
         <form onSubmit={handleSubmit} className="space-y-6">
           <Card>
             <CardContent className="p-6 space-y-4">
-              {/* Patient */}
-              <div className="grid grid-cols-2 gap-4">
+              {patients.length > 0 && (
                 <div>
-                  <Label htmlFor="patient">Patient *</Label>
+                  <Label>Sélectionner un patient existant</Label>
+                  <Select value={formData.patientId} onValueChange={handlePatientSelect}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Choisir dans la liste des patients..." />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white dark:bg-slate-900 border shadow-lg z-50">
+                      {patients.map((p) => (
+                        <SelectItem key={p.id} value={p.id}>
+                          {p.prenom ? `${p.prenom} ${p.nom}` : p.nom} ({p.id})
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="examen-patient">Patient *</Label>
                   <Input
-                    id="patient"
+                    id="examen-patient"
                     value={formData.patient}
-                    onChange={(e) => setFormData({...formData, patient: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, patient: e.target.value })}
                     placeholder="Nom complet du patient"
                     required
                   />
                 </div>
                 <div>
-                  <Label htmlFor="patientId">ID Patient *</Label>
+                  <Label htmlFor="examen-patientId">ID Patient (optionnel)</Label>
                   <Input
-                    id="patientId"
+                    id="examen-patientId"
                     value={formData.patientId}
-                    onChange={(e) => setFormData({...formData, patientId: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, patientId: e.target.value })}
                     placeholder="P001"
-                    required
                   />
                 </div>
               </div>
 
-              {/* Type et Catégorie */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="type">Type d'examen *</Label>
-                  <Select 
-                    value={formData.type} 
-                    onValueChange={(value) => setFormData({...formData, type: value, categorie: ""})}
+                  <Label>Type d'examen *</Label>
+                  <Select
+                    value={formData.type}
+                    onValueChange={(value) => setFormData({ ...formData, type: value, categorie: "" })}
                   >
                     <SelectTrigger>
                       <SelectValue placeholder="Sélectionner le type" />
@@ -124,33 +210,34 @@ const ExamenForm = ({ isOpen, onClose, onSubmit, editingExamen }: ExamenFormProp
                   </Select>
                 </div>
                 <div>
-                  <Label htmlFor="categorie">Catégorie *</Label>
-                  <Select 
-                    value={formData.categorie} 
-                    onValueChange={(value) => setFormData({...formData, categorie: value})}
+                  <Label>Catégorie *</Label>
+                  <Select
+                    value={formData.categorie}
+                    onValueChange={(value) => setFormData({ ...formData, categorie: value })}
                     disabled={!formData.type}
                   >
                     <SelectTrigger>
                       <SelectValue placeholder="Sélectionner la catégorie" />
                     </SelectTrigger>
                     <SelectContent className="bg-white dark:bg-slate-900 border shadow-lg z-50">
-                      {formData.type && categorieOptions[formData.type as keyof typeof categorieOptions]?.map((option) => (
-                        <SelectItem key={option} value={option}>
-                          {option}
-                        </SelectItem>
-                      ))}
+                      {formData.type &&
+                        categorieOptions[formData.type]?.map((option) => (
+                          <SelectItem key={option} value={option}>
+                            {option}
+                          </SelectItem>
+                        ))}
                     </SelectContent>
                   </Select>
                 </div>
               </div>
 
-              {/* Date et Médecin */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <Label>Date d'examen *</Label>
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button
+                        type="button"
                         variant="outline"
                         className={cn(
                           "w-full justify-start text-left font-normal",
@@ -165,41 +252,28 @@ const ExamenForm = ({ isOpen, onClose, onSubmit, editingExamen }: ExamenFormProp
                       <Calendar
                         mode="single"
                         selected={formData.date}
-                        onSelect={(date) => setFormData({...formData, date})}
+                        onSelect={(date) => setFormData({ ...formData, date })}
                         initialFocus
-                        className="pointer-events-auto"
                       />
                     </PopoverContent>
                   </Popover>
                 </div>
                 <div>
-                  <Label htmlFor="medecin">Médecin *</Label>
-                  <Select 
-                    value={formData.medecin} 
-                    onValueChange={(value) => setFormData({...formData, medecin: value})}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Sélectionner le médecin" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-white dark:bg-slate-900 border shadow-lg z-50">
-                      {medecinOptions.map((medecin) => (
-                        <SelectItem key={medecin} value={medecin}>
-                          {medecin}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <Label htmlFor="examen-medecin">Médecin *</Label>
+                  <Input
+                    id="examen-medecin"
+                    value={formData.medecin}
+                    onChange={(e) => setFormData({ ...formData, medecin: e.target.value })}
+                    placeholder="Dr. ..."
+                    required
+                  />
                 </div>
               </div>
 
-              {/* Urgence et Statut */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="urgence">Niveau d'urgence</Label>
-                  <Select 
-                    value={formData.urgence} 
-                    onValueChange={(value) => setFormData({...formData, urgence: value})}
-                  >
+                  <Label>Niveau d'urgence</Label>
+                  <Select value={formData.urgence} onValueChange={(value) => setFormData({ ...formData, urgence: value })}>
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
@@ -211,11 +285,8 @@ const ExamenForm = ({ isOpen, onClose, onSubmit, editingExamen }: ExamenFormProp
                   </Select>
                 </div>
                 <div>
-                  <Label htmlFor="statut">Statut</Label>
-                  <Select 
-                    value={formData.statut} 
-                    onValueChange={(value) => setFormData({...formData, statut: value})}
-                  >
+                  <Label>Statut</Label>
+                  <Select value={formData.statut} onValueChange={(value) => setFormData({ ...formData, statut: value })}>
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
@@ -229,26 +300,24 @@ const ExamenForm = ({ isOpen, onClose, onSubmit, editingExamen }: ExamenFormProp
                 </div>
               </div>
 
-              {/* Diagnostic */}
               <div>
                 <Label htmlFor="diagnostic">Diagnostic *</Label>
                 <Textarea
                   id="diagnostic"
                   value={formData.diagnostic}
-                  onChange={(e) => setFormData({...formData, diagnostic: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, diagnostic: e.target.value })}
                   placeholder="Décrivez le diagnostic..."
                   rows={3}
                   required
                 />
               </div>
 
-              {/* Orientation */}
               <div>
-                <Label htmlFor="orientation">Orientation/Recommandations *</Label>
+                <Label htmlFor="orientation">Orientation / Recommandations *</Label>
                 <Textarea
                   id="orientation"
                   value={formData.orientation}
-                  onChange={(e) => setFormData({...formData, orientation: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, orientation: e.target.value })}
                   placeholder="Orientation médicale et recommandations..."
                   rows={3}
                   required
@@ -261,8 +330,8 @@ const ExamenForm = ({ isOpen, onClose, onSubmit, editingExamen }: ExamenFormProp
             <Button type="button" variant="outline" onClick={onClose}>
               Annuler
             </Button>
-            <Button type="submit" className="medical-gradient">
-              {editingExamen ? "Modifier" : "Créer"} l'Examen
+            <Button type="submit" className="medical-gradient" disabled={submitting}>
+              {submitting ? "Enregistrement..." : editingExamen ? "Modifier l'Examen" : "Créer l'Examen"}
             </Button>
           </div>
         </form>

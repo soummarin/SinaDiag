@@ -1,16 +1,20 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
+import { useAuth } from "@/context/AuthContext";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { 
-  Search, 
-  Plus, 
-  Filter, 
-  MoreVertical, 
-  Eye, 
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Search,
+  Plus,
+  Filter,
+  MoreVertical,
+  Eye,
   Download,
   Stethoscope,
   TestTube,
@@ -21,7 +25,7 @@ import {
   User,
   FileText,
   Edit,
-  Trash2
+  Trash2,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -29,132 +33,110 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import ExamenForm from "@/components/ExamenForm";
+import ExamenForm, { type ExamenFormPayload } from "@/components/ExamenForm";
 import ExamenDetailsModal from "@/components/ExamenDetailsModal";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
+import { apiFetch, ApiError, downloadTextFile, printStructuredReport } from "@/lib/api";
+import type { Examen, Patient } from "@/types/medical";
+
+const ALL_VALUE = "__all__";
 
 const Examens = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeTab, setActiveTab] = useState("tous");
+  const [statutFilter, setStatutFilter] = useState(ALL_VALUE);
+  const [urgenceFilter, setUrgenceFilter] = useState(ALL_VALUE);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
-  const [selectedExamen, setSelectedExamen] = useState(null);
-  const [editingExamen, setEditingExamen] = useState(null);
-  const { toast } = useToast();
+  const [selectedExamen, setSelectedExamen] = useState<Examen | null>(null);
+  const [editingExamen, setEditingExamen] = useState<Examen | null>(null);
+  const { user } = useAuth();
+  const [examensData, setExamensData] = useState<Examen[]>([]);
+  const [patients, setPatients] = useState<Patient[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const examensData = [
-    {
-      id: "EX001",
-      patient: "Sarah Martin",
-      patientId: "P001",
-      type: "clinique",
-      categorie: "Consultation générale",
-      date: "2024-06-05",
-      medecin: "Dr. Hassan Alami",
-      statut: "Terminé",
-      diagnostic: "Fatigue chronique - Surveillance recommandée",
-      orientation: "Repos, vitamines",
-      urgence: "Normal"
-    },
-    {
-      id: "EX002",
-      patient: "Prof. Ahmed Ben Ali", 
-      patientId: "P002",
-      type: "paraclinique",
-      categorie: "Analyse sanguine",
-      date: "2024-06-03",
-      medecin: "Dr. Fatima Zarrouk",
-      statut: "Résultats disponibles",
-      diagnostic: "Cholestérol légèrement élevé",
-      orientation: "Régime alimentaire adapté",
-      urgence: "Normal"
-    },
-    {
-      id: "EX003",
-      patient: "Karim Hassani",
-      patientId: "P004", 
-      type: "orientation",
-      categorie: "Spécialiste cardiologue",
-      date: "2024-05-28",
-      medecin: "Dr. Hassan Alami",
-      statut: "En attente",
-      diagnostic: "Palpitations - Avis spécialisé requis",
-      orientation: "Consultation cardiologie",
-      urgence: "Urgent"
-    },
-    {
-      id: "EX004",
-      patient: "Fatima Zahra Idrissi",
-      patientId: "P003",
-      type: "evacuation", 
-      categorie: "Urgence hospitalière",
-      date: "2024-06-01",
-      medecin: "Dr. Said Benjelloun",
-      statut: "Évacué",
-      diagnostic: "Crise d'hypertension",
-      orientation: "CHU Hassan II - Cardiologie",
-      urgence: "Critique"
-    },
-    {
-      id: "EX005",
-      patient: "Dr. Nadia Bennani",
-      patientId: "P005",
-      type: "clinique",
-      categorie: "Bilan de santé",
-      date: "2024-05-25", 
-      medecin: "Dr. Rachid Tahiri",
-      statut: "Terminé",
-      diagnostic: "Bilan normal - Suivi préventif",
-      orientation: "Contrôle annuel",
-      urgence: "Normal"
+  const defaultMedecin = user
+    ? `Dr. ${user.firstName && user.lastName ? `${user.firstName} ${user.lastName}` : user.full_name || ""}`.trim()
+    : "";
+
+  const fetchExamens = useCallback(async () => {
+    if (!user) return;
+    setIsLoading(true);
+    try {
+      const [exs, pts] = await Promise.all([
+        apiFetch<Examen[]>(`/api/dynamic/examens?doctor_id=${encodeURIComponent(user.id)}`),
+        apiFetch<Patient[]>(`/api/patients?doctor_id=${encodeURIComponent(user.id)}`).catch(() => []),
+      ]);
+      setExamensData(exs);
+      setPatients(pts);
+    } catch (err) {
+      const msg = err instanceof ApiError ? err.message : "Impossible de charger les examens.";
+      toast.error(msg);
+    } finally {
+      setIsLoading(false);
     }
-  ];
+  }, [user]);
 
-  const filteredExamens = examensData.filter(examen => {
-    const matchesSearch = examen.patient.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         examen.diagnostic.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         examen.medecin.toLowerCase().includes(searchTerm.toLowerCase());
+  useEffect(() => {
+    fetchExamens();
+  }, [fetchExamens]);
+
+  const filteredExamens = examensData.filter((examen) => {
+    const q = searchTerm.toLowerCase();
+    const matchesSearch =
+      !q ||
+      (examen.patient || "").toLowerCase().includes(q) ||
+      (examen.diagnostic || "").toLowerCase().includes(q) ||
+      (examen.medecin || "").toLowerCase().includes(q) ||
+      (examen.categorie || "").toLowerCase().includes(q);
     const matchesTab = activeTab === "tous" || examen.type === activeTab;
-    return matchesSearch && matchesTab;
+    const matchesStatut = statutFilter === ALL_VALUE || examen.statut === statutFilter;
+    const matchesUrgence = urgenceFilter === ALL_VALUE || examen.urgence === urgenceFilter;
+    return matchesSearch && matchesTab && matchesStatut && matchesUrgence;
   });
 
   const getTypeIcon = (type: string) => {
-    switch(type) {
-      case "clinique": return <Stethoscope className="w-4 h-4" />;
-      case "paraclinique": return <TestTube className="w-4 h-4" />;
-      case "orientation": return <Brain className="w-4 h-4" />;
-      case "evacuation": return <Heart className="w-4 h-4" />;
-      default: return <Activity className="w-4 h-4" />;
+    switch (type) {
+      case "clinique":
+        return <Stethoscope className="w-4 h-4" />;
+      case "paraclinique":
+        return <TestTube className="w-4 h-4" />;
+      case "orientation":
+        return <Brain className="w-4 h-4" />;
+      case "evacuation":
+        return <Heart className="w-4 h-4" />;
+      default:
+        return <Activity className="w-4 h-4" />;
     }
   };
 
   const getTypeBadge = (type: string) => {
-    const colors = {
-      "clinique": "bg-blue-100 text-blue-700",
-      "paraclinique": "bg-green-100 text-green-700", 
-      "orientation": "bg-purple-100 text-purple-700",
-      "evacuation": "bg-red-100 text-red-700"
+    const colors: Record<string, string> = {
+      clinique: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
+      paraclinique: "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300",
+      orientation: "bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300",
+      evacuation: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300",
     };
-    return colors[type as keyof typeof colors] || "bg-gray-100 text-gray-700";
+    return colors[type] || "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300";
   };
 
   const getStatutBadge = (statut: string) => {
-    const colors = {
-      "Terminé": "bg-success-100 text-success-700",
-      "En attente": "bg-yellow-100 text-yellow-700",
-      "Résultats disponibles": "bg-medical-100 text-medical-700",
-      "Évacué": "bg-red-100 text-red-700"
+    const colors: Record<string, string> = {
+      Terminé: "bg-success-100 text-success-700 dark:bg-green-900/40 dark:text-green-300",
+      "En attente": "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300",
+      "Résultats disponibles": "bg-medical-100 text-medical-700 dark:bg-sky-900/40 dark:text-sky-300",
+      Évacué: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300",
     };
-    return colors[statut as keyof typeof colors] || "bg-gray-100 text-gray-700";
+    return colors[statut] || "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300";
   };
 
   const getUrgenceBadge = (urgence: string) => {
-    const colors = {
-      "Normal": "bg-success-100 text-success-700",
-      "Urgent": "bg-yellow-100 text-yellow-700",
-      "Critique": "bg-red-100 text-red-700"
+    const colors: Record<string, string> = {
+      Normal: "bg-success-100 text-success-700 dark:bg-green-900/40 dark:text-green-300",
+      Urgent: "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300",
+      Critique: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300",
     };
-    return colors[urgence as keyof typeof colors] || "bg-gray-100 text-gray-700";
+    return colors[urgence] || "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300";
   };
 
   const handleNewExamen = () => {
@@ -162,50 +144,106 @@ const Examens = () => {
     setIsFormOpen(true);
   };
 
-  const handleEditExamen = (examen: any) => {
+  const handleEditExamen = (examen: Examen) => {
     setEditingExamen(examen);
+    setIsDetailsOpen(false);
     setIsFormOpen(true);
   };
 
-  const handleViewDetails = (examen: any) => {
+  const handleViewDetails = (examen: Examen) => {
     setSelectedExamen(examen);
     setIsDetailsOpen(true);
   };
 
-  const handleDeleteExamen = (examenId: string) => {
-    toast({
-      title: "Examen supprimé",
-      description: `L'examen ${examenId} a été supprimé avec succès.`,
-    });
+  const handleDeleteExamen = async (examenId: string) => {
+    try {
+      await apiFetch(`/api/dynamic/examens/${examenId}`, { method: "DELETE" });
+      setExamensData((prev) => prev.filter((e) => e.id !== examenId));
+      setIsDetailsOpen(false);
+      toast.success(`Examen ${examenId} supprimé.`);
+    } catch (err) {
+      const msg = err instanceof ApiError ? err.message : "Échec de la suppression.";
+      toast.error(msg);
+    }
   };
 
-  const handleSubmitExamen = (examenData: any) => {
-    toast({
-      title: editingExamen ? "Examen modifié" : "Examen créé",
-      description: editingExamen 
-        ? `L'examen ${examenData.id} a été modifié avec succès.`
-        : `Nouvel examen ${examenData.id} créé avec succès.`,
-    });
+  const handleSubmitExamen = async (examenData: ExamenFormPayload) => {
+    try {
+      const data = editingExamen
+        ? await apiFetch<Examen>(`/api/dynamic/examens/${editingExamen.id}`, {
+            method: "PUT",
+            body: examenData,
+          })
+        : await apiFetch<Examen>("/api/dynamic/examens", {
+            method: "POST",
+            body: examenData,
+          });
+
+      if (editingExamen) {
+        setExamensData((prev) => prev.map((e) => (e.id === data.id ? data : e)));
+      } else {
+        setExamensData((prev) => [data, ...prev]);
+      }
+      setIsFormOpen(false);
+      toast.success(editingExamen ? `Examen ${data.id} modifié.` : `Examen ${data.id} créé.`);
+    } catch (err) {
+      const msg = err instanceof ApiError ? err.message : "Impossible d'enregistrer l'examen.";
+      toast.error(msg);
+    }
   };
 
-  const handleDownloadReport = (examen: any) => {
-    toast({
-      title: "Rapport téléchargé",
-      description: `Le rapport de l'examen ${examen.id} a été téléchargé.`,
-    });
+  const handleDownloadReport = (examen: Examen) => {
+    const content = [
+      `SINADIAG - RAPPORT D'EXAMEN MÉDICAL (${examen.id})`,
+      `================================================`,
+      `Date       : ${examen.date}`,
+      `Patient    : ${examen.patient} ${examen.patientId ? `(${examen.patientId})` : ""}`,
+      `Médecin    : ${examen.medecin}`,
+      `Type       : ${examen.type} / ${examen.categorie}`,
+      `Urgence    : ${examen.urgence}`,
+      `Statut     : ${examen.statut}`,
+      ``,
+      `DIAGNOSTIC :`,
+      examen.diagnostic,
+      ``,
+      `ORIENTATION / RECOMMANDATIONS :`,
+      examen.orientation,
+    ].join("\n");
+    downloadTextFile(`rapport_examen_${examen.id}.txt`, content);
+    toast.success(`Rapport ${examen.id} téléchargé.`);
   };
 
-  const handlePrintReport = (examen: any) => {
-    toast({
-      title: "Rapport imprimé",
-      description: `Le rapport de l'examen ${examen.id} a été envoyé à l'imprimante.`,
-    });
+  const handlePrintReport = (examen: Examen) => {
+    const ok = printStructuredReport(
+      `Rapport d'Examen Médical — ${examen.id}`,
+      `${examen.categorie} (${examen.type}) · Date : ${examen.date}`,
+      [
+        {
+          heading: "Informations Patient & Praticien",
+          rows: [
+            { label: "Patient", value: `${examen.patient}${examen.patientId ? ` (${examen.patientId})` : ""}` },
+            { label: "Médecin traitant", value: examen.medecin },
+            { label: "Urgence", value: examen.urgence },
+            { label: "Statut", value: examen.statut },
+          ],
+        },
+        {
+          heading: "Observations Cliniques",
+          rows: [
+            { label: "Diagnostic", value: examen.diagnostic },
+            { label: "Orientation", value: examen.orientation },
+          ],
+        },
+      ]
+    );
+    if (!ok) {
+      toast.error("Autorisez les fenêtres contextuelles pour imprimer le rapport.");
+    }
   };
 
   return (
     <div className="space-y-6 animate-fade-in">
-      {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center space-x-4">
           <SidebarTrigger />
           <div>
@@ -224,7 +262,7 @@ const Examens = () => {
         <CardContent className="p-6">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <Input
                 placeholder="Rechercher par patient, diagnostic ou médecin..."
                 value={searchTerm}
@@ -232,10 +270,59 @@ const Examens = () => {
                 className="pl-9"
               />
             </div>
-            <Button variant="outline" className="md:w-auto">
-              <Filter className="w-4 h-4 mr-2" />
-              Filtres
-            </Button>
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button variant="outline" className="md:w-auto">
+                  <Filter className="w-4 h-4 mr-2" />
+                  Filtres
+                  {(statutFilter !== ALL_VALUE || urgenceFilter !== ALL_VALUE) && (
+                    <Badge className="ml-2 bg-medical-600 text-white">Actifs</Badge>
+                  )}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-72 space-y-4" align="end">
+                <div className="space-y-2">
+                  <Label>Statut</Label>
+                  <Select value={statutFilter} onValueChange={setStatutFilter}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value={ALL_VALUE}>Tous</SelectItem>
+                      <SelectItem value="En attente">En attente</SelectItem>
+                      <SelectItem value="Terminé">Terminé</SelectItem>
+                      <SelectItem value="Résultats disponibles">Résultats disponibles</SelectItem>
+                      <SelectItem value="Évacué">Évacué</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label>Urgence</Label>
+                  <Select value={urgenceFilter} onValueChange={setUrgenceFilter}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value={ALL_VALUE}>Toutes</SelectItem>
+                      <SelectItem value="Normal">Normal</SelectItem>
+                      <SelectItem value="Urgent">Urgent</SelectItem>
+                      <SelectItem value="Critique">Critique</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full"
+                  onClick={() => {
+                    setStatutFilter(ALL_VALUE);
+                    setUrgenceFilter(ALL_VALUE);
+                  }}
+                >
+                  Réinitialiser
+                </Button>
+              </PopoverContent>
+            </Popover>
           </div>
         </CardContent>
       </Card>
@@ -243,166 +330,164 @@ const Examens = () => {
       {/* Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="grid w-full md:w-auto grid-cols-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-          <TabsTrigger value="tous" className="data-[state=active]:bg-medical-100">
+          <TabsTrigger value="tous" className="data-[state=active]:bg-medical-100 data-[state=active]:text-slate-900">
             Tous ({examensData.length})
           </TabsTrigger>
-          <TabsTrigger value="clinique" className="data-[state=active]:bg-blue-100">
-            Clinique ({examensData.filter(e => e.type === "clinique").length})
+          <TabsTrigger value="clinique" className="data-[state=active]:bg-blue-100 data-[state=active]:text-slate-900">
+            Clinique ({examensData.filter((e) => e.type === "clinique").length})
           </TabsTrigger>
-          <TabsTrigger value="paraclinique" className="data-[state=active]:bg-green-100">
-            Paraclinique ({examensData.filter(e => e.type === "paraclinique").length})
+          <TabsTrigger value="paraclinique" className="data-[state=active]:bg-green-100 data-[state=active]:text-slate-900">
+            Paraclinique ({examensData.filter((e) => e.type === "paraclinique").length})
           </TabsTrigger>
-          <TabsTrigger value="orientation" className="data-[state=active]:bg-purple-100">
-            Orientation ({examensData.filter(e => e.type === "orientation").length})
+          <TabsTrigger value="orientation" className="data-[state=active]:bg-purple-100 data-[state=active]:text-slate-900">
+            Orientation ({examensData.filter((e) => e.type === "orientation").length})
           </TabsTrigger>
-          <TabsTrigger value="evacuation" className="data-[state=active]:bg-red-100">
-            Évacuation ({examensData.filter(e => e.type === "evacuation").length})
+          <TabsTrigger value="evacuation" className="data-[state=active]:bg-red-100 data-[state=active]:text-slate-900">
+            Évacuation ({examensData.filter((e) => e.type === "evacuation").length})
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value={activeTab} className="mt-6">
-          <div className="grid gap-4">
-            {filteredExamens.map((examen) => (
-              <Card key={examen.id} className="border-0 medical-shadow hover-lift">
-                <CardContent className="p-6">
-                  <div className="space-y-4">
-                    {/* Header */}
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-medical-500 to-medical-600 flex items-center justify-center text-white">
-                          {getTypeIcon(examen.type)}
+          {isLoading ? (
+            <div className="p-8 text-center text-muted-foreground">Chargement des examens...</div>
+          ) : (
+            <div className="grid gap-4">
+              {filteredExamens.map((examen) => (
+                <Card key={examen.id} className="border-0 medical-shadow hover-lift">
+                  <CardContent className="p-6">
+                    <div className="space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-medical-500 to-medical-600 flex items-center justify-center text-white">
+                            {getTypeIcon(examen.type)}
+                          </div>
+                          <div>
+                            <h3 className="font-semibold text-slate-800 dark:text-slate-100">{examen.categorie}</h3>
+                            <div className="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-400">
+                              <span>ID: {examen.id}</span>
+                              <span>•</span>
+                              <span>{examen.date}</span>
+                            </div>
+                          </div>
                         </div>
-                        <div>
-                          <h3 className="font-semibold text-slate-800 dark:text-slate-100">{examen.categorie}</h3>
-                          <div className="flex items-center space-x-2 text-sm text-slate-600 dark:text-slate-400">
-                            <span>ID: {examen.id}</span>
-                            <span>•</span>
-                            <span>{examen.date}</span>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Badge className={getTypeBadge(examen.type)}>
+                            {getTypeIcon(examen.type)}
+                            <span className="ml-1 capitalize">{examen.type}</span>
+                          </Badge>
+                          <Badge className={getUrgenceBadge(examen.urgence)}>{examen.urgence}</Badge>
+                          <Badge className={getStatutBadge(examen.statut)}>{examen.statut}</Badge>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                        <div className="flex items-center space-x-2">
+                          <User className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                          <div>
+                            <div className="text-sm font-medium text-slate-800 dark:text-slate-100">{examen.patient}</div>
+                            <div className="text-xs text-slate-500 dark:text-slate-400">
+                              {examen.patientId ? `Patient ID: ${examen.patientId}` : "Patient externe"}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Stethoscope className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                          <div>
+                            <div className="text-sm font-medium text-slate-800 dark:text-slate-100">{examen.medecin}</div>
+                            <div className="text-xs text-slate-500 dark:text-slate-400">Médecin traitant</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Calendar className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                          <div>
+                            <div className="text-sm font-medium text-slate-800 dark:text-slate-100">{examen.date}</div>
+                            <div className="text-xs text-slate-500 dark:text-slate-400">Date d'examen</div>
                           </div>
                         </div>
                       </div>
-                      
-                      <div className="flex items-center space-x-2">
-                        <Badge className={getTypeBadge(examen.type)}>
-                          {getTypeIcon(examen.type)}
-                          <span className="ml-1 capitalize">{examen.type}</span>
-                        </Badge>
-                        <Badge className={getUrgenceBadge(examen.urgence)}>
-                          {examen.urgence}
-                        </Badge>
-                        <Badge className={getStatutBadge(examen.statut)}>
-                          {examen.statut}
-                        </Badge>
-                      </div>
-                    </div>
 
-                    {/* Patient Info */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
-                      <div className="flex items-center space-x-2">
-                        <User className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                      <div className="space-y-2">
                         <div>
-                          <div className="text-sm font-medium text-slate-800 dark:text-slate-100">{examen.patient}</div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400">Patient ID: {examen.patientId}</div>
+                          <span className="text-sm font-medium text-slate-700 dark:text-slate-200">Diagnostic: </span>
+                          <span className="text-sm text-slate-600 dark:text-slate-400">{examen.diagnostic}</span>
+                        </div>
+                        <div>
+                          <span className="text-sm font-medium text-slate-700 dark:text-slate-200">Orientation: </span>
+                          <span className="text-sm text-slate-600 dark:text-slate-400">{examen.orientation}</span>
                         </div>
                       </div>
-                      <div className="flex items-center space-x-2">
-                        <Stethoscope className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                        <div>
-                          <div className="text-sm font-medium text-slate-800 dark:text-slate-100">{examen.medecin}</div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400">Médecin traitant</div>
-                        </div>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <Calendar className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                        <div>
-                          <div className="text-sm font-medium text-slate-800 dark:text-slate-100">{examen.date}</div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400">Date d'examen</div>
-                        </div>
-                      </div>
-                    </div>
 
-                    {/* Diagnostic & Orientation */}
-                    <div className="space-y-2">
-                      <div>
-                        <span className="text-sm font-medium text-slate-700 dark:text-slate-200">Diagnostic: </span>
-                        <span className="text-sm text-slate-600 dark:text-slate-400">{examen.diagnostic}</span>
-                      </div>
-                      <div>
-                        <span className="text-sm font-medium text-slate-700 dark:text-slate-200">Orientation: </span>
-                        <span className="text-sm text-slate-600 dark:text-slate-400">{examen.orientation}</span>
-                      </div>
-                    </div>
-
-                    {/* Actions */}
-                    <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-700">
-                      <div className="flex items-center space-x-2">
-                        <Button variant="outline" size="sm" onClick={() => handleViewDetails(examen)}>
-                          <Eye className="w-4 h-4 mr-1" />
-                          Voir détails
-                        </Button>
-                        <Button variant="outline" size="sm" onClick={() => handleEditExamen(examen)}>
-                          <Edit className="w-4 h-4 mr-1" />
-                          Modifier
-                        </Button>
-                        <Button variant="outline" size="sm" onClick={() => handleDownloadReport(examen)}>
-                          <Download className="w-4 h-4 mr-1" />
-                          Rapport
-                        </Button>
-                      </div>
-                      
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="sm">
-                            <MoreVertical className="w-4 h-4" />
+                      <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-700">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Button variant="outline" size="sm" onClick={() => handleViewDetails(examen)}>
+                            <Eye className="w-4 h-4 mr-1" />
+                            Voir détails
                           </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="bg-white dark:bg-slate-900 border shadow-lg z-50">
-                          <DropdownMenuItem onClick={() => handleEditExamen(examen)}>
-                            <Edit className="w-4 h-4 mr-2" />
-                            Modifier l'examen
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleDownloadReport(examen)}>
-                            <Download className="w-4 h-4 mr-2" />
-                            Télécharger rapport
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handlePrintReport(examen)}>
-                            <FileText className="w-4 h-4 mr-2" />
-                            Imprimer rapport
-                          </DropdownMenuItem>
-                          <DropdownMenuItem 
-                            onClick={() => handleDeleteExamen(examen.id)}
-                            className="text-red-600"
-                          >
-                            <Trash2 className="w-4 h-4 mr-2" />
-                            Supprimer
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                          <Button variant="outline" size="sm" onClick={() => handleEditExamen(examen)}>
+                            <Edit className="w-4 h-4 mr-1" />
+                            Modifier
+                          </Button>
+                          <Button variant="outline" size="sm" onClick={() => handleDownloadReport(examen)}>
+                            <Download className="w-4 h-4 mr-1" />
+                            Rapport
+                          </Button>
+                        </div>
+
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm" aria-label={`Actions pour l'examen ${examen.id}`}>
+                              <MoreVertical className="w-4 h-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="bg-white dark:bg-slate-900 border shadow-lg z-50">
+                            <DropdownMenuItem onClick={() => handleEditExamen(examen)}>
+                              <Edit className="w-4 h-4 mr-2" />
+                              Modifier l'examen
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleDownloadReport(examen)}>
+                              <Download className="w-4 h-4 mr-2" />
+                              Télécharger rapport
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handlePrintReport(examen)}>
+                              <FileText className="w-4 h-4 mr-2" />
+                              Imprimer rapport
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleDeleteExamen(examen.id)} className="text-red-600">
+                              <Trash2 className="w-4 h-4 mr-2" />
+                              Supprimer
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
         </TabsContent>
       </Tabs>
 
-      {filteredExamens.length === 0 && (
+      {filteredExamens.length === 0 && !isLoading && (
         <Card className="border-0 medical-shadow">
           <CardContent className="p-12 text-center">
             <Stethoscope className="w-12 h-12 text-slate-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-slate-800 dark:text-slate-100 mb-2">Aucun examen trouvé  jv </h3>
-            <p className="text-slate-600 dark:text-slate-400">Aucun examen ne correspond à vos critères de recherche.</p>
+            <h3 className="text-lg font-medium text-slate-800 dark:text-slate-100 mb-2">Aucun examen trouvé</h3>
+            <p className="text-slate-600 dark:text-slate-400">
+              Aucun examen ne correspond à vos critères de recherche.
+            </p>
           </CardContent>
         </Card>
       )}
 
-      {/* Modals */}
       <ExamenForm
         isOpen={isFormOpen}
         onClose={() => setIsFormOpen(false)}
         onSubmit={handleSubmitExamen}
         editingExamen={editingExamen}
+        patients={patients}
+        defaultMedecin={defaultMedecin}
       />
 
       <ExamenDetailsModal

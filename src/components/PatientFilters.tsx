@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,31 +10,36 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { CalendarIcon, X, Filter, RotateCcw } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
-
-interface FilterCriteria {
-  type?: string;
-  faculte?: string;
-  niveau?: string;
-  statut?: string;
-  sexe?: string;
-  ageMin?: number;
-  ageMax?: number;
-  dateDebutConsultation?: Date;
-  dateFinConsultation?: Date;
-}
+import type { PatientFilterCriteria } from "@/types/medical";
 
 interface PatientFiltersProps {
-  onFilterChange: (filters: FilterCriteria) => void;
-  activeFilters: FilterCriteria;
+  onFilterChange: (filters: PatientFilterCriteria) => void;
+  activeFilters: PatientFilterCriteria;
 }
+
+const ALL_VALUE = "__all__";
 
 const PatientFilters = ({ onFilterChange, activeFilters }: PatientFiltersProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [localFilters, setLocalFilters] = useState<FilterCriteria>(activeFilters);
+  const [localFilters, setLocalFilters] = useState<PatientFilterCriteria>(activeFilters);
 
-  const handleFilterChange = (key: keyof FilterCriteria, value: any) => {
-    const newFilters = { ...localFilters, [key]: value };
-    setLocalFilters(newFilters);
+  useEffect(() => {
+    setLocalFilters(activeFilters);
+  }, [activeFilters]);
+
+  const handleFilterChange = <K extends keyof PatientFilterCriteria>(
+    key: K,
+    value: PatientFilterCriteria[K]
+  ) => {
+    setLocalFilters((prev) => {
+      const next = { ...prev };
+      if (value === undefined || value === "") {
+        delete next[key];
+      } else {
+        next[key] = value;
+      }
+      return next;
+    });
   };
 
   const applyFilters = () => {
@@ -44,44 +48,42 @@ const PatientFilters = ({ onFilterChange, activeFilters }: PatientFiltersProps) 
   };
 
   const clearFilters = () => {
-    const emptyFilters: FilterCriteria = {};
+    const emptyFilters: PatientFilterCriteria = {};
     setLocalFilters(emptyFilters);
     onFilterChange(emptyFilters);
   };
 
-  const removeFilter = (key: keyof FilterCriteria) => {
-    const newFilters = { ...localFilters };
-    delete newFilters[key];
-    setLocalFilters(newFilters);
-    onFilterChange(newFilters);
+  const removeFilter = (key: keyof PatientFilterCriteria) => {
+    const next = { ...activeFilters };
+    delete next[key];
+    setLocalFilters(next);
+    onFilterChange(next);
   };
 
-  const getActiveFilterCount = () => {
-    return Object.keys(activeFilters).length;
-  };
+  const getActiveFilterCount = () => Object.keys(activeFilters).length;
 
-  const getFilterLabel = (key: keyof FilterCriteria, value: any) => {
+  const getFilterLabel = (key: keyof PatientFilterCriteria, value: unknown) => {
     switch (key) {
-      case 'type':
-        return `Type: ${value}`;
-      case 'faculte':
-        return `Faculté: ${value}`;
-      case 'niveau':
-        return `Niveau: ${value}`;
-      case 'statut':
-        return `Statut: ${value}`;
-      case 'sexe':
-        return `Sexe: ${value}`;
-      case 'ageMin':
-        return `Âge min: ${value}`;
-      case 'ageMax':
-        return `Âge max: ${value}`;
-      case 'dateDebutConsultation':
-        return `Depuis: ${format(value, 'dd/MM/yyyy')}`;
-      case 'dateFinConsultation':
-        return `Jusqu'à: ${format(value, 'dd/MM/yyyy')}`;
+      case "type":
+        return `Type: ${String(value)}`;
+      case "faculte":
+        return `Faculté: ${String(value)}`;
+      case "niveau":
+        return `Niveau: ${String(value)}`;
+      case "statut":
+        return `Statut: ${String(value)}`;
+      case "sexe":
+        return `Sexe: ${String(value)}`;
+      case "ageMin":
+        return `Âge min: ${String(value)}`;
+      case "ageMax":
+        return `Âge max: ${String(value)}`;
+      case "dateDebutConsultation":
+        return value instanceof Date ? `Depuis: ${format(value, "dd/MM/yyyy")}` : "";
+      case "dateFinConsultation":
+        return value instanceof Date ? `Jusqu'à: ${format(value, "dd/MM/yyyy")}` : "";
       default:
-        return '';
+        return "";
     }
   };
 
@@ -90,7 +92,7 @@ const PatientFilters = ({ onFilterChange, activeFilters }: PatientFiltersProps) 
       <div className="flex items-center justify-between">
         <Popover open={isOpen} onOpenChange={setIsOpen}>
           <PopoverTrigger asChild>
-            <Button variant="outline" className="relative">
+            <Button type="button" variant="outline" className="relative">
               <Filter className="w-4 h-4 mr-2" />
               Filtres Avancés
               {getActiveFilterCount() > 0 && (
@@ -110,15 +112,17 @@ const PatientFilters = ({ onFilterChange, activeFilters }: PatientFiltersProps) 
                   <div className="space-y-2">
                     <Label>Type</Label>
                     <Select
-                      value={localFilters.type || ""}
-                      onValueChange={(value) => handleFilterChange("type", value || undefined)}
+                      value={localFilters.type || ALL_VALUE}
+                      onValueChange={(value) =>
+                        handleFilterChange("type", value === ALL_VALUE ? undefined : value)
+                      }
                     >
                       <SelectTrigger>
                         <SelectValue placeholder="Tous" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">Tous</SelectItem>
-                        <SelectItem value="étudiant">Étudiant</SelectItem>
+                        <SelectItem value={ALL_VALUE}>Tous</SelectItem>
+                        <SelectItem value="etudiant">Étudiant</SelectItem>
                         <SelectItem value="enseignant">Enseignant</SelectItem>
                         <SelectItem value="ats">ATS</SelectItem>
                       </SelectContent>
@@ -127,14 +131,16 @@ const PatientFilters = ({ onFilterChange, activeFilters }: PatientFiltersProps) 
                   <div className="space-y-2">
                     <Label>Statut</Label>
                     <Select
-                      value={localFilters.statut || ""}
-                      onValueChange={(value) => handleFilterChange("statut", value || undefined)}
+                      value={localFilters.statut || ALL_VALUE}
+                      onValueChange={(value) =>
+                        handleFilterChange("statut", value === ALL_VALUE ? undefined : value)
+                      }
                     >
                       <SelectTrigger>
                         <SelectValue placeholder="Tous" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">Tous</SelectItem>
+                        <SelectItem value={ALL_VALUE}>Tous</SelectItem>
                         <SelectItem value="Actif">Actif</SelectItem>
                         <SelectItem value="En suivi">En suivi</SelectItem>
                         <SelectItem value="Inactif">Inactif</SelectItem>
@@ -147,33 +153,37 @@ const PatientFilters = ({ onFilterChange, activeFilters }: PatientFiltersProps) 
                   <div className="space-y-2">
                     <Label>Faculté</Label>
                     <Select
-                      value={localFilters.faculte || ""}
-                      onValueChange={(value) => handleFilterChange("faculte", value || undefined)}
+                      value={localFilters.faculte || ALL_VALUE}
+                      onValueChange={(value) =>
+                        handleFilterChange("faculte", value === ALL_VALUE ? undefined : value)
+                      }
                     >
                       <SelectTrigger>
                         <SelectValue placeholder="Toutes" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">Toutes</SelectItem>
-                        <SelectItem value="Médecine">Médecine</SelectItem>
-                        <SelectItem value="Sciences">Sciences</SelectItem>
-                        <SelectItem value="Lettres">Lettres</SelectItem>
-                        <SelectItem value="Droit">Droit</SelectItem>
-                        <SelectItem value="Économie">Économie</SelectItem>
+                        <SelectItem value={ALL_VALUE}>Toutes</SelectItem>
+                        <SelectItem value="medecine">Médecine</SelectItem>
+                        <SelectItem value="sciences">Sciences</SelectItem>
+                        <SelectItem value="lettres">Lettres</SelectItem>
+                        <SelectItem value="droit">Droit</SelectItem>
+                        <SelectItem value="economie">Économie</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                   <div className="space-y-2">
                     <Label>Sexe</Label>
                     <Select
-                      value={localFilters.sexe || ""}
-                      onValueChange={(value) => handleFilterChange("sexe", value || undefined)}
+                      value={localFilters.sexe || ALL_VALUE}
+                      onValueChange={(value) =>
+                        handleFilterChange("sexe", value === ALL_VALUE ? undefined : value)
+                      }
                     >
                       <SelectTrigger>
                         <SelectValue placeholder="Tous" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">Tous</SelectItem>
+                        <SelectItem value={ALL_VALUE}>Tous</SelectItem>
                         <SelectItem value="masculin">Masculin</SelectItem>
                         <SelectItem value="feminin">Féminin</SelectItem>
                       </SelectContent>
@@ -183,21 +193,31 @@ const PatientFilters = ({ onFilterChange, activeFilters }: PatientFiltersProps) 
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Âge Min</Label>
+                    <Label htmlFor="filter-age-min">Âge Min</Label>
                     <Input
+                      id="filter-age-min"
                       type="number"
+                      min={0}
+                      max={150}
                       placeholder="18"
-                      value={localFilters.ageMin || ""}
-                      onChange={(e) => handleFilterChange("ageMin", e.target.value ? parseInt(e.target.value) : undefined)}
+                      value={localFilters.ageMin ?? ""}
+                      onChange={(e) =>
+                        handleFilterChange("ageMin", e.target.value ? parseInt(e.target.value, 10) : undefined)
+                      }
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Âge Max</Label>
+                    <Label htmlFor="filter-age-max">Âge Max</Label>
                     <Input
+                      id="filter-age-max"
                       type="number"
+                      min={0}
+                      max={150}
                       placeholder="65"
-                      value={localFilters.ageMax || ""}
-                      onChange={(e) => handleFilterChange("ageMax", e.target.value ? parseInt(e.target.value) : undefined)}
+                      value={localFilters.ageMax ?? ""}
+                      onChange={(e) =>
+                        handleFilterChange("ageMax", e.target.value ? parseInt(e.target.value, 10) : undefined)
+                      }
                     />
                   </div>
                 </div>
@@ -208,6 +228,7 @@ const PatientFilters = ({ onFilterChange, activeFilters }: PatientFiltersProps) 
                     <Popover>
                       <PopoverTrigger asChild>
                         <Button
+                          type="button"
                           variant="outline"
                           className={cn(
                             "justify-start text-left font-normal",
@@ -215,11 +236,9 @@ const PatientFilters = ({ onFilterChange, activeFilters }: PatientFiltersProps) 
                           )}
                         >
                           <CalendarIcon className="mr-2 h-4 w-4" />
-                          {localFilters.dateDebutConsultation ? (
-                            format(localFilters.dateDebutConsultation, "dd/MM")
-                          ) : (
-                            "Début"
-                          )}
+                          {localFilters.dateDebutConsultation
+                            ? format(localFilters.dateDebutConsultation, "dd/MM/yy")
+                            : "Début"}
                         </Button>
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-0">
@@ -234,6 +253,7 @@ const PatientFilters = ({ onFilterChange, activeFilters }: PatientFiltersProps) 
                     <Popover>
                       <PopoverTrigger asChild>
                         <Button
+                          type="button"
                           variant="outline"
                           className={cn(
                             "justify-start text-left font-normal",
@@ -241,11 +261,9 @@ const PatientFilters = ({ onFilterChange, activeFilters }: PatientFiltersProps) 
                           )}
                         >
                           <CalendarIcon className="mr-2 h-4 w-4" />
-                          {localFilters.dateFinConsultation ? (
-                            format(localFilters.dateFinConsultation, "dd/MM")
-                          ) : (
-                            "Fin"
-                          )}
+                          {localFilters.dateFinConsultation
+                            ? format(localFilters.dateFinConsultation, "dd/MM/yy")
+                            : "Fin"}
                         </Button>
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-0">
@@ -261,11 +279,11 @@ const PatientFilters = ({ onFilterChange, activeFilters }: PatientFiltersProps) 
                 </div>
 
                 <div className="flex justify-between pt-4">
-                  <Button variant="outline" onClick={clearFilters} size="sm">
+                  <Button type="button" variant="outline" onClick={clearFilters} size="sm">
                     <RotateCcw className="w-4 h-4 mr-2" />
                     Réinitialiser
                   </Button>
-                  <Button onClick={applyFilters} size="sm" className="medical-gradient">
+                  <Button type="button" onClick={applyFilters} size="sm" className="medical-gradient">
                     Appliquer
                   </Button>
                 </div>
@@ -275,7 +293,7 @@ const PatientFilters = ({ onFilterChange, activeFilters }: PatientFiltersProps) 
         </Popover>
 
         {getActiveFilterCount() > 0 && (
-          <Button variant="ghost" onClick={clearFilters} size="sm">
+          <Button type="button" variant="ghost" onClick={clearFilters} size="sm">
             <RotateCcw className="w-4 h-4 mr-2" />
             Effacer tous
           </Button>
@@ -285,15 +303,13 @@ const PatientFilters = ({ onFilterChange, activeFilters }: PatientFiltersProps) 
       {getActiveFilterCount() > 0 && (
         <div className="flex flex-wrap gap-2">
           {Object.entries(activeFilters).map(([key, value]) => (
-            <Badge
-              key={key}
-              variant="secondary"
-              className="flex items-center space-x-1 px-2 py-1"
-            >
-              <span className="text-xs">{getFilterLabel(key as keyof FilterCriteria, value)}</span>
+            <Badge key={key} variant="secondary" className="flex items-center space-x-1 px-2 py-1">
+              <span className="text-xs">{getFilterLabel(key as keyof PatientFilterCriteria, value)}</span>
               <button
-                onClick={() => removeFilter(key as keyof FilterCriteria)}
-                className="ml-1 hover:bg-gray-200 rounded-full p-0.5"
+                type="button"
+                aria-label={`Supprimer le filtre ${key}`}
+                onClick={() => removeFilter(key as keyof PatientFilterCriteria)}
+                className="ml-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-full p-0.5"
               >
                 <X className="w-3 h-3" />
               </button>
