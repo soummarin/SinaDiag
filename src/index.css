@@ -6,6 +6,7 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     --background: 210 40% 98%; /* slate-50 */
     --foreground: 222.2 84% 4.9%; /* slate-900 */
 
@@ -47,6 +48,7 @@
   }
 
   .dark {
+    color-scheme: dark;
     --background: 222.2 84% 4.9%; /* slate-900 */
     --foreground: 210 40% 98%; /* slate-50 */
 
@@ -121,4 +123,26 @@
   .medical-shadow {
     box-shadow: 0 4px 20px rgba(14, 165, 233, 0.15);
   }
+}
+
+dialog:modal,
+[role="dialog"] {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
