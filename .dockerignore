@@ -1,0 +1,12 @@
+.git
+.venv
+node_modules
+dist
+mobile
+backend/.env
+backend/data/*.db*
+backend/data/.jwt_secret
+backend/data/backups
+backend/data/dataset
+backend/__pycache__
+.DS_Store

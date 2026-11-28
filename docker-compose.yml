@@ -1,0 +1,34 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sinadiag-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      SINADIAG_DATA_DIR: /app/data
+      SINADIAG_DB_PATH: /app/data/sinadiag.db
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080,http://localhost}
+    volumes:
+      - sinadiag_data:/app/data
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        VITE_API_URL: ""
+    container_name: sinadiag-web
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+volumes:
+  sinadiag_data:
