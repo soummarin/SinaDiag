@@ -390,25 +390,27 @@ export default function Consultation() {
   };
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div className="flex flex-wrap items-center gap-4">
-        <SidebarTrigger />
-        <div>
-          <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100">Consultation IA</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm">
-            Sélectionnez les symptômes observés pour obtenir un diagnostic assisté par IA et l'enregistrer
-          </p>
+    <div className="space-y-6 min-w-0 animate-fade-in">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 min-w-0">
+        <div className="flex items-start sm:items-center gap-3 min-w-0">
+          <SidebarTrigger className="shrink-0 mt-1 sm:mt-0" />
+          <div className="min-w-0">
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-800 dark:text-slate-100">Consultation IA</h1>
+            <p className="text-slate-500 dark:text-slate-400 text-sm">
+              Sélectionnez les symptômes observés pour obtenir un diagnostic assisté par IA et l'enregistrer
+            </p>
+          </div>
         </div>
         {!isLoadingSymptoms && allSymptoms.length > 0 && (
-          <Badge variant="outline" className="ml-auto text-medical-600 border-medical-300">
-            <Shield className="w-3 h-3 mr-1" />
+          <Badge variant="outline" className="self-start sm:self-auto text-medical-600 border-medical-300 max-w-full shrink-0">
+            <Shield className="w-3 h-3 mr-1 shrink-0" />
             {modelInfo?.symptom_count ?? allSymptoms.length} symptômes · {modelInfo?.disease_count ?? 41} maladies
           </Badge>
         )}
       </div>
 
       <Tabs defaultValue="diagnostic">
-        <TabsList className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+        <TabsList className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 max-w-full h-auto flex-wrap">
           <TabsTrigger value="diagnostic">Nouveau Diagnostic IA</TabsTrigger>
           <TabsTrigger value="historique">
             <History className="w-4 h-4 mr-2" />
@@ -552,7 +554,7 @@ export default function Consultation() {
             </div>
 
             {/* AI Panel */}
-            <div className="w-full lg:w-96 flex-shrink-0">
+            <div className="w-full lg:w-96 flex-shrink-0 min-w-0">
               <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden lg:sticky lg:top-6">
                 <div className="bg-gradient-to-br from-medical-600 to-sky-600 p-5">
                   <div className="flex items-center gap-3 mb-1">
@@ -562,9 +564,8 @@ export default function Consultation() {
                     <div>
                       <h2 className="text-base font-bold text-white">SinaDiag AI</h2>
                       <p className="text-xs text-blue-100">
-                        {modelInfo?.model_version || "RF-v2.0"} · {modelInfo?.disease_count ?? 41} maladies ·{" "}
+                        {modelInfo?.model_version || "RF-v2.0"} · {modelInfo?.disease_count ?? 41} pathologies ·{" "}
                         {modelInfo?.symptom_count ?? allSymptoms.length} symptômes
-                        {modelInfo?.testing_csv_accuracy ? ` · ${modelInfo.testing_csv_accuracy}%` : ""}
                       </p>
                     </div>
                   </div>
@@ -626,8 +627,8 @@ export default function Consultation() {
                   )}
 
                   {prediction && !isAnalyzing && (
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
+                    <div className="space-y-3 min-w-0">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <div className="w-2 h-2 rounded-full bg-medical-500 animate-pulse" />
                           <p className="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-widest">
@@ -644,6 +645,10 @@ export default function Consultation() {
                         <ConfidenceBar key={`${pred.disease}-${i}`} label={pred.disease} confidence={pred.confidence} rank={i} />
                       ))}
 
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                        Scores = parts de votes Random Forest (non calibrées, à visée exploratoire) · attribution XAI contrefactuelle.
+                      </p>
+
                       {prediction.explanations && prediction.explanations.length > 0 && (
                         <div className="p-3 rounded-xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/20 space-y-2">
                           <p className="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wide flex items-center gap-1.5">
@@ -652,8 +657,8 @@ export default function Consultation() {
                           </p>
                           <div className="space-y-1.5">
                             {prediction.explanations.slice(0, 5).map((exp) => (
-                              <div key={exp.symptom} className="flex items-center justify-between text-xs">
-                                <span className="text-slate-700 dark:text-slate-300 truncate pr-2">{exp.label}</span>
+                              <div key={exp.symptom} className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-1.5 text-xs min-w-0">
+                                <span className="text-slate-700 dark:text-slate-300 truncate min-w-0">{exp.label}</span>
                                 <Badge variant="outline" className="text-[11px] font-mono shrink-0">
                                   {exp.delta_confidence >= 0 ? "+" : ""}
                                   {exp.delta_confidence}% · imp {exp.global_importance}%
@@ -665,7 +670,7 @@ export default function Consultation() {
                       )}
 
                       {prediction.rag_context && (
-                        <div className="p-3 rounded-xl border border-emerald-100 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/20 space-y-1.5 text-xs">
+                        <div className="p-3 rounded-xl border border-emerald-100 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/20 space-y-1.5 text-xs break-words">
                           <p className="font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide flex items-center gap-1.5">
                             <BookOpen className="w-3.5 h-3.5" />
                             RAG · {prediction.rag_context.specialty}
