@@ -1,0 +1,239 @@
+{
+  "manifest_version": "1.0",
+  "project": "SinaDiag — AI-Powered Clinical Decision Support Platform",
+  "feature_schema_sha256": "ea4f16af0bcb95e82fd76440845b9e977c7a559a511c678892741eabe45c121d",
+  "release_packages": [
+    {
+      "archive": "sinadiag-nb3-production-bundle-v1.tar.gz",
+      "local_staging_path": "release_artifacts/sinadiag-nb3-production-bundle-v1.tar.gz",
+      "size_bytes": 2974754,
+      "size_human": "2.84 MB",
+      "sha256": "3daf379127b28c06366208fea68276c3636dad412cfd6496edc9182845e3637e",
+      "distribution": "github_release_asset (not yet uploaded)",
+      "role": "NB3 Optuna-calibrated XGBoost + RandomForest bundle consumed by NB4 reproducibility (and drop-in backend compatible)",
+      "contents": [
+        "notebooks/sinadiag_production/model.pkl",
+        "notebooks/sinadiag_production/model_xgb.pkl",
+        "notebooks/sinadiag_production/classes.pkl",
+        "notebooks/sinadiag_production/symptoms.pkl",
+        "notebooks/sinadiag_production/feature_schema.json",
+        "notebooks/sinadiag_production/metrics.json"
+      ]
+    },
+    {
+      "archive": "sinadiag-vision-efficientnet-b3-v1.tar.gz",
+      "local_staging_path": "release_artifacts/sinadiag-vision-efficientnet-b3-v1.tar.gz",
+      "size_bytes": 41561796,
+      "size_human": "39.64 MB",
+      "sha256": "73f7cf61b8a9b0d42b3da1d55c9c849073b91faf81e5022950b3d3f5e22d4a6a",
+      "distribution": "github_release_asset (not yet uploaded)",
+      "role": "Optional PyTorch EfficientNet-B3 chest X-ray classifier weights (NORMAL vs PNEUMONIA) for /scanner (/api/predict_image)",
+      "contents": [
+        "backend/data/medical_vision_model_v1.pth",
+        "backend/data/medical_vision_classes.json"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "filename": "Training.csv",
+      "relative_path": "backend/data/Training.csv",
+      "size_bytes": 1380256,
+      "size_human": "1.32 MB",
+      "sha256": "4ec0d80a829b1588b5b3290d29051017783992bec8331c93255a41660aa43f58",
+      "distribution": "git",
+      "role": "Raw canonical synthetic benchmark dataset (4,920 rows / 304 unique patterns)",
+      "reproduction": "Tracked source benchmark"
+    },
+    {
+      "filename": "Testing.csv",
+      "relative_path": "backend/data/Testing.csv",
+      "size_bytes": 13781,
+      "size_human": "13.46 KB",
+      "sha256": "f4f8e2eefad5401948aa355d082d9f51c7f0546f9f01fd836e5bbd964d7bad21",
+      "distribution": "git",
+      "role": "Benchmark test split (42 rows, 41 repeated from Training.csv; leakage-audited)",
+      "reproduction": "Tracked source benchmark"
+    },
+    {
+      "filename": "model.pkl",
+      "relative_path": "backend/data/model.pkl",
+      "size_bytes": 10924594,
+      "size_human": "10.42 MB",
+      "sha256": "e10eaaba5aaee395b01134f550ce0dde279719812eadc30444ed4ebfd579632c",
+      "distribution": "git",
+      "role": "Required backend tabular RandomForest classifier (132 features -> 41 diseases)",
+      "reproduction": "cd backend && python train.py"
+    },
+    {
+      "filename": "symptoms.pkl",
+      "relative_path": "backend/data/symptoms.pkl",
+      "size_bytes": 2326,
+      "size_human": "2.27 KB",
+      "sha256": "be7a6b55f6862bf89071706c487235168fb867b2a7d7cb4f8d349d4159bb0a91",
+      "distribution": "git",
+      "role": "Canonical ordered 132-feature list for backend inference",
+      "reproduction": "cd backend && python train.py"
+    },
+    {
+      "filename": "classes.pkl",
+      "relative_path": "backend/data/classes.pkl",
+      "size_bytes": 675,
+      "size_human": "675 B",
+      "sha256": "938bed3ac70593d666bec72f36caf8245f5b6cacb3ab536eadab0d3f1fe71f5b",
+      "distribution": "git",
+      "role": "Canonical 41 stripped disease class labels",
+      "reproduction": "cd backend && python train.py"
+    },
+    {
+      "filename": "feature_schema.json",
+      "relative_path": "backend/data/feature_schema.json",
+      "size_bytes": 15373,
+      "size_human": "15.01 KB",
+      "sha256": "e9932b258b42f3ed450c5cca66c8337a02e6bfeaa865b522ff1f65599d5f6c65",
+      "distribution": "git",
+      "role": "SHA-256 verified 132-feature contract used at backend startup",
+      "reproduction": "cd backend && python train.py"
+    },
+    {
+      "filename": "metrics.json",
+      "relative_path": "backend/data/metrics.json",
+      "size_bytes": 734,
+      "size_human": "734 B",
+      "sha256": "b18f0ab87d868d80d835efdc18b5c90c4e5e67d0c843ac05a939b893056a8aa8",
+      "distribution": "git",
+      "role": "Deduplicated CV and model evaluation metrics for backend model",
+      "reproduction": "cd backend && python train.py"
+    },
+    {
+      "filename": "evaluation_report.json",
+      "relative_path": "backend/data/evaluation_report.json",
+      "size_bytes": 13114,
+      "size_human": "12.81 KB",
+      "sha256": "56c4c885566506b6311bd549aa3e74e195df38fd91c8fa50db310680bf0a6321",
+      "distribution": "git",
+      "role": "Leakage-audited model evaluation report",
+      "reproduction": "cd backend && python train.py"
+    },
+    {
+      "filename": "medical_vision_classes.json",
+      "relative_path": "backend/data/medical_vision_classes.json",
+      "size_bytes": 136,
+      "size_human": "136 B",
+      "sha256": "fdff719c6f39a640c0c803401da6723bfdae7d029ae988aa45fa7724e8eb3a0b",
+      "distribution": "git",
+      "role": "Vision CNN label list [\"NORMAL\", \"PNEUMONIA\"]",
+      "reproduction": "Included in Git & Vision Release bundle"
+    },
+    {
+      "filename": "medical_vision_model_v1.pth",
+      "relative_path": "backend/data/medical_vision_model_v1.pth",
+      "size_bytes": 44928805,
+      "size_human": "42.85 MB",
+      "sha256": "11c04ed3887bf6848f062cb4233d8850c6c2e17c126e608c5e7ea0ea98fa4378",
+      "distribution": "github_release",
+      "role": "Optional PyTorch EfficientNet-B3 chest X-ray weights (/api/predict_image)",
+      "reproduction": "Extract sinadiag-vision-efficientnet-b3-v1.tar.gz at repo root or run NB2"
+    },
+    {
+      "filename": "shared_feature_schema.json",
+      "relative_path": "notebooks/shared_feature_schema.json",
+      "size_bytes": 15788,
+      "size_human": "15.42 KB",
+      "sha256": "b693cfce58b2383e11faf6db97422cc9c741f29fb50ab34ba888fc63c7fa8f91",
+      "distribution": "git",
+      "role": "Single source of truth 132-feature SHA-256 contract across NB1/NB3/NB4/Backend",
+      "reproduction": "Tracked schema contract"
+    },
+    {
+      "filename": "integration_contract.json",
+      "relative_path": "notebooks/integration_contract.json",
+      "size_bytes": 5344,
+      "size_human": "5.22 KB",
+      "sha256": "95c29f1b5b6abf263ec5c45d9a1b1094652419a6c872c2472b643a077c904bb1",
+      "distribution": "git",
+      "role": "Cross-notebook & backend artifact compatibility contract",
+      "reproduction": "Tracked contract"
+    },
+    {
+      "filename": "feature_schema.json",
+      "relative_path": "notebooks/sinadiag_production/feature_schema.json",
+      "size_bytes": 4216,
+      "size_human": "4.12 KB",
+      "sha256": "a9d668a5caecb61bc96db463e181dc8849c0c6741ebbe603cfcdd8510b0b2cd9",
+      "distribution": "git",
+      "role": "NB3 canonical schema verification JSON",
+      "reproduction": "Generated by NB3"
+    },
+    {
+      "filename": "metrics.json",
+      "relative_path": "notebooks/sinadiag_production/metrics.json",
+      "size_bytes": 1938,
+      "size_human": "1.89 KB",
+      "sha256": "0ae6ccff89fd92ce6d373898422a1618483eb21a37ed33db4299983dad3460c1",
+      "distribution": "git",
+      "role": "NB3 Optuna calibration evaluation metrics JSON",
+      "reproduction": "Generated by NB3"
+    },
+    {
+      "filename": "symptoms.pkl",
+      "relative_path": "notebooks/sinadiag_production/symptoms.pkl",
+      "size_bytes": 2326,
+      "size_human": "2.27 KB",
+      "sha256": "be7a6b55f6862bf89071706c487235168fb867b2a7d7cb4f8d349d4159bb0a91",
+      "distribution": "git",
+      "role": "NB3 feature order pickle (2.3 KB)",
+      "reproduction": "Generated by NB3"
+    },
+    {
+      "filename": "classes.pkl",
+      "relative_path": "notebooks/sinadiag_production/classes.pkl",
+      "size_bytes": 902,
+      "size_human": "902 B",
+      "sha256": "eb57aad0c46db31e54cf7d85e4f81492c78654b28da804c9b04f02f275358960",
+      "distribution": "git",
+      "role": "NB3 LabelEncoder classes pickle (902 B)",
+      "reproduction": "Generated by NB3"
+    },
+    {
+      "filename": "model.pkl",
+      "relative_path": "notebooks/sinadiag_production/model.pkl",
+      "size_bytes": 27254718,
+      "size_human": "25.99 MB",
+      "sha256": "561afb5b79fc524676250d8c779f67012c98001957810e61bf8805915dd76ed4",
+      "distribution": "github_release",
+      "role": "NB3 500-tree RandomForest production artifact consumed by NB4",
+      "reproduction": "Extract sinadiag-nb3-production-bundle-v1.tar.gz at repo root or run NB3"
+    },
+    {
+      "filename": "model_xgb.pkl",
+      "relative_path": "notebooks/sinadiag_production/model_xgb.pkl",
+      "size_bytes": 21672108,
+      "size_human": "20.67 MB",
+      "sha256": "a69b763ad778a81cc4ea6bb064294fb400f2323e5814abc94af69b60c1dbf463",
+      "distribution": "github_release",
+      "role": "NB3 Isotonic CalibratedClassifierCV + Optuna XGBClassifier bundle",
+      "reproduction": "Extract sinadiag-nb3-production-bundle-v1.tar.gz at repo root or run NB3"
+    },
+    {
+      "filename": "model.pkl",
+      "relative_path": "notebooks/sinadiag_model_v3/model.pkl",
+      "size_bytes": 27254718,
+      "size_human": "25.99 MB",
+      "sha256": "561afb5b79fc524676250d8c779f67012c98001957810e61bf8805915dd76ed4",
+      "distribution": "gitignored_redundant",
+      "role": "Intermediate NB1 RandomForest export (redundant with backend/train.py & NB3)",
+      "reproduction": "Regenerated locally by running NB1"
+    },
+    {
+      "filename": "disease_kb.index",
+      "relative_path": "notebooks/sinadiag_nlp_final/disease_kb.index",
+      "size_bytes": 125997,
+      "size_human": "123.04 KB",
+      "sha256": "e3eb9731629f9b8649bebb9a16ae2c061bd493e56546947f00035c5a52721e5c",
+      "distribution": "gitignored_regenerated",
+      "role": "FAISS FlatIP knowledge-base index for NB4",
+      "reproduction": "Regenerated locally by running NB4"
+    }
+  ]
+}
