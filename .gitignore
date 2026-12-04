@@ -37,3 +37,17 @@ backend/data/users.json
 backend/data/avatars/
 backend/data/*.db
 
+# Generated root notebook plots (plots are embedded inside notebooks/*.ipynb)
+notebooks/*.png
+
+# Heavy binary checkpoints (distributed via GitHub Releases; see docs/ARTIFACT_MANIFEST.json)
+backend/data/*.pth
+notebooks/sinadiag_production/model.pkl
+notebooks/sinadiag_production/model_xgb.pkl
+release_artifacts/
+
+# Redundant intermediate / regenerable notebook outputs
+notebooks/sinadiag_model_v3/
+notebooks/sinadiag_nlp_final/figures/
+notebooks/sinadiag_nlp_final/*.index
+
