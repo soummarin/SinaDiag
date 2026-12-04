@@ -1,0 +1,925 @@
+{
+  "Case 1": {
+    "status": "ok",
+    "disclaimer": "Experimental decision-support prototype. Not a validated medical device and not a diagnosis. Outputs require interpretation by a qualified clinician.",
+    "note_original": "Patient avec fièvre élevée, frissons, sueurs nocturnes et fatigue intense. Retour de voyage en Afrique subsaharienne il y a 5 jours.",
+    "nlp": {
+      "confirmed_symptoms": [
+        "high_fever",
+        "chills",
+        "sweating",
+        "fatigue"
+      ],
+      "confirmed_columns": [
+        "chills",
+        "fatigue",
+        "high_fever",
+        "sweating"
+      ],
+      "evidence": [
+        {
+          "symptom": "high_fever",
+          "matched_text": "fièvre élevée",
+          "strategy": "lexicon_fr"
+        },
+        {
+          "symptom": "chills",
+          "matched_text": "frissons",
+          "strategy": "lexicon_fr"
+        },
+        {
+          "symptom": "sweating",
+          "matched_text": "sueurs nocturnes",
+          "strategy": "lexicon_fr"
+        },
+        {
+          "symptom": "fatigue",
+          "matched_text": "fatigue",
+          "strategy": "lexicon_fr"
+        }
+      ],
+      "negated_symptoms": [],
+      "uncertain_symptoms": [],
+      "historical_symptoms": [],
+      "hypothetical_symptoms": [],
+      "family_context_symptoms": [],
+      "ambiguous_mentions": [],
+      "unsupported_concepts": [],
+      "spacy_status": "loaded fr_core_news_sm (spaCy 3.8.18)"
+    },
+    "semantic": {
+      "suggestions": [],
+      "suppressed": [],
+      "near_misses": [
+        {
+          "symptom": "spinning_movements",
+          "score": 0.4544,
+          "segment": "de voyage en Afrique subsaharienne il y a 5 jours",
+          "note": "below threshold: NOT a suggestion"
+        }
+      ],
+      "segments": [
+        "de voyage en Afrique subsaharienne il y a 5 jours"
+      ],
+      "threshold": 0.8,
+      "note": "Unconfirmed similarity suggestions; NOT merged into the symptom vector; NOT probabilities.",
+      "strategy": "multi_vector"
+    },
+    "ml": {
+      "available": true,
+      "model_source": "external_nb3_artifact:sinadiag_production/model.pkl",
+      "n_input_symptoms": 4,
+      "input_columns": [
+        "chills",
+        "fatigue",
+        "high_fever",
+        "sweating"
+      ],
+      "unknown_columns_ignored": [],
+      "predictions": [
+        {
+          "rank": 1,
+          "disease_label": "Heart attack",
+          "disease": "Heart attack",
+          "score": 0.15,
+          "score_type": "rf_vote_share_uncalibrated",
+          "extracted_symptoms_seen_in_class_training_rows": [
+            "sweating"
+          ],
+          "extracted_symptoms_never_seen_in_class": [
+            "chills",
+            "fatigue",
+            "high_fever"
+          ]
+        },
+        {
+          "rank": 2,
+          "disease_label": "Malaria",
+          "disease": "Malaria",
+          "score": 0.15,
+          "score_type": "rf_vote_share_uncalibrated",
+          "extracted_symptoms_seen_in_class_training_rows": [
+            "chills",
+            "high_fever",
+            "sweating"
+          ],
+          "extracted_symptoms_never_seen_in_class": [
+            "fatigue"
+          ]
+        },
+        {
+          "rank": 3,
+          "disease_label": "Allergy",
+          "disease": "Allergy",
+          "score": 0.14,
+          "score_type": "rf_vote_share_uncalibrated",
+          "extracted_symptoms_seen_in_class_training_rows": [
+            "chills"
+          ],
+          "extracted_symptoms_never_seen_in_class": [
+            "fatigue",
+            "high_fever",
+            "sweating"
+          ]
+        },
+        {
+          "rank": 4,
+          "disease_label": "Bronchial Asthma",
+          "disease": "Bronchial Asthma",
+          "score": 0.108,
+          "score_type": "rf_vote_share_uncalibrated",
+          "extracted_symptoms_seen_in_class_training_rows": [
+            "fatigue",
+            "high_fever"
+          ],
+          "extracted_symptoms_never_seen_in_class": [
+            "chills",
+            "sweating"
+          ]
+        },
+        {
+          "rank": 5,
+          "disease_label": "AIDS",
+          "disease": "AIDS",
+          "score": 0.086,
+          "score_type": "rf_vote_share_uncalibrated",
+          "extracted_symptoms_seen_in_class_training_rows": [
+            "high_fever"
+          ],
+          "extracted_symptoms_never_seen_in_class": [
+            "chills",
+            "fatigue",
+            "sweating"
+          ]
+        }
+      ],
+      "warnings": [
+        "Top score is low (0.15): no class dominates; treat as non-informative.",
+        "Top-2 scores are nearly tied: ranking is not meaningful."
+      ],
+      "score_semantics": "rf_vote_share_uncalibrated: mean tree vote, NOT a calibrated probability and NOT a diagnosis."
+    },
+    "rag": {
+      "query": "Patient avec fièvre élevée, frissons, sueurs nocturnes et fatigue intense. Retour de voyage en Afrique subsaharienne il y a 5 jours.",
+      "results": [
+        {
+          "dataset_label": "Malaria",
+          "disease": "Malaria",
+          "score": 0.6248,
+          "score_type": "cosine_similarity (retrieval relevance, NOT diagnostic confidence)",
+          "best_chunk_type": "manifestations_diff",
+          "document": {
+            "overview": "A mosquito-borne parasitic disease; WHO states first symptoms usually appear 10–15 days after the infective bite.",
+            "manifestations": "Fever, chills, sweats, headache, nausea, vomiting, muscle pain and fatigue; typically after exposure in an endemic area.",
+            "differentials": "Dengue, typhoid, influenza and other febrile illnesses of travellers.",
+            "assessment": "Blood microscopy or rapid diagnostic test.",
+            "management": "Prompt antimalarial treatment (WHO recommends artemisinin-based combination therapy for P. falciparum); severe malaria is an emergency.",
+            "red_flags": "Fever after travel to a malaria area should be assessed urgently; confusion, severe weakness, breathing difficulty or jaundice are danger signs.",
+            "sources": [
+              {
+                "name": "WHO fact sheet — Malaria",
+                "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+                "url_verified": true
+              }
+            ]
+          }
+        },
+        {
+          "dataset_label": "Common Cold",
+          "disease": "Common cold",
+          "score": 0.5397,
+          "score_type": "cosine_similarity (retrieval relevance, NOT diagnostic confidence)",
+          "best_chunk_type": "manifestations_diff",
+          "document": {
+            "overview": "A mild, self-limiting viral infection of the upper respiratory tract.",
+            "manifestations": "Blocked or runny nose, sneezing, sore throat, cough, mild fever, headache and tiredness; usually settles within 1–2 weeks.",
+            "differentials": "Influenza, allergic rhinitis, COVID-19 and other respiratory infections.",
+            "assessment": "Clinical assessment.",
+            "management": "Rest, fluids and symptom relief.",
+            "red_flags": "Breathing difficulty, chest pain or symptoms that worsen or persist.",
+            "sources": [
+              {
+                "name": "NHS — Common cold",
+                "url": "https://www.nhs.uk/conditions/common-cold/",
+                "url_verified": true
+              }
+            ]
+          }
+        },
+        {
+          "dataset_label": "Tuberculosis",
+          "disease": "Tuberculosis",
+          "score": 0.5239,
+          "score_type": "cosine_similarity (retrieval relevance, NOT diagnostic confidence)",
+          "best_chunk_type": "manifestations_diff",
+          "document": {
+            "overview": "A bacterial infection (Mycobacterium tuberculosis) that mainly affects the lungs.",
+            "manifestations": "Persistent cough (sometimes with blood), chest pain, weakness or fatigue, weight loss, fever and night sweats.",
+            "differentials": "Pneumonia, lung cancer, HIV-related infections.",
+            "assessment": "Molecular tests, sputum microscopy/culture and chest X-ray.",
+            "management": "Multi-drug antibiotic regimen taken for several months under supervision.",
+            "red_flags": "",
+            "sources": [
+              {
+                "name": "WHO fact sheet — Tuberculosis",
+                "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+                "url_verified": true
+              }
+            ]
+          }
+        }
+      ],
+      "note": "Cosine similarity of the ORIGINAL note to educational documents; not diagnostic confidence.",
+      "strategy": "text2",
+      "query_mode": "note+symptoms"
+    },
+    "llm": {
+      "provider": "fallback_template",
+      "model": null,
+      "is_llm": false,
+      "content": {
+        "summary": "Résumé automatique (modèle de texte fixe, sans LLM) : 4 symptôme(s) confirmé(s) par l'analyse du texte. Aucune conclusion diagnostique ne peut être tirée de ce résultat.",
+        "symptom_observations": [
+          "Symptôme extrait : high_fever",
+          "Symptôme extrait : chills",
+          "Symptôme extrait : sweating",
+          "Symptôme extrait : fatigue"
+        ],
+        "ml_context": "Scores du classifieur (parts de votes de la forêt aléatoire, NON calibrés, NON des probabilités) : Heart attack 0.15, Malaria 0.15, Allergy 0.14",
+        "educational_notes": [
+          "Malaria : A mosquito-borne parasitic disease; WHO states first symptoms usually appear 10–15 days after the infective bite.",
+          "Common cold : A mild, self-limiting viral infection of the upper respiratory tract.",
+          "Tuberculosis : A bacterial infection (Mycobacterium tuberculosis) that mainly affects the lungs."
+        ],
+        "limitations": [
+          "Prototype expérimental non validé cliniquement.",
+          "Les scores de similarité et du classifieur ne sont pas des probabilités diagnostiques.",
+          "Top score is low (0.15): no class dominates; treat as non-informative.",
+          "Top-2 scores are nearly tied: ranking is not meaningful."
+        ],
+        "clarifying_questions": []
+      },
+      "attempts": [
+        {
+          "provider": "gemini",
+          "ok": false,
+          "error": "RuntimeError: GEMINI_API_KEY not set (env var or Kaggle Secret)"
+        },
+        {
+          "provider": "ollama",
+          "ok": false,
+          "error": "ConnectionError: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/tags (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connec"
+        }
+      ],
+      "label": "Deterministic template — NO language model was used"
+    },
+    "warnings": [
+      "Top score is low (0.15): no class dominates; treat as non-informative.",
+      "Top-2 scores are nearly tied: ranking is not meaningful."
+    ],
+    "stage_errors": {},
+    "stage_status": {
+      "nlp": "ok",
+      "semantic": "ok",
+      "ml": "ok",
+      "rag": "ok",
+      "llm": "ok"
+    },
+    "timings_s": {
+      "nlp": 0.007,
+      "semantic": 0.0,
+      "ml": 0.052,
+      "rag": 0.079,
+      "llm": 0.003
+    },
+    "integration": {
+      "ml_model_source": "external_nb3_artifact:sinadiag_production/model.pkl",
+      "ml_model_is_external_nb1_nb3": true,
+      "feature_schema_sha256": "ea4f16af0bcb95e82fd76440845b9e977c7a559a511c678892741eabe45c121d",
+      "schema_version": "nb4-result-v2"
+    }
+  },
+  "Case 2": {
+    "status": "ok",
+    "disclaimer": "Experimental decision-support prototype. Not a validated medical device and not a diagnosis. Outputs require interpretation by a qualified clinician.",
+    "note_original": "Douleur thoracique oppressive, essoufflement au repos, palpitations et jambes enflées chez un patient obèse de 58 ans.",
+    "nlp": {
+      "confirmed_symptoms": [
+        "chest_pain",
+        "breathlessness",
+        "palpitations",
+        "swollen_legs",
+        "obesity"
+      ],
+      "confirmed_columns": [
+        "breathlessness",
+        "chest_pain",
+        "obesity",
+        "swollen_legs",
+        "palpitations"
+      ],
+      "evidence": [
+        {
+          "symptom": "chest_pain",
+          "matched_text": "Douleur thoracique",
+          "strategy": "lexicon_fr"
+        },
+        {
+          "symptom": "breathlessness",
+          "matched_text": "essoufflement",
+          "strategy": "lexicon_fr"
+        },
+        {
+          "symptom": "palpitations",
+          "matched_text": "palpitations",
+          "strategy": "lexicon_fr"
+        },
+        {
+          "symptom": "swollen_legs",
+          "matched_text": "jambes enflées",
+          "strategy": "lexicon_fr"
+        },
+        {
+          "symptom": "obesity",
+          "matched_text": "obèse",
+          "strategy": "lexicon_fr"
+        }
+      ],
+      "negated_symptoms": [],
+      "uncertain_symptoms": [],
+      "historical_symptoms": [],
+      "hypothetical_symptoms": [],
+      "family_context_symptoms": [],
+      "ambiguous_mentions": [],
+      "unsupported_concepts": [],
+      "spacy_status": "loaded fr_core_news_sm (spaCy 3.8.18)"
+    },
+    "semantic": {
+      "suggestions": [],
+      "suppressed": [],
+      "near_misses": [],
+      "segments": [],
+      "threshold": 0.8,
+      "note": "Unconfirmed similarity suggestions; NOT merged into the symptom vector; NOT probabilities.",
+      "strategy": "multi_vector"
+    },
+    "ml": {
+      "available": true,
+      "model_source": "external_nb3_artifact:sinadiag_production/model.pkl",
+      "n_input_symptoms": 5,
+      "input_columns": [
+        "breathlessness",
+        "chest_pain",
+        "obesity",
+        "palpitations",
+        "swollen_legs"
+      ],
+      "unknown_columns_ignored": [],
+      "predictions": [
+        {
+          "rank": 1,
+          "disease_label": "Heart attack",
+          "disease": "Heart attack",
+          "score": 0.364,
+          "score_type": "rf_vote_share_uncalibrated",
+          "extracted_symptoms_seen_in_class_training_rows": [
+            "breathlessness",
+            "chest_pain"
+          ],
+          "extracted_symptoms_never_seen_in_class": [
+            "obesity",
+            "palpitations",
+            "swollen_legs"
+          ]
+        },
+        {
+          "rank": 2,
+          "disease_label": "Varicose veins",
+          "disease": "Varicose veins",
+          "score": 0.256,
+          "score_type": "rf_vote_share_uncalibrated",
+          "extracted_symptoms_seen_in_class_training_rows": [
+            "obesity",
+            "swollen_legs"
+          ],
+          "extracted_symptoms_never_seen_in_class": [
+            "breathlessness",
+            "chest_pain",
+            "palpitations"
+          ]
+        },
+        {
+          "rank": 3,
+          "disease_label": "Hypoglycemia",
+          "disease": "Hypoglycemia",
+          "score": 0.134,
+          "score_type": "rf_vote_share_uncalibrated",
+          "extracted_symptoms_seen_in_class_training_rows": [
+            "palpitations"
+          ],
+          "extracted_symptoms_never_seen_in_class": [
+            "breathlessness",
+            "chest_pain",
+            "obesity",
+            "swollen_legs"
+          ]
+        },
+        {
+          "rank": 4,
+          "disease_label": "Hypertension ",
+          "disease": "Hypertension",
+          "score": 0.052,
+          "score_type": "rf_vote_share_uncalibrated",
+          "extracted_symptoms_seen_in_class_training_rows": [
+            "chest_pain"
+          ],
+          "extracted_symptoms_never_seen_in_class": [
+            "breathlessness",
+            "obesity",
+            "palpitations",
+            "swollen_legs"
+          ]
+        },
+        {
+          "rank": 5,
+          "disease_label": "Diabetes ",
+          "disease": "Diabetes",
+          "score": 0.032,
+          "score_type": "rf_vote_share_uncalibrated",
+          "extracted_symptoms_seen_in_class_training_rows": [
+            "obesity"
+          ],
+          "extracted_symptoms_never_seen_in_class": [
+            "breathlessness",
+            "chest_pain",
+            "palpitations",
+            "swollen_legs"
+          ]
+        }
+      ],
+      "warnings": [],
+      "score_semantics": "rf_vote_share_uncalibrated: mean tree vote, NOT a calibrated probability and NOT a diagnosis."
+    },
+    "rag": {
+      "query": "Douleur thoracique oppressive, essoufflement au repos, palpitations et jambes enflées chez un patient obèse de 58 ans.",
+      "results": [
+        {
+          "dataset_label": "Heart attack",
+          "disease": "Heart attack (myocardial infarction)",
+          "score": 0.6002,
+          "score_type": "cosine_similarity (retrieval relevance, NOT diagnostic confidence)",
+          "best_chunk_type": "manifestations_diff",
+          "document": {
+            "overview": "Sudden blockage of blood flow to part of the heart muscle; a medical emergency.",
+            "manifestations": "Chest pain, pressure or tightness that may spread to the arm, jaw, neck or back; breathlessness, sweating, nausea, light-headedness and anxiety; symptoms can be atypical in women, older people and people with diabetes.",
+            "differentials": "Angina, pulmonary embolism, aortic dissection, pericarditis, GERD, pneumonia.",
+            "assessment": "ECG and cardiac troponin blood test.",
+            "management": "Emergency hospital treatment to restore blood flow.",
+            "red_flags": "Suspected heart attack: call emergency services immediately.",
+            "sources": [
+              {
+                "name": "WHO fact sheet — Cardiovascular diseases",
+                "url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
+                "url_verified": true
+              },
+              {
+                "name": "NHS — Heart attack",
+                "url": "https://www.nhs.uk/conditions/heart-attack/",
+                "url_verified": true
+              }
+            ]
+          }
+        },
+        {
+          "dataset_label": "Hyperthyroidism",
+          "disease": "Hyperthyroidism",
+          "score": 0.5343,
+          "score_type": "cosine_similarity (retrieval relevance, NOT diagnostic confidence)",
+          "best_chunk_type": "manifestations_diff",
+          "document": {
+            "overview": "An overactive thyroid gland producing too much thyroid hormone.",
+            "manifestations": "Weight loss despite good appetite, palpitations or fast heart rate, nervousness, irritability, heat intolerance, sweating, tremor, goitre, diarrhoea and menstrual changes.",
+            "differentials": "Anxiety disorders, diabetes, other causes of weight loss and palpitations.",
+            "assessment": "Blood tests: TSH and thyroid hormones.",
+            "management": "Anti-thyroid medicines, radioiodine or surgery.",
+            "red_flags": "",
+            "sources": [
+              {
+                "name": "NHS — Overactive thyroid",
+                "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/",
+                "url_verified": true
+              },
+              {
+                "name": "MedlinePlus — Hyperthyroidism",
+                "url": "https://medlineplus.gov/hyperthyroidism.html",
+                "url_verified": true
+              }
+            ]
+          }
+        },
+        {
+          "dataset_label": "Hypothyroidism",
+          "disease": "Hypothyroidism",
+          "score": 0.5342,
+          "score_type": "cosine_similarity (retrieval relevance, NOT diagnostic confidence)",
+          "best_chunk_type": "manifestations_diff",
+          "document": {
+            "overview": "An underactive thyroid gland producing too little thyroid hormone.",
+            "manifestations": "Tiredness, weight gain, feeling cold, constipation, dry skin, low mood, slow heart rate; a goitre may be present.",
+            "differentials": "Depression, anaemia and other causes of fatigue and weight gain.",
+            "assessment": "Blood tests: TSH and thyroid hormones.",
+            "management": "Daily thyroid hormone replacement.",
+            "red_flags": "",
+            "sources": [
+              {
+                "name": "NHS — Underactive thyroid",
+                "url": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/",
+                "url_verified": true
+              },
+              {
+                "name": "MedlinePlus — Hypothyroidism",
+                "url": "https://medlineplus.gov/hypothyroidism.html",
+                "url_verified": true
+              }
+            ]
+          }
+        }
+      ],
+      "note": "Cosine similarity of the ORIGINAL note to educational documents; not diagnostic confidence.",
+      "strategy": "text2",
+      "query_mode": "note+symptoms"
+    },
+    "llm": {
+      "provider": "fallback_template",
+      "model": null,
+      "is_llm": false,
+      "content": {
+        "summary": "Résumé automatique (modèle de texte fixe, sans LLM) : 5 symptôme(s) confirmé(s) par l'analyse du texte. Aucune conclusion diagnostique ne peut être tirée de ce résultat.",
+        "symptom_observations": [
+          "Symptôme extrait : chest_pain",
+          "Symptôme extrait : breathlessness",
+          "Symptôme extrait : palpitations",
+          "Symptôme extrait : swollen_legs",
+          "Symptôme extrait : obesity"
+        ],
+        "ml_context": "Scores du classifieur (parts de votes de la forêt aléatoire, NON calibrés, NON des probabilités) : Heart attack 0.36, Varicose veins 0.26, Hypoglycemia 0.13",
+        "educational_notes": [
+          "Heart attack (myocardial infarction) : Sudden blockage of blood flow to part of the heart muscle; a medical emergency.",
+          "Hyperthyroidism : An overactive thyroid gland producing too much thyroid hormone.",
+          "Hypothyroidism : An underactive thyroid gland producing too little thyroid hormone."
+        ],
+        "limitations": [
+          "Prototype expérimental non validé cliniquement.",
+          "Les scores de similarité et du classifieur ne sont pas des probabilités diagnostiques."
+        ],
+        "clarifying_questions": []
+      },
+      "attempts": [
+        {
+          "provider": "gemini",
+          "ok": false,
+          "error": "RuntimeError: GEMINI_API_KEY not set (env var or Kaggle Secret)"
+        },
+        {
+          "provider": "ollama",
+          "ok": false,
+          "error": "ConnectionError: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/tags (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connec"
+        }
+      ],
+      "label": "Deterministic template — NO language model was used"
+    },
+    "warnings": [],
+    "stage_errors": {},
+    "stage_status": {
+      "nlp": "ok",
+      "semantic": "ok",
+      "ml": "ok",
+      "rag": "ok",
+      "llm": "ok"
+    },
+    "timings_s": {
+      "nlp": 0.003,
+      "semantic": 0.0,
+      "ml": 0.04,
+      "rag": 0.104,
+      "llm": 0.002
+    },
+    "integration": {
+      "ml_model_source": "external_nb3_artifact:sinadiag_production/model.pkl",
+      "ml_model_is_external_nb1_nb3": true,
+      "feature_schema_sha256": "ea4f16af0bcb95e82fd76440845b9e977c7a559a511c678892741eabe45c121d",
+      "schema_version": "nb4-result-v2"
+    }
+  },
+  "Case 3": {
+    "status": "ok",
+    "disclaimer": "Experimental decision-support prototype. Not a validated medical device and not a diagnosis. Outputs require interpretation by a qualified clinician.",
+    "note_original": "Faim excessive, polyurie, fatigue chronique et perte de poids de 8 kg en 2 mois. Vision floue intermittente.",
+    "nlp": {
+      "confirmed_symptoms": [
+        "excessive_hunger",
+        "polyuria",
+        "fatigue",
+        "weight_loss",
+        "blurred_and_distorted_vision"
+      ],
+      "confirmed_columns": [
+        "fatigue",
+        "weight_loss",
+        "blurred_and_distorted_vision",
+        "excessive_hunger",
+        "polyuria"
+      ],
+      "evidence": [
+        {
+          "symptom": "excessive_hunger",
+          "matched_text": "Faim excessive",
+          "strategy": "lexicon_fr"
+        },
+        {
+          "symptom": "polyuria",
+          "matched_text": "polyurie",
+          "strategy": "lexicon_fr"
+        },
+        {
+          "symptom": "fatigue",
+          "matched_text": "fatigue",
+          "strategy": "lexicon_fr"
+        },
+        {
+          "symptom": "weight_loss",
+          "matched_text": "perte de poids",
+          "strategy": "lexicon_fr"
+        },
+        {
+          "symptom": "blurred_and_distorted_vision",
+          "matched_text": "Vision floue",
+          "strategy": "lexicon_fr"
+        }
+      ],
+      "negated_symptoms": [],
+      "uncertain_symptoms": [],
+      "historical_symptoms": [],
+      "hypothetical_symptoms": [],
+      "family_context_symptoms": [],
+      "ambiguous_mentions": [],
+      "unsupported_concepts": [],
+      "spacy_status": "loaded fr_core_news_sm (spaCy 3.8.18)"
+    },
+    "semantic": {
+      "suggestions": [],
+      "suppressed": [],
+      "near_misses": [],
+      "segments": [],
+      "threshold": 0.8,
+      "note": "Unconfirmed similarity suggestions; NOT merged into the symptom vector; NOT probabilities.",
+      "strategy": "multi_vector"
+    },
+    "ml": {
+      "available": true,
+      "model_source": "external_nb3_artifact:sinadiag_production/model.pkl",
+      "n_input_symptoms": 5,
+      "input_columns": [
+        "blurred_and_distorted_vision",
+        "excessive_hunger",
+        "fatigue",
+        "polyuria",
+        "weight_loss"
+      ],
+      "unknown_columns_ignored": [],
+      "predictions": [
+        {
+          "rank": 1,
+          "disease_label": "Diabetes ",
+          "disease": "Diabetes",
+          "score": 0.452,
+          "score_type": "rf_vote_share_uncalibrated",
+          "extracted_symptoms_seen_in_class_training_rows": [
+            "blurred_and_distorted_vision",
+            "excessive_hunger",
+            "fatigue",
+            "polyuria",
+            "weight_loss"
+          ],
+          "extracted_symptoms_never_seen_in_class": []
+        },
+        {
+          "rank": 2,
+          "disease_label": "Jaundice",
+          "disease": "Jaundice",
+          "score": 0.1,
+          "score_type": "rf_vote_share_uncalibrated",
+          "extracted_symptoms_seen_in_class_training_rows": [
+            "fatigue",
+            "weight_loss"
+          ],
+          "extracted_symptoms_never_seen_in_class": [
+            "blurred_and_distorted_vision",
+            "excessive_hunger",
+            "polyuria"
+          ]
+        },
+        {
+          "rank": 3,
+          "disease_label": "Migraine",
+          "disease": "Migraine",
+          "score": 0.076,
+          "score_type": "rf_vote_share_uncalibrated",
+          "extracted_symptoms_seen_in_class_training_rows": [
+            "blurred_and_distorted_vision",
+            "excessive_hunger"
+          ],
+          "extracted_symptoms_never_seen_in_class": [
+            "fatigue",
+            "polyuria",
+            "weight_loss"
+          ]
+        },
+        {
+          "rank": 4,
+          "disease_label": "Hyperthyroidism",
+          "disease": "Hyperthyroidism",
+          "score": 0.046,
+          "score_type": "rf_vote_share_uncalibrated",
+          "extracted_symptoms_seen_in_class_training_rows": [
+            "excessive_hunger",
+            "fatigue",
+            "weight_loss"
+          ],
+          "extracted_symptoms_never_seen_in_class": [
+            "blurred_and_distorted_vision",
+            "polyuria"
+          ]
+        },
+        {
+          "rank": 5,
+          "disease_label": "Hypoglycemia",
+          "disease": "Hypoglycemia",
+          "score": 0.04,
+          "score_type": "rf_vote_share_uncalibrated",
+          "extracted_symptoms_seen_in_class_training_rows": [
+            "blurred_and_distorted_vision",
+            "excessive_hunger",
+            "fatigue"
+          ],
+          "extracted_symptoms_never_seen_in_class": [
+            "polyuria",
+            "weight_loss"
+          ]
+        }
+      ],
+      "warnings": [],
+      "score_semantics": "rf_vote_share_uncalibrated: mean tree vote, NOT a calibrated probability and NOT a diagnosis."
+    },
+    "rag": {
+      "query": "Faim excessive, polyurie, fatigue chronique et perte de poids de 8 kg en 2 mois. Vision floue intermittente.",
+      "results": [
+        {
+          "dataset_label": "Diabetes ",
+          "disease": "Diabetes mellitus",
+          "score": 0.6719,
+          "score_type": "cosine_similarity (retrieval relevance, NOT diagnostic confidence)",
+          "best_chunk_type": "manifestations_diff",
+          "document": {
+            "overview": "A chronic condition of raised blood glucose caused by insufficient insulin production or action.",
+            "manifestations": "Increased thirst, frequent urination, increased hunger, unexplained weight loss, fatigue, blurred vision; slow-healing wounds and recurrent infections.",
+            "differentials": "Other causes of weight loss and polyuria such as hyperthyroidism, infection or diabetes insipidus.",
+            "assessment": "Fasting plasma glucose, HbA1c or oral glucose tolerance test.",
+            "management": "Lifestyle measures, glucose-lowering medicines or insulin; monitoring for complications.",
+            "red_flags": "Vomiting, abdominal pain, rapid breathing or drowsiness in a person with high glucose may indicate ketoacidosis (emergency).",
+            "sources": [
+              {
+                "name": "WHO fact sheet — Diabetes",
+                "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+                "url_verified": true
+              },
+              {
+                "name": "MedlinePlus — Diabetes",
+                "url": "https://medlineplus.gov/diabetes.html",
+                "url_verified": true
+              }
+            ]
+          }
+        },
+        {
+          "dataset_label": "Hyperthyroidism",
+          "disease": "Hyperthyroidism",
+          "score": 0.6216,
+          "score_type": "cosine_similarity (retrieval relevance, NOT diagnostic confidence)",
+          "best_chunk_type": "manifestations_diff",
+          "document": {
+            "overview": "An overactive thyroid gland producing too much thyroid hormone.",
+            "manifestations": "Weight loss despite good appetite, palpitations or fast heart rate, nervousness, irritability, heat intolerance, sweating, tremor, goitre, diarrhoea and menstrual changes.",
+            "differentials": "Anxiety disorders, diabetes, other causes of weight loss and palpitations.",
+            "assessment": "Blood tests: TSH and thyroid hormones.",
+            "management": "Anti-thyroid medicines, radioiodine or surgery.",
+            "red_flags": "",
+            "sources": [
+              {
+                "name": "NHS — Overactive thyroid",
+                "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/",
+                "url_verified": true
+              },
+              {
+                "name": "MedlinePlus — Hyperthyroidism",
+                "url": "https://medlineplus.gov/hyperthyroidism.html",
+                "url_verified": true
+              }
+            ]
+          }
+        },
+        {
+          "dataset_label": "Hypothyroidism",
+          "disease": "Hypothyroidism",
+          "score": 0.6105,
+          "score_type": "cosine_similarity (retrieval relevance, NOT diagnostic confidence)",
+          "best_chunk_type": "manifestations_diff",
+          "document": {
+            "overview": "An underactive thyroid gland producing too little thyroid hormone.",
+            "manifestations": "Tiredness, weight gain, feeling cold, constipation, dry skin, low mood, slow heart rate; a goitre may be present.",
+            "differentials": "Depression, anaemia and other causes of fatigue and weight gain.",
+            "assessment": "Blood tests: TSH and thyroid hormones.",
+            "management": "Daily thyroid hormone replacement.",
+            "red_flags": "",
+            "sources": [
+              {
+                "name": "NHS — Underactive thyroid",
+                "url": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/",
+                "url_verified": true
+              },
+              {
+                "name": "MedlinePlus — Hypothyroidism",
+                "url": "https://medlineplus.gov/hypothyroidism.html",
+                "url_verified": true
+              }
+            ]
+          }
+        }
+      ],
+      "note": "Cosine similarity of the ORIGINAL note to educational documents; not diagnostic confidence.",
+      "strategy": "text2",
+      "query_mode": "note+symptoms"
+    },
+    "llm": {
+      "provider": "fallback_template",
+      "model": null,
+      "is_llm": false,
+      "content": {
+        "summary": "Résumé automatique (modèle de texte fixe, sans LLM) : 5 symptôme(s) confirmé(s) par l'analyse du texte. Aucune conclusion diagnostique ne peut être tirée de ce résultat.",
+        "symptom_observations": [
+          "Symptôme extrait : excessive_hunger",
+          "Symptôme extrait : polyuria",
+          "Symptôme extrait : fatigue",
+          "Symptôme extrait : weight_loss",
+          "Symptôme extrait : blurred_and_distorted_vision"
+        ],
+        "ml_context": "Scores du classifieur (parts de votes de la forêt aléatoire, NON calibrés, NON des probabilités) : Diabetes 0.45, Jaundice 0.10, Migraine 0.08",
+        "educational_notes": [
+          "Diabetes mellitus : A chronic condition of raised blood glucose caused by insufficient insulin production or action.",
+          "Hyperthyroidism : An overactive thyroid gland producing too much thyroid hormone.",
+          "Hypothyroidism : An underactive thyroid gland producing too little thyroid hormone."
+        ],
+        "limitations": [
+          "Prototype expérimental non validé cliniquement.",
+          "Les scores de similarité et du classifieur ne sont pas des probabilités diagnostiques."
+        ],
+        "clarifying_questions": []
+      },
+      "attempts": [
+        {
+          "provider": "gemini",
+          "ok": false,
+          "error": "RuntimeError: GEMINI_API_KEY not set (env var or Kaggle Secret)"
+        },
+        {
+          "provider": "ollama",
+          "ok": false,
+          "error": "ConnectionError: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/tags (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connec"
+        }
+      ],
+      "label": "Deterministic template — NO language model was used"
+    },
+    "warnings": [],
+    "stage_errors": {},
+    "stage_status": {
+      "nlp": "ok",
+      "semantic": "ok",
+      "ml": "ok",
+      "rag": "ok",
+      "llm": "ok"
+    },
+    "timings_s": {
+      "nlp": 0.003,
+      "semantic": 0.0,
+      "ml": 0.04,
+      "rag": 0.096,
+      "llm": 0.002
+    },
+    "integration": {
+      "ml_model_source": "external_nb3_artifact:sinadiag_production/model.pkl",
+      "ml_model_is_external_nb1_nb3": true,
+      "feature_schema_sha256": "ea4f16af0bcb95e82fd76440845b9e977c7a559a511c678892741eabe45c121d",
+      "schema_version": "nb4-result-v2"
+    }
+  }
+}

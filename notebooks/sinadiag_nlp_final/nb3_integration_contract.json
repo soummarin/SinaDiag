@@ -1,0 +1,77 @@
+{
+  "status": "VERIFIED against external_nb3_artifact:sinadiag_production/model.pkl (schema sha256=ea4f16af0bcb95e8..., 132 features, 41 classes)",
+  "nb4_never_modifies_nb3": true,
+  "nb4_assumes": {
+    "feature_schema": {
+      "n_features": 132,
+      "order_and_names": "feature_schema.json",
+      "sha256": "ea4f16af0bcb95e82fd76440845b9e977c7a559a511c678892741eabe45c121d",
+      "names_are_raw_csv_headers_unmodified": true
+    },
+    "class_labels": "verbatim dataset strings (incl. trailing spaces/typos); display map in feature_schema.json",
+    "input_vector": "binary 0/1, one row, columns in feature order, built only from CONFIRMED NLP symptoms",
+    "model_interface": "sklearn-style predict_proba on a DataFrame with the feature names; classes_ = verbatim labels"
+  },
+  "nb4_produces": {
+    "result_schema_version": "nb4-result-v2",
+    "result_keys": [
+      "status",
+      "disclaimer",
+      "note_original",
+      "nlp",
+      "semantic",
+      "ml",
+      "rag",
+      "llm",
+      "warnings",
+      "stage_errors",
+      "stage_status",
+      "timings_s",
+      "integration"
+    ],
+    "artifacts": [
+      "disease_kb.index",
+      "disease_kb_metadata.json",
+      "fr_symptom_vocabulary.json",
+      "feature_schema.json"
+    ]
+  },
+  "candidate_nb1_nb3_files_visible_to_nb4": [
+    "../backend/data/classes.pkl",
+    "../backend/data/feature_schema.json",
+    "../backend/data/medical_vision_classes.json",
+    "../backend/data/model.pkl",
+    "../backend/data/symptoms.pkl",
+    "../notebooks/shared_feature_schema.json",
+    "../notebooks/sinadiag_model_v3/classes.pkl",
+    "../notebooks/sinadiag_model_v3/feature_schema.json",
+    "../notebooks/sinadiag_model_v3/model.pkl",
+    "../notebooks/sinadiag_model_v3/symptoms.pkl",
+    "../notebooks/sinadiag_production/classes.pkl",
+    "../notebooks/sinadiag_production/feature_schema.json",
+    "../notebooks/sinadiag_production/model.pkl",
+    "../notebooks/sinadiag_production/model_xgb.pkl",
+    "../notebooks/sinadiag_production/symptoms.pkl",
+    "shared_feature_schema.json",
+    "sinadiag_model_v3/classes.pkl",
+    "sinadiag_model_v3/feature_schema.json",
+    "sinadiag_model_v3/model.pkl",
+    "sinadiag_model_v3/symptoms.pkl",
+    "sinadiag_production/classes.pkl",
+    "sinadiag_production/feature_schema.json",
+    "sinadiag_production/model.pkl",
+    "sinadiag_production/model_xgb.pkl",
+    "sinadiag_production/symptoms.pkl"
+  ],
+  "model_in_use": {
+    "source": "external_nb3_artifact:sinadiag_production/model.pkl",
+    "is_external_nb1_nb3": true
+  },
+  "to_verify_on_nb3_side": [
+    "NB3 feature order equals feature_schema.json (compare sha256)",
+    "NB3 class labels / label-encoder mapping equals class_labels_verbatim",
+    "whether NB3 expects probabilities, labels or an encoded integer; how it names symptoms in its API",
+    "whether NB3 can accept the NB4 result schema, or needs the adapter below"
+  ],
+  "adapter_if_needed": "set SINADIAG_RF_PATH (and SINADIAG_LABEL_ENCODER_PATH / SINADIAG_FEATURE_SCHEMA) so NB4 loads the NB1/NB3 model through ModelAdapter after strict verification; otherwise NB4 uses a clearly-labelled local reference model"
+}

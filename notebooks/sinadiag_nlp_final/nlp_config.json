@@ -1,0 +1,354 @@
+{
+  "cfg": {
+    "seed": 42,
+    "embedder_model": "paraphrase-multilingual-MiniLM-L12-v2",
+    "spacy_model": "fr_core_news_sm",
+    "rf_params": {
+      "n_estimators": 300,
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "top_k_ml": 5,
+    "min_symptoms_for_ml_warning": 3,
+    "low_top_score_warning": 0.3,
+    "semantic_threshold": 0.8,
+    "semantic_top_per_segment": 3,
+    "semantic_max_suggestions": 5,
+    "semantic_redundancy_cos": 0.85,
+    "rag_top_k": 3,
+    "negation_window": 6,
+    "max_note_chars": 5000,
+    "gemini_model_candidates": [
+      "gemini-3.6-flash",
+      "gemini-3.5-flash",
+      "gemini-3-flash-preview",
+      "gemini-2.5-flash",
+      "gemini-2.5-flash-lite"
+    ],
+    "llm_provider_order": [
+      "gemini",
+      "ollama"
+    ],
+    "llm_timeout_s": 30
+  },
+  "spacy_status": "loaded fr_core_news_sm (spaCy 3.8.18)",
+  "embedder_source": "paraphrase-multilingual-MiniLM-L12-v2",
+  "conflict_groups": {
+    "fever_intensity": [
+      "high_fever",
+      "mild_fever"
+    ],
+    "weight_direction": [
+      "weight_gain",
+      "weight_loss"
+    ],
+    "appetite_direction": [
+      "loss_of_appetite",
+      "increased_appetite",
+      "excessive_hunger"
+    ],
+    "bowel_direction": [
+      "constipation",
+      "diarrhoea"
+    ],
+    "chills_family": [
+      "chills",
+      "shivering"
+    ],
+    "abdominal_pain_family": [
+      "abdominal_pain",
+      "belly_pain",
+      "stomach_pain"
+    ],
+    "abdominal_swelling_family": [
+      "swelling_of_stomach",
+      "distention_of_abdomen"
+    ],
+    "dizziness_family": [
+      "dizziness",
+      "spinning_movements"
+    ],
+    "urine_colour": [
+      "dark_urine",
+      "yellow_urine"
+    ],
+    "sputum_family": [
+      "phlegm",
+      "mucoid_sputum"
+    ],
+    "weakness_family": [
+      "muscle_weakness",
+      "weakness_in_limbs"
+    ],
+    "vision_family": [
+      "blurred_and_distorted_vision",
+      "visual_disturbances"
+    ],
+    "limb_swelling_family": [
+      "swollen_legs",
+      "swollen_extremeties"
+    ],
+    "urination_family": [
+      "polyuria",
+      "continuous_feel_of_urine"
+    ]
+  },
+  "semantic": {
+    "strategy": "multi_vector",
+    "threshold": 0.8,
+    "dev": {
+      "n": 28,
+      "top1": 0.7857142857142857,
+      "top3": 0.9642857142857143,
+      "top5": 0.9642857142857143,
+      "mrr": 0.8720238095238094
+    },
+    "heldout": {
+      "n": 28,
+      "top1": 0.6428571428571429,
+      "top3": 0.7857142857142857,
+      "top5": 0.8571428571428571,
+      "mrr": 0.7262166405023548
+    }
+  },
+  "semantic_strategy_table": {
+    "en_fr3": {
+      "dev": {
+        "top1": 0.6071428571428571,
+        "top3": 0.7857142857142857,
+        "top5": 0.8214285714285714,
+        "mrr": 0.7080357142857144
+      },
+      "heldout": {
+        "top1": 0.5714285714285714,
+        "top3": 0.6785714285714286,
+        "top5": 0.8214285714285714,
+        "mrr": 0.6627407212885154
+      }
+    },
+    "en_only": {
+      "dev": {
+        "top1": 0.5714285714285714,
+        "top3": 0.7142857142857143,
+        "top5": 0.8214285714285714,
+        "mrr": 0.6746991978609626
+      },
+      "heldout": {
+        "top1": 0.6071428571428571,
+        "top3": 0.7142857142857143,
+        "top5": 0.75,
+        "mrr": 0.6804191782446904
+      }
+    },
+    "fr_only": {
+      "dev": {
+        "top1": 0.5357142857142857,
+        "top3": 0.7142857142857143,
+        "top5": 0.7857142857142857,
+        "mrr": 0.6556748284598121
+      },
+      "heldout": {
+        "top1": 0.42857142857142855,
+        "top3": 0.6071428571428571,
+        "top5": 0.7142857142857143,
+        "mrr": 0.5552775098789142
+      }
+    },
+    "en_fr5": {
+      "dev": {
+        "top1": 0.75,
+        "top3": 0.7857142857142857,
+        "top5": 0.8214285714285714,
+        "mrr": 0.7942614924757782
+      },
+      "heldout": {
+        "top1": 0.5,
+        "top3": 0.75,
+        "top5": 0.8571428571428571,
+        "mrr": 0.6501065686014665
+      }
+    },
+    "multi_vector": {
+      "dev": {
+        "top1": 0.7857142857142857,
+        "top3": 0.9642857142857143,
+        "top5": 0.9642857142857143,
+        "mrr": 0.8720238095238094
+      },
+      "heldout": {
+        "top1": 0.6428571428571429,
+        "top3": 0.7857142857142857,
+        "top5": 0.8571428571428571,
+        "mrr": 0.7262166405023548
+      }
+    }
+  },
+  "semantic_sweep_dev": [
+    {
+      "threshold": 0.3,
+      "emitted": 28,
+      "precision_top1": 0.786,
+      "recall_top1": 0.786
+    },
+    {
+      "threshold": 0.35,
+      "emitted": 28,
+      "precision_top1": 0.786,
+      "recall_top1": 0.786
+    },
+    {
+      "threshold": 0.4,
+      "emitted": 28,
+      "precision_top1": 0.786,
+      "recall_top1": 0.786
+    },
+    {
+      "threshold": 0.45,
+      "emitted": 28,
+      "precision_top1": 0.786,
+      "recall_top1": 0.786
+    },
+    {
+      "threshold": 0.5,
+      "emitted": 28,
+      "precision_top1": 0.786,
+      "recall_top1": 0.786
+    },
+    {
+      "threshold": 0.55,
+      "emitted": 28,
+      "precision_top1": 0.786,
+      "recall_top1": 0.786
+    },
+    {
+      "threshold": 0.6,
+      "emitted": 28,
+      "precision_top1": 0.786,
+      "recall_top1": 0.786
+    },
+    {
+      "threshold": 0.65,
+      "emitted": 27,
+      "precision_top1": 0.778,
+      "recall_top1": 0.75
+    },
+    {
+      "threshold": 0.7,
+      "emitted": 26,
+      "precision_top1": 0.769,
+      "recall_top1": 0.714
+    },
+    {
+      "threshold": 0.75,
+      "emitted": 25,
+      "precision_top1": 0.8,
+      "recall_top1": 0.714
+    },
+    {
+      "threshold": 0.8,
+      "emitted": 23,
+      "precision_top1": 0.87,
+      "recall_top1": 0.714
+    },
+    {
+      "threshold": 0.85,
+      "emitted": 21,
+      "precision_top1": 0.857,
+      "recall_top1": 0.643
+    },
+    {
+      "threshold": 0.9,
+      "emitted": 17,
+      "precision_top1": 0.941,
+      "recall_top1": 0.571
+    }
+  ],
+  "semantic_sweep_heldout": [
+    {
+      "threshold": 0.3,
+      "emitted": 28,
+      "precision_top1": 0.643,
+      "recall_top1": 0.643
+    },
+    {
+      "threshold": 0.35,
+      "emitted": 28,
+      "precision_top1": 0.643,
+      "recall_top1": 0.643
+    },
+    {
+      "threshold": 0.4,
+      "emitted": 28,
+      "precision_top1": 0.643,
+      "recall_top1": 0.643
+    },
+    {
+      "threshold": 0.45,
+      "emitted": 28,
+      "precision_top1": 0.643,
+      "recall_top1": 0.643
+    },
+    {
+      "threshold": 0.5,
+      "emitted": 28,
+      "precision_top1": 0.643,
+      "recall_top1": 0.643
+    },
+    {
+      "threshold": 0.55,
+      "emitted": 28,
+      "precision_top1": 0.643,
+      "recall_top1": 0.643
+    },
+    {
+      "threshold": 0.6,
+      "emitted": 28,
+      "precision_top1": 0.643,
+      "recall_top1": 0.643
+    },
+    {
+      "threshold": 0.65,
+      "emitted": 26,
+      "precision_top1": 0.654,
+      "recall_top1": 0.607
+    },
+    {
+      "threshold": 0.7,
+      "emitted": 22,
+      "precision_top1": 0.727,
+      "recall_top1": 0.571
+    },
+    {
+      "threshold": 0.75,
+      "emitted": 17,
+      "precision_top1": 0.765,
+      "recall_top1": 0.464
+    },
+    {
+      "threshold": 0.8,
+      "emitted": 12,
+      "precision_top1": 0.833,
+      "recall_top1": 0.357
+    },
+    {
+      "threshold": 0.85,
+      "emitted": 9,
+      "precision_top1": 1.0,
+      "recall_top1": 0.321
+    },
+    {
+      "threshold": 0.9,
+      "emitted": 5,
+      "precision_top1": 1.0,
+      "recall_top1": 0.179
+    }
+  ],
+  "rag_selected": {
+    "strategy": "text2",
+    "mode": "note+symptoms"
+  },
+  "dataset": {
+    "train": "../backend/data/Training.csv",
+    "test": "../backend/data/Testing.csv"
+  }
+}

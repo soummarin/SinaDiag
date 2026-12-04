@@ -1,0 +1,90 @@
+{
+  "NB4_FINAL_EXECUTION_REPORT.md": {
+    "bytes": 8976,
+    "sha256": "34a064a2fb82e53e8b10de0ddb0ee2fbc5f0cf2e9533d1be98e1a37a5e6d58e8"
+  },
+  "NB4_FINAL_TECHNICAL_AUDIT.md": {
+    "bytes": 3236,
+    "sha256": "a41a33544767975e5aeffe2cf4c8658761ea2286453afeb00822cb7d3ca71685"
+  },
+  "disease_kb.index": {
+    "bytes": 125997,
+    "sha256": "e3eb9731629f9b8649bebb9a16ae2c061bd493e56546947f00035c5a52721e5c"
+  },
+  "disease_kb_metadata.json": {
+    "bytes": 88031,
+    "sha256": "800edc3224ff172851d33a311729896ce512baf286ccbcd5558e6aaa103f6065"
+  },
+  "evaluation_results.json": {
+    "bytes": 25473,
+    "sha256": "22c74bd794d9c6424a1f7c890c62192650282494678ecccb86c7fd942ae34116"
+  },
+  "feature_schema.json": {
+    "bytes": 11124,
+    "sha256": "709edf7ab01bffc06c6b8793f0416e95a7112f59aadf8fd2aa432f16eaf53839"
+  },
+  "figures/fig1_nlp_coverage_and_alias_distribution.png": {
+    "bytes": 44213,
+    "sha256": "d9977defbe0cde461804eb3f7fe39895e1b33ab9f2f02be0742f4aa3dd140a5b"
+  },
+  "figures/fig2_nlp_extraction_evaluation.png": {
+    "bytes": 61246,
+    "sha256": "cfef57e15f8deb4ea90ed97c49fb8f0b3349900dfbfd663ceae0697c5b788beb"
+  },
+  "figures/fig3_semantic_evaluation.png": {
+    "bytes": 78688,
+    "sha256": "3e84c6acdd2e721dd604ac84984e934d6cc5ecd574d9a51ad2bf061dd9a6b70d"
+  },
+  "figures/fig4_semantic_suggestions_per_case.png": {
+    "bytes": 39751,
+    "sha256": "68647535439732ff340f302b6272298f001e37fa6bac20a2f45805a95a2975ae"
+  },
+  "figures/fig5_ml_top5_per_case.png": {
+    "bytes": 52947,
+    "sha256": "c43e2f3be929c93e22173ffcfac01af5f70eb2647e2b909d261c7619b2181a68"
+  },
+  "figures/fig6_ml_evaluation.png": {
+    "bytes": 53693,
+    "sha256": "c44c0a4f7905aead399f52fdd656672c76d2e61023568f36fd65b2afc1706716"
+  },
+  "figures/fig7_rag_metrics_and_ablation.png": {
+    "bytes": 46199,
+    "sha256": "91159db32c676784eb6188c024d419eedb63d721a30455c85cd9bdffef32b787"
+  },
+  "figures/fig8_pipeline_results.png": {
+    "bytes": 37177,
+    "sha256": "e1d85d7262d991c033a1d673b29a0cd749c8b656bc7a6be80c5dd8ab407ce0d3"
+  },
+  "fr_symptom_vocabulary.json": {
+    "bytes": 392637,
+    "sha256": "972dccefd9c48fc15b4acf45cd7d693fc810628e677483767529d5f1812338c5"
+  },
+  "ml_evaluation.json": {
+    "bytes": 27683,
+    "sha256": "5ecf3de99c91438ab85c2cfb25c0b9b97c4d64dbc0cb2481b48be08a7633373f"
+  },
+  "model_and_run_metadata.json": {
+    "bytes": 1978,
+    "sha256": "fec4f51451670cfb1f2b389999e82b54e683a6109e6fca9d85e870bd2412546b"
+  },
+  "nb3_integration_contract.json": {
+    "bytes": 3164,
+    "sha256": "58f194da205f7d31ac17aa505a113b1a0b4f3c760fc9ae8e1373c246a957ead5"
+  },
+  "nlp_config.json": {
+    "bytes": 7580,
+    "sha256": "c15966028ca8d2a752e0706bb60f03270959094044098bbbf23dd3a1ed3e5e0f"
+  },
+  "nlp_evaluation_per_note.csv": {
+    "bytes": 11563,
+    "sha256": "ff87ee9dcffbae22c6f6292340742a51d7393623f2da8ecfca5ce67e99dc69ff"
+  },
+  "pipeline_test_results.json": {
+    "bytes": 35450,
+    "sha256": "8568bd78c7e22a1b302d930c0cd23fe964eb524464da799949da1c85e10af0d8"
+  },
+  "symptom_semantic_descriptions.json": {
+    "bytes": 13267,
+    "sha256": "0ed0a2d67d4cbd3faa6b462dd9aadeba1e2263ab79977c84496f47a25e04a3f9"
+  }
+}

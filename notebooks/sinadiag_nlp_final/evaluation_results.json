@@ -1,0 +1,1295 @@
+{
+  "provenance": {
+    "author": "notebook author (AI-assisted)",
+    "independent": false,
+    "clinically_annotated": false,
+    "groups": {
+      "dev": "lexicon/rules were developed against these notes (regression tests; optimistic)",
+      "partly seen": "written before v2 changes, then inspected during development (H baseline of v1 recorded)",
+      "clean held-out": "written after the extractor was frozen; evaluated once; never used to change code"
+    }
+  },
+  "baseline_v1_on_frozen_sets": {
+    "H_heldout_checked": {
+      "precision": 1.0,
+      "recall": 0.4643,
+      "f1": 0.6341,
+      "n_gold": 56
+    },
+    "X_context_checked": {
+      "precision": 0.5294,
+      "recall": 0.8182,
+      "f1": 0.6429,
+      "n_gold": 11
+    }
+  },
+  "nlp_by_subset": {
+    "overall": {
+      "n_notes": 220,
+      "n_gold_mentions": 396,
+      "tp": 363,
+      "fp": 8,
+      "fn": 33,
+      "precision": 0.9784,
+      "recall": 0.9167,
+      "f1": 0.9465
+    },
+    "A_dev_core": {
+      "n_notes": 66,
+      "n_gold_mentions": 209,
+      "tp": 209,
+      "fp": 4,
+      "fn": 0,
+      "precision": 0.9812,
+      "recall": 1.0,
+      "f1": 0.9905
+    },
+    "B_dev_paraphrase": {
+      "n_notes": 26,
+      "n_gold_mentions": 38,
+      "tp": 36,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.9474,
+      "f1": 0.973
+    },
+    "C_dev_negation": {
+      "n_notes": 16,
+      "n_gold_mentions": 18,
+      "tp": 18,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "D_no_symptom": {
+      "n_notes": 4,
+      "n_gold_mentions": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "H_heldout_checked": {
+      "n_notes": 47,
+      "n_gold_mentions": 56,
+      "tp": 34,
+      "fp": 0,
+      "fn": 22,
+      "precision": 1.0,
+      "recall": 0.6071,
+      "f1": 0.7556
+    },
+    "K_clean_heldout_paraphrase": {
+      "n_notes": 30,
+      "n_gold_mentions": 42,
+      "tp": 33,
+      "fp": 1,
+      "fn": 9,
+      "precision": 0.9706,
+      "recall": 0.7857,
+      "f1": 0.8684
+    },
+    "P_pipeline_cases": {
+      "n_notes": 3,
+      "n_gold_mentions": 14,
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "X_context_checked": {
+      "n_notes": 16,
+      "n_gold_mentions": 11,
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Z_clean_heldout_context": {
+      "n_notes": 12,
+      "n_gold_mentions": 8,
+      "tp": 8,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.7273,
+      "recall": 1.0,
+      "f1": 0.8421
+    }
+  },
+  "nlp_by_provenance_group": {
+    "dev": {
+      "n_notes": 115,
+      "tp": 277,
+      "fp": 4,
+      "fn": 2,
+      "precision": 0.9858,
+      "recall": 0.9928,
+      "f1": 0.9893
+    },
+    "partly seen": {
+      "n_notes": 63,
+      "tp": 45,
+      "fp": 0,
+      "fn": 22,
+      "precision": 1.0,
+      "recall": 0.6716,
+      "f1": 0.8036
+    },
+    "clean held-out": {
+      "n_notes": 42,
+      "tp": 41,
+      "fp": 4,
+      "fn": 9,
+      "precision": 0.9111,
+      "recall": 0.82,
+      "f1": 0.8632
+    }
+  },
+  "nlp_per_feature": {
+    "cough": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 0
+    },
+    "high_fever": {
+      "tp": 16,
+      "fp": 1,
+      "fn": 0
+    },
+    "chest_pain": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0
+    },
+    "vomiting": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0
+    },
+    "nausea": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0
+    },
+    "headache": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0
+    },
+    "diarrhoea": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0
+    },
+    "dehydration": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "abdominal_pain": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "cramps": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 0
+    },
+    "yellowish_skin": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0
+    },
+    "fatigue": {
+      "tp": 22,
+      "fp": 0,
+      "fn": 0
+    },
+    "itching": {
+      "tp": 7,
+      "fp": 1,
+      "fn": 0
+    },
+    "dark_urine": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1
+    },
+    "bladder_discomfort": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "burning_micturition": {
+      "tp": 3,
+      "fp": 1,
+      "fn": 1
+    },
+    "continuous_feel_of_urine": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 2
+    },
+    "continuous_sneezing": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 2
+    },
+    "skin_rash": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 0
+    },
+    "runny_nose": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "sweating": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 2
+    },
+    "blood_in_sputum": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "weight_loss": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 1
+    },
+    "movement_stiffness": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1
+    },
+    "knee_pain": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "hip_joint_pain": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "spinning_movements": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "acidity": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "slurred_speech": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "weakness_of_one_body_side": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "joint_pain": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "silver_like_dusting": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "small_dents_in_nails": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "skin_peeling": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 1
+    },
+    "blackheads": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "scurring": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "pus_filled_pimples": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1
+    },
+    "yellow_crust_ooze": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "red_sore_around_nose": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "blister": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "mild_fever": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0
+    },
+    "polyuria": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1
+    },
+    "blurred_and_distorted_vision": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2
+    },
+    "palpitations": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0
+    },
+    "fast_heart_rate": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1
+    },
+    "increased_appetite": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "shivering": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "constipation": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "weight_gain": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 1
+    },
+    "enlarged_thyroid": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "bloody_stool": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "pain_during_bowel_movements": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "pain_in_anal_region": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "swollen_legs": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0
+    },
+    "swollen_blood_vessels": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "prominent_veins_on_calf": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "neck_pain": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 1
+    },
+    "stiff_neck": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "painful_walking": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1
+    },
+    "swelling_joints": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "breathlessness": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0
+    },
+    "indigestion": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "stomach_pain": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "distention_of_abdomen": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "chills": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0
+    },
+    "muscle_pain": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "lethargy": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "altered_sensorium": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "history_of_alcohol_consumption": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "receiving_blood_transfusion": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "yellowing_of_eyes": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "mood_swings": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "restlessness": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "anxiety": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "depression": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "loss_of_appetite": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 1
+    },
+    "irritability": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "lack_of_concentration": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "loss_of_smell": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2
+    },
+    "sinus_pressure": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "congestion": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1
+    },
+    "throat_irritation": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0
+    },
+    "redness_of_eyes": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 2
+    },
+    "watering_from_eyes": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 2
+    },
+    "puffy_face_and_eyes": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1
+    },
+    "brittle_nails": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "cold_hands_and_feets": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 2
+    },
+    "drying_and_tingling_lips": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "swelled_lymph_nodes": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1
+    },
+    "unsteadiness": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "muscle_weakness": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "muscle_wasting": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "visual_disturbances": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "loss_of_balance": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "stomach_bleeding": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "fluid_overload": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "foul_smell_of_urine": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "spotting_urination": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "rusty_sputum": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "acute_liver_failure": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "toxic_look_(typhos)": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "patches_in_throat": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1
+    },
+    "ulcers_on_tongue": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1
+    },
+    "irregular_sugar_level": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "excessive_hunger": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "dizziness": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 0
+    },
+    "family_history": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "receiving_unsterile_injections": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "inflammatory_nails": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "nodal_skin_eruptions": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "dischromic_patches": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "abnormal_menstruation": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "passage_of_gases": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "belly_pain": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "swollen_extremeties": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "irritation_in_anus": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "sunken_eyes": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "pain_behind_the_eyes": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "obesity": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "bruising": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "weakness_in_limbs": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "back_pain": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "coma": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "phlegm": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "mucoid_sputum": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "yellow_urine": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "extra_marital_contacts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "malaise": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "internal_itching": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "red_spots_over_body": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "swelling_of_stomach": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "semantic": {
+    "strategy": "multi_vector",
+    "threshold": 0.8,
+    "dev": {
+      "n": 28,
+      "top1": 0.7857142857142857,
+      "top3": 0.9642857142857143,
+      "top5": 0.9642857142857143,
+      "mrr": 0.8720238095238094
+    },
+    "heldout": {
+      "n": 28,
+      "top1": 0.6428571428571429,
+      "top3": 0.7857142857142857,
+      "top5": 0.8571428571428571,
+      "mrr": 0.7262166405023548
+    }
+  },
+  "semantic_strategy_table": {
+    "en_fr3": {
+      "dev": {
+        "top1": 0.6071428571428571,
+        "top3": 0.7857142857142857,
+        "top5": 0.8214285714285714,
+        "mrr": 0.7080357142857144
+      },
+      "heldout": {
+        "top1": 0.5714285714285714,
+        "top3": 0.6785714285714286,
+        "top5": 0.8214285714285714,
+        "mrr": 0.6627407212885154
+      }
+    },
+    "en_only": {
+      "dev": {
+        "top1": 0.5714285714285714,
+        "top3": 0.7142857142857143,
+        "top5": 0.8214285714285714,
+        "mrr": 0.6746991978609626
+      },
+      "heldout": {
+        "top1": 0.6071428571428571,
+        "top3": 0.7142857142857143,
+        "top5": 0.75,
+        "mrr": 0.6804191782446904
+      }
+    },
+    "fr_only": {
+      "dev": {
+        "top1": 0.5357142857142857,
+        "top3": 0.7142857142857143,
+        "top5": 0.7857142857142857,
+        "mrr": 0.6556748284598121
+      },
+      "heldout": {
+        "top1": 0.42857142857142855,
+        "top3": 0.6071428571428571,
+        "top5": 0.7142857142857143,
+        "mrr": 0.5552775098789142
+      }
+    },
+    "en_fr5": {
+      "dev": {
+        "top1": 0.75,
+        "top3": 0.7857142857142857,
+        "top5": 0.8214285714285714,
+        "mrr": 0.7942614924757782
+      },
+      "heldout": {
+        "top1": 0.5,
+        "top3": 0.75,
+        "top5": 0.8571428571428571,
+        "mrr": 0.6501065686014665
+      }
+    },
+    "multi_vector": {
+      "dev": {
+        "top1": 0.7857142857142857,
+        "top3": 0.9642857142857143,
+        "top5": 0.9642857142857143,
+        "mrr": 0.8720238095238094
+      },
+      "heldout": {
+        "top1": 0.6428571428571429,
+        "top3": 0.7857142857142857,
+        "top5": 0.8571428571428571,
+        "mrr": 0.7262166405023548
+      }
+    }
+  },
+  "rag": {
+    "strategy": "text2",
+    "mode": "note+symptoms",
+    "dev": {
+      "n_queries": 37,
+      "hit@1": 0.6756756756756757,
+      "hit@3": 0.8918918918918919,
+      "hit@5": 0.8918918918918919,
+      "mrr": 0.7871621621621622,
+      "wrong_top1_chunk_types": {
+        "manifestations_diff": 11,
+        "overview": 1
+      }
+    },
+    "heldout": {
+      "n_queries": 28,
+      "hit@1": 0.6071428571428571,
+      "hit@3": 0.8571428571428571,
+      "hit@5": 1.0,
+      "mrr": 0.744642857142857,
+      "wrong_top1_chunk_types": {
+        "manifestations_diff": 10,
+        "overview": 1
+      }
+    }
+  },
+  "rag_regression_queries": [
+    {
+      "query": "Toux chronique, sueurs nocturnes, perte de poids et crachats sanglants.",
+      "split": "dev",
+      "acceptable": [
+        "Tuberculosis"
+      ],
+      "rank_all3_note": 14,
+      "rank_selected": 6
+    },
+    {
+      "query": "Brûlures d'estomac et remontées acides après les repas.",
+      "split": "dev",
+      "acceptable": [
+        "GERD"
+      ],
+      "rank_all3_note": 4,
+      "rank_selected": 3
+    },
+    {
+      "query": "Éruption vésiculeuse très prurigineuse avec fièvre légère.",
+      "split": "dev",
+      "acceptable": [
+        "Chicken pox"
+      ],
+      "rank_all3_note": 23,
+      "rank_selected": 6
+    },
+    {
+      "query": "Fièvre, toux productive, douleur thoracique à l'inspiration et essoufflement.",
+      "split": "dev",
+      "acceptable": [
+        "Pneumonia"
+      ],
+      "rank_all3_note": 4,
+      "rank_selected": 1
+    },
+    {
+      "query": "Perte de poids, infections à répétition, fièvre et sueurs nocturnes.",
+      "split": "dev",
+      "acceptable": [
+        "AIDS",
+        "Tuberculosis"
+      ],
+      "rank_all3_note": 6,
+      "rank_selected": 8
+    },
+    {
+      "query": "Taches de dépigmentation et démangeaisons entre les orteils.",
+      "split": "dev",
+      "acceptable": [
+        "Fungal infection"
+      ],
+      "rank_all3_note": 5,
+      "rank_selected": 2
+    },
+    {
+      "query": "Maux de tête, vision floue et vertiges avec tension artérielle élevée.",
+      "split": "dev",
+      "acceptable": [
+        "Hypertension "
+      ],
+      "rank_all3_note": 4,
+      "rank_selected": 3
+    },
+    {
+      "query": "Toux depuis plus de trois semaines avec amaigrissement et transpiration la nuit.",
+      "split": "heldout",
+      "acceptable": [
+        "Tuberculosis"
+      ],
+      "rank_all3_note": 19,
+      "rank_selected": 5
+    },
+    {
+      "query": "Remontées acides la nuit avec brûlures derrière le sternum.",
+      "split": "heldout",
+      "acceptable": [
+        "GERD"
+      ],
+      "rank_all3_note": 6,
+      "rank_selected": 4
+    },
+    {
+      "query": "Plaques épaisses rouges recouvertes de squames blanches aux coudes et aux genoux.",
+      "split": "heldout",
+      "acceptable": [
+        "Psoriasis"
+      ],
+      "rank_all3_note": 4,
+      "rank_selected": 5
+    },
+    {
+      "query": "Vésicules qui démangent sur tout le corps chez un enfant avec de la fièvre.",
+      "split": "heldout",
+      "acceptable": [
+        "Chicken pox"
+      ],
+      "rank_all3_note": 7,
+      "rank_selected": 3
+    },
+    {
+      "query": "Cou douloureux et raide avec fourmillements dans la main.",
+      "split": "heldout",
+      "acceptable": [
+        "Cervical spondylosis"
+      ],
+      "rank_all3_note": 14,
+      "rank_selected": 5
+    },
+    {
+      "query": "Éruption avec démangeaisons apparue après une prise d'antibiotique.",
+      "split": "heldout",
+      "acceptable": [
+        "Drug Reaction",
+        "Allergy"
+      ],
+      "rank_all3_note": 4,
+      "rank_selected": 2
+    }
+  ],
+  "rag_grid": {
+    "all3|note": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.5135135135135135,
+        "hit@3": 0.8108108108108109,
+        "hit@5": 0.918918918918919,
+        "mrr": 0.6684209053774272,
+        "wrong_top1_chunk_types": {
+          "manifestations_diff": 10,
+          "dataset_profile": 6,
+          "overview": 2
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.5714285714285714,
+        "hit@3": 0.7857142857142857,
+        "hit@5": 0.8571428571428571,
+        "mrr": 0.7000089509488007,
+        "wrong_top1_chunk_types": {
+          "manifestations_diff": 6,
+          "dataset_profile": 4,
+          "overview": 2
+        }
+      }
+    },
+    "all3|note+symptoms": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.6216216216216216,
+        "hit@3": 0.8648648648648649,
+        "hit@5": 0.8918918918918919,
+        "mrr": 0.7481928356928357,
+        "wrong_top1_chunk_types": {
+          "dataset_profile": 7,
+          "overview": 1,
+          "manifestations_diff": 6
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.5714285714285714,
+        "hit@3": 0.8214285714285714,
+        "hit@5": 0.9285714285714286,
+        "mrr": 0.7306277056277056,
+        "wrong_top1_chunk_types": {
+          "manifestations_diff": 7,
+          "dataset_profile": 4,
+          "overview": 1
+        }
+      }
+    },
+    "text2|note": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.5675675675675675,
+        "hit@3": 0.8648648648648649,
+        "hit@5": 0.9459459459459459,
+        "mrr": 0.7143668513233731,
+        "wrong_top1_chunk_types": {
+          "manifestations_diff": 14,
+          "overview": 2
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.6071428571428571,
+        "hit@3": 0.8214285714285714,
+        "hit@5": 0.8571428571428571,
+        "mrr": 0.7275722789115645,
+        "wrong_top1_chunk_types": {
+          "manifestations_diff": 8,
+          "overview": 3
+        }
+      }
+    },
+    "text2|note+symptoms": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.6756756756756757,
+        "hit@3": 0.8918918918918919,
+        "hit@5": 0.8918918918918919,
+        "mrr": 0.7871621621621622,
+        "wrong_top1_chunk_types": {
+          "manifestations_diff": 11,
+          "overview": 1
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.6071428571428571,
+        "hit@3": 0.8571428571428571,
+        "hit@5": 1.0,
+        "mrr": 0.744642857142857,
+        "wrong_top1_chunk_types": {
+          "manifestations_diff": 10,
+          "overview": 1
+        }
+      }
+    },
+    "fields4|note": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.5405405405405406,
+        "hit@3": 0.8108108108108109,
+        "hit@5": 0.8918918918918919,
+        "mrr": 0.688147213147213,
+        "wrong_top1_chunk_types": {
+          "manifestations": 13,
+          "overview": 2,
+          "assessment_management": 1,
+          "differentials": 1
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.5357142857142857,
+        "hit@3": 0.8214285714285714,
+        "hit@5": 0.8571428571428571,
+        "mrr": 0.6850069573283858,
+        "wrong_top1_chunk_types": {
+          "manifestations": 9,
+          "differentials": 2,
+          "overview": 1,
+          "assessment_management": 1
+        }
+      }
+    },
+    "fields4|note+symptoms": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.6216216216216216,
+        "hit@3": 0.8378378378378378,
+        "hit@5": 0.8918918918918919,
+        "mrr": 0.7439832689832688,
+        "wrong_top1_chunk_types": {
+          "manifestations": 11,
+          "differentials": 2,
+          "assessment_management": 1
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.5,
+        "hit@3": 0.8214285714285714,
+        "hit@5": 0.9642857142857143,
+        "mrr": 0.6783163265306122,
+        "wrong_top1_chunk_types": {
+          "manifestations": 12,
+          "differentials": 1,
+          "overview": 1
+        }
+      }
+    },
+    "manif_only|note": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.5135135135135135,
+        "hit@3": 0.7567567567567568,
+        "hit@5": 0.8918918918918919,
+        "mrr": 0.6680802285661621,
+        "wrong_top1_chunk_types": {
+          "manifestations": 18
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.5357142857142857,
+        "hit@3": 0.8214285714285714,
+        "hit@5": 0.8571428571428571,
+        "mrr": 0.7048558897243108,
+        "wrong_top1_chunk_types": {
+          "manifestations": 13
+        }
+      }
+    },
+    "manif_only|note+symptoms": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.6216216216216216,
+        "hit@3": 0.8648648648648649,
+        "hit@5": 0.9459459459459459,
+        "mrr": 0.7519773019773021,
+        "wrong_top1_chunk_types": {
+          "manifestations": 14
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.4642857142857143,
+        "hit@3": 0.8214285714285714,
+        "hit@5": 0.9285714285714286,
+        "mrr": 0.6652210884353742,
+        "wrong_top1_chunk_types": {
+          "manifestations": 15
+        }
+      }
+    },
+    "single|note": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.5135135135135135,
+        "hit@3": 0.7027027027027027,
+        "hit@5": 0.8108108108108109,
+        "mrr": 0.6341698841698842,
+        "wrong_top1_chunk_types": {
+          "whole": 18
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.5357142857142857,
+        "hit@3": 0.8928571428571429,
+        "hit@5": 0.8928571428571429,
+        "mrr": 0.6820790816326529,
+        "wrong_top1_chunk_types": {
+          "whole": 13
+        }
+      }
+    },
+    "single|note+symptoms": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.6486486486486487,
+        "hit@3": 0.7567567567567568,
+        "hit@5": 0.8108108108108109,
+        "mrr": 0.7323715809009925,
+        "wrong_top1_chunk_types": {
+          "whole": 13
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.6428571428571429,
+        "hit@3": 0.8571428571428571,
+        "hit@5": 0.9285714285714286,
+        "mrr": 0.7611819727891156,
+        "wrong_top1_chunk_types": {
+          "whole": 10
+        }
+      }
+    }
+  }
+}

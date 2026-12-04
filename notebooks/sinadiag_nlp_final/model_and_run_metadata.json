@@ -1,0 +1,74 @@
+{
+  "created_utc": "2026-12-04T14:42:17.814411+00:00",
+  "python": "3.13.11",
+  "numpy": "2.4.0",
+  "pandas": "2.3.3",
+  "sklearn": "1.8.0",
+  "faiss": "1.15.1",
+  "ml_model": {
+    "type": "RandomForestClassifier",
+    "params": {
+      "n_estimators": 300,
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "source": "external_nb3_artifact:sinadiag_production/model.pkl",
+    "is_external": true,
+    "n_features": 132,
+    "n_classes": 41,
+    "train_rows_unique": 304,
+    "holdout_accuracy_testing_csv": 0.9761904761904762,
+    "holdout_rows": 42,
+    "score_semantics": "rf_vote_share_uncalibrated"
+  },
+  "llm_provider_at_startup": {
+    "provider": "fallback_template",
+    "is_llm": false,
+    "attempts": [
+      {
+        "provider": "gemini",
+        "ok": false,
+        "error": "RuntimeError: GEMINI_API_KEY not set (env var or Kaggle Secret)"
+      },
+      {
+        "provider": "ollama",
+        "ok": false,
+        "error": "ConnectionError: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/tags (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connec"
+      }
+    ]
+  },
+  "llm_tests": {
+    "unconfigured": [
+      "fallback_template",
+      false
+    ],
+    "configured_valid_json": [
+      "gemini",
+      true
+    ],
+    "configured_invalid_json": [
+      "fallback_template",
+      false
+    ],
+    "configured_timeout": [
+      "fallback_template",
+      false
+    ],
+    "configured_blocked": [
+      "fallback_template",
+      false
+    ],
+    "real_call": "not run (no GEMINI_API_KEY configured)"
+  },
+  "selected": {
+    "semantic": {
+      "strategy": "multi_vector",
+      "threshold": 0.8
+    },
+    "rag": {
+      "strategy": "text2",
+      "mode": "note+symptoms"
+    }
+  },
+  "disclaimer": "Experimental decision-support prototype. Not a validated medical device and not a diagnosis. Outputs require interpretation by a qualified clinician."
+}

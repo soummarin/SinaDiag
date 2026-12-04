@@ -1,0 +1,1990 @@
+{
+  "embedder_model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_dim": 384,
+  "metric": "inner_product_on_unit_vectors(cosine)",
+  "retrieval_strategy": "text2",
+  "query_mode": "note+symptoms",
+  "n_chunks": 82,
+  "n_documents": 41,
+  "chunk_order_matches_index": true,
+  "authoring_note": "Educational text written by the notebook author from general knowledge and cited public sources; not clinician-reviewed; url_verified reflects the live check of section 7.2.",
+  "chunks": [
+    {
+      "dataset_label": "(vertigo) Paroymsal  Positional Vertigo",
+      "disease": "Benign paroxysmal positional vertigo (BPPV)",
+      "chunk_type": "overview",
+      "text": "Benign paroxysmal positional vertigo (BPPV). A common inner-ear cause of vertigo triggered by changes in head position."
+    },
+    {
+      "dataset_label": "(vertigo) Paroymsal  Positional Vertigo",
+      "disease": "Benign paroxysmal positional vertigo (BPPV)",
+      "chunk_type": "manifestations_diff",
+      "text": "Benign paroxysmal positional vertigo (BPPV). Typical manifestations: Brief episodes of spinning dizziness when turning in bed or tilting the head, often with nausea and unsteadiness; hearing is usually normal. Differential considerations: Vestibular neuritis, Ménière disease, vestibular migraine, and central causes such as stroke."
+    },
+    {
+      "dataset_label": "AIDS",
+      "disease": "AIDS (advanced HIV infection)",
+      "chunk_type": "overview",
+      "text": "AIDS (advanced HIV infection). AIDS is the advanced stage of HIV infection, characterised by severe immune deficiency."
+    },
+    {
+      "dataset_label": "AIDS",
+      "disease": "AIDS (advanced HIV infection)",
+      "chunk_type": "manifestations_diff",
+      "text": "AIDS (advanced HIV infection). Typical manifestations: Persistent fever, weight loss, night sweats, chronic diarrhoea, swollen lymph nodes, fatigue, recurrent or opportunistic infections; early HIV may be silent or flu-like. Differential considerations: Tuberculosis, other chronic infections, malignancy."
+    },
+    {
+      "dataset_label": "Acne",
+      "disease": "Acne",
+      "chunk_type": "overview",
+      "text": "Acne. A common skin condition affecting hair follicles and oil glands."
+    },
+    {
+      "dataset_label": "Acne",
+      "disease": "Acne",
+      "chunk_type": "manifestations_diff",
+      "text": "Acne. Typical manifestations: Blackheads, whiteheads, red pimples, pus-filled spots and nodules on the face, chest or back; may leave scars. Differential considerations: Rosacea, folliculitis and other skin eruptions."
+    },
+    {
+      "dataset_label": "Alcoholic hepatitis",
+      "disease": "Alcohol-related hepatitis",
+      "chunk_type": "overview",
+      "text": "Alcohol-related hepatitis. Liver inflammation caused by heavy, long-term alcohol use."
+    },
+    {
+      "dataset_label": "Alcoholic hepatitis",
+      "disease": "Alcohol-related hepatitis",
+      "chunk_type": "manifestations_diff",
+      "text": "Alcohol-related hepatitis. Typical manifestations: Jaundice, abdominal pain or tenderness, nausea, loss of appetite, fever, fatigue, weight loss and abdominal fluid accumulation (ascites); severe forms can cause liver failure. Differential considerations: Viral hepatitis and other liver diseases."
+    },
+    {
+      "dataset_label": "Allergy",
+      "disease": "Allergy",
+      "chunk_type": "overview",
+      "text": "Allergy. Allergic reactions occur when the immune system reacts to normally harmless substances such as pollen, dust mites, foods, insect stings or medicines."
+    },
+    {
+      "dataset_label": "Allergy",
+      "disease": "Allergy",
+      "chunk_type": "manifestations_diff",
+      "text": "Allergy. Typical manifestations: Sneezing, runny or blocked nose, itchy or watery eyes, itchy skin, hives or rash; severe reactions may cause swelling, wheeze and breathing difficulty (anaphylaxis). Differential considerations: Common cold, asthma, eczema and other causes of urticaria."
+    },
+    {
+      "dataset_label": "Arthritis",
+      "disease": "Arthritis (inflammatory arthritis, e.g. rheumatoid arthritis)",
+      "chunk_type": "overview",
+      "text": "Arthritis (inflammatory arthritis, e.g. rheumatoid arthritis). Arthritis is a group of conditions causing joint inflammation and pain; rheumatoid arthritis is an autoimmune form."
+    },
+    {
+      "dataset_label": "Arthritis",
+      "disease": "Arthritis (inflammatory arthritis, e.g. rheumatoid arthritis)",
+      "chunk_type": "manifestations_diff",
+      "text": "Arthritis (inflammatory arthritis, e.g. rheumatoid arthritis). Typical manifestations: Joint pain, swelling and stiffness (prolonged in the morning in inflammatory forms), reduced mobility, fatigue. Differential considerations: Osteoarthritis, gout, psoriatic arthritis and infectious arthritis."
+    },
+    {
+      "dataset_label": "Bronchial Asthma",
+      "disease": "Bronchial asthma",
+      "chunk_type": "overview",
+      "text": "Bronchial asthma. A chronic inflammatory airway disease with variable airflow obstruction."
+    },
+    {
+      "dataset_label": "Bronchial Asthma",
+      "disease": "Bronchial asthma",
+      "chunk_type": "manifestations_diff",
+      "text": "Bronchial asthma. Typical manifestations: Wheezing, cough (often at night or early morning), chest tightness and shortness of breath, triggered by allergens, exercise, cold air or infections. Differential considerations: COPD, heart-related breathlessness, respiratory infections."
+    },
+    {
+      "dataset_label": "Cervical spondylosis",
+      "disease": "Cervical spondylosis",
+      "chunk_type": "overview",
+      "text": "Cervical spondylosis. Age-related degeneration of the discs and joints of the cervical spine."
+    },
+    {
+      "dataset_label": "Cervical spondylosis",
+      "disease": "Cervical spondylosis",
+      "chunk_type": "manifestations_diff",
+      "text": "Cervical spondylosis. Typical manifestations: Neck pain and stiffness, headaches from the neck, pain, numbness or tingling radiating to shoulders or arms; rarely myelopathy (unsteady walking, limb weakness, bladder or bowel problems). Differential considerations: Muscle strain and other causes of neck pain."
+    },
+    {
+      "dataset_label": "Chicken pox",
+      "disease": "Chickenpox (varicella)",
+      "chunk_type": "overview",
+      "text": "Chickenpox (varicella). A highly contagious infection caused by the varicella-zoster virus."
+    },
+    {
+      "dataset_label": "Chicken pox",
+      "disease": "Chickenpox (varicella)",
+      "chunk_type": "manifestations_diff",
+      "text": "Chickenpox (varicella). Typical manifestations: Itchy rash in crops that progresses from spots to fluid-filled blisters to scabs, with fever, tiredness, headache and loss of appetite. Differential considerations: Other vesicular rashes (herpes, impetigo, insect bites, scabies)."
+    },
+    {
+      "dataset_label": "Chronic cholestasis",
+      "disease": "Chronic cholestasis",
+      "chunk_type": "overview",
+      "text": "Chronic cholestasis. Reduced or blocked flow of bile from the liver, from liver disease or bile-duct obstruction."
+    },
+    {
+      "dataset_label": "Chronic cholestasis",
+      "disease": "Chronic cholestasis",
+      "chunk_type": "manifestations_diff",
+      "text": "Chronic cholestasis. Typical manifestations: Itching (pruritus), jaundice, dark urine, pale stools, fatigue; fat malabsorption in prolonged cases. Differential considerations: Viral hepatitis, gallstone obstruction, drug-induced liver injury, primary biliary cholangitis."
+    },
+    {
+      "dataset_label": "Common Cold",
+      "disease": "Common cold",
+      "chunk_type": "overview",
+      "text": "Common cold. A mild, self-limiting viral infection of the upper respiratory tract."
+    },
+    {
+      "dataset_label": "Common Cold",
+      "disease": "Common cold",
+      "chunk_type": "manifestations_diff",
+      "text": "Common cold. Typical manifestations: Blocked or runny nose, sneezing, sore throat, cough, mild fever, headache and tiredness; usually settles within 1–2 weeks. Differential considerations: Influenza, allergic rhinitis, COVID-19 and other respiratory infections."
+    },
+    {
+      "dataset_label": "Dengue",
+      "disease": "Dengue",
+      "chunk_type": "overview",
+      "text": "Dengue. A mosquito-borne viral infection of tropical and subtropical regions."
+    },
+    {
+      "dataset_label": "Dengue",
+      "disease": "Dengue",
+      "chunk_type": "manifestations_diff",
+      "text": "Dengue. Typical manifestations: High fever, severe headache, pain behind the eyes, muscle and joint pain, nausea, vomiting, swollen glands and rash; warning signs include severe abdominal pain, persistent vomiting, bleeding and lethargy. Differential considerations: Malaria, typhoid, influenza, chikungunya."
+    },
+    {
+      "dataset_label": "Diabetes ",
+      "disease": "Diabetes mellitus",
+      "chunk_type": "overview",
+      "text": "Diabetes mellitus. A chronic condition of raised blood glucose caused by insufficient insulin production or action."
+    },
+    {
+      "dataset_label": "Diabetes ",
+      "disease": "Diabetes mellitus",
+      "chunk_type": "manifestations_diff",
+      "text": "Diabetes mellitus. Typical manifestations: Increased thirst, frequent urination, increased hunger, unexplained weight loss, fatigue, blurred vision; slow-healing wounds and recurrent infections. Differential considerations: Other causes of weight loss and polyuria such as hyperthyroidism, infection or diabetes insipidus."
+    },
+    {
+      "dataset_label": "Dimorphic hemmorhoids(piles)",
+      "disease": "Haemorrhoids (piles)",
+      "chunk_type": "overview",
+      "text": "Haemorrhoids (piles). Swollen blood vessels in or around the anus and lower rectum."
+    },
+    {
+      "dataset_label": "Dimorphic hemmorhoids(piles)",
+      "disease": "Haemorrhoids (piles)",
+      "chunk_type": "manifestations_diff",
+      "text": "Haemorrhoids (piles). Typical manifestations: Bright red blood after passing stool, anal itching or irritation, lumps, discomfort or pain, mucus discharge. Differential considerations: Anal fissure and other causes of rectal bleeding, including colorectal disease."
+    },
+    {
+      "dataset_label": "Drug Reaction",
+      "disease": "Adverse drug reaction",
+      "chunk_type": "overview",
+      "text": "Adverse drug reaction. Adverse reactions to medicines range from a mild rash to severe hypersensitivity reactions."
+    },
+    {
+      "dataset_label": "Drug Reaction",
+      "disease": "Adverse drug reaction",
+      "chunk_type": "manifestations_diff",
+      "text": "Adverse drug reaction. Typical manifestations: Itchy rash, hives, fever, swelling; in severe cases blistering, mouth sores, breathing difficulty or low blood pressure; usually shortly after starting a new medicine. Differential considerations: Viral rashes and other allergic or skin conditions."
+    },
+    {
+      "dataset_label": "Fungal infection",
+      "disease": "Fungal infection (skin)",
+      "chunk_type": "overview",
+      "text": "Fungal infection (skin). Fungal skin infections (for example ringworm/tinea and candidiasis) are caused by fungi that colonise skin, nails or mucous membranes."
+    },
+    {
+      "dataset_label": "Fungal infection",
+      "disease": "Fungal infection (skin)",
+      "chunk_type": "manifestations_diff",
+      "text": "Fungal infection (skin). Typical manifestations: Itchy, red, scaly or ring-shaped skin patches; flaking or discoloured skin; nail changes; often in warm, moist skin folds. Differential considerations: Eczema, psoriasis, contact dermatitis and bacterial skin infections can look similar."
+    },
+    {
+      "dataset_label": "GERD",
+      "disease": "Gastro-oesophageal reflux disease (GERD)",
+      "chunk_type": "overview",
+      "text": "Gastro-oesophageal reflux disease (GERD). Stomach contents flow back into the oesophagus, irritating its lining."
+    },
+    {
+      "dataset_label": "GERD",
+      "disease": "Gastro-oesophageal reflux disease (GERD)",
+      "chunk_type": "manifestations_diff",
+      "text": "Gastro-oesophageal reflux disease (GERD). Typical manifestations: Heartburn, acid regurgitation, discomfort in the chest after meals or when lying down; sometimes chronic cough, hoarseness or sore throat. Differential considerations: Cardiac chest pain, peptic ulcer disease, eosinophilic oesophagitis."
+    },
+    {
+      "dataset_label": "Gastroenteritis",
+      "disease": "Gastroenteritis",
+      "chunk_type": "overview",
+      "text": "Gastroenteritis. Inflammation of the stomach and intestines, usually infectious (viral, bacterial or parasitic)."
+    },
+    {
+      "dataset_label": "Gastroenteritis",
+      "disease": "Gastroenteritis",
+      "chunk_type": "manifestations_diff",
+      "text": "Gastroenteritis. Typical manifestations: Diarrhoea, vomiting, nausea, abdominal cramps, fever and dehydration. Differential considerations: Food poisoning, typhoid, appendicitis, inflammatory bowel disease."
+    },
+    {
+      "dataset_label": "Heart attack",
+      "disease": "Heart attack (myocardial infarction)",
+      "chunk_type": "overview",
+      "text": "Heart attack (myocardial infarction). Sudden blockage of blood flow to part of the heart muscle; a medical emergency."
+    },
+    {
+      "dataset_label": "Heart attack",
+      "disease": "Heart attack (myocardial infarction)",
+      "chunk_type": "manifestations_diff",
+      "text": "Heart attack (myocardial infarction). Typical manifestations: Chest pain, pressure or tightness that may spread to the arm, jaw, neck or back; breathlessness, sweating, nausea, light-headedness and anxiety; symptoms can be atypical in women, older people and people with diabetes. Differential considerations: Angina, pulmonary embolism, aortic dissection, pericarditis, GERD, pneumonia."
+    },
+    {
+      "dataset_label": "Hepatitis B",
+      "disease": "Hepatitis B",
+      "chunk_type": "overview",
+      "text": "Hepatitis B. Viral liver infection transmitted by blood and body fluids, including from mother to child."
+    },
+    {
+      "dataset_label": "Hepatitis B",
+      "disease": "Hepatitis B",
+      "chunk_type": "manifestations_diff",
+      "text": "Hepatitis B. Typical manifestations: Acute infection may be silent or cause jaundice, dark urine, extreme fatigue, nausea, vomiting and abdominal pain; chronic infection can lead to cirrhosis and liver cancer. Differential considerations: Other viral hepatitis, alcohol-related and drug-induced liver disease."
+    },
+    {
+      "dataset_label": "Hepatitis C",
+      "disease": "Hepatitis C",
+      "chunk_type": "overview",
+      "text": "Hepatitis C. Blood-borne viral liver infection (for example through unsafe injections or unscreened transfusion)."
+    },
+    {
+      "dataset_label": "Hepatitis C",
+      "disease": "Hepatitis C",
+      "chunk_type": "manifestations_diff",
+      "text": "Hepatitis C. Typical manifestations: Often silent; acute illness may cause fever, fatigue, reduced appetite, nausea, abdominal pain, dark urine and jaundice; chronic infection can cause cirrhosis. Differential considerations: Other viral hepatitis and chronic liver diseases."
+    },
+    {
+      "dataset_label": "Hepatitis D",
+      "disease": "Hepatitis D",
+      "chunk_type": "overview",
+      "text": "Hepatitis D. Liver infection that occurs only in people infected with hepatitis B virus; transmitted by blood and body fluids."
+    },
+    {
+      "dataset_label": "Hepatitis D",
+      "disease": "Hepatitis D",
+      "chunk_type": "manifestations_diff",
+      "text": "Hepatitis D. Typical manifestations: Symptoms resemble other hepatitis (fatigue, jaundice, dark urine, abdominal pain) and are often more severe in co-infection or superinfection. Differential considerations: Hepatitis B alone and other causes of hepatitis."
+    },
+    {
+      "dataset_label": "Hepatitis E",
+      "disease": "Hepatitis E",
+      "chunk_type": "overview",
+      "text": "Hepatitis E. Viral liver infection spread mainly through contaminated drinking water."
+    },
+    {
+      "dataset_label": "Hepatitis E",
+      "disease": "Hepatitis E",
+      "chunk_type": "manifestations_diff",
+      "text": "Hepatitis E. Typical manifestations: Jaundice, dark urine, fatigue, nausea, abdominal pain and fever; usually self-limiting but can be severe in pregnancy. Differential considerations: Hepatitis A and other causes of acute hepatitis."
+    },
+    {
+      "dataset_label": "Hypertension ",
+      "disease": "Hypertension",
+      "chunk_type": "overview",
+      "text": "Hypertension. Persistently raised blood pressure, a major risk factor for stroke, heart attack and kidney disease."
+    },
+    {
+      "dataset_label": "Hypertension ",
+      "disease": "Hypertension",
+      "chunk_type": "manifestations_diff",
+      "text": "Hypertension. Typical manifestations: Usually no symptoms; very high values may cause headache, chest pain, visual disturbance, dizziness or breathlessness. Differential considerations: Secondary causes (kidney, endocrine disease, medicines)."
+    },
+    {
+      "dataset_label": "Hyperthyroidism",
+      "disease": "Hyperthyroidism",
+      "chunk_type": "overview",
+      "text": "Hyperthyroidism. An overactive thyroid gland producing too much thyroid hormone."
+    },
+    {
+      "dataset_label": "Hyperthyroidism",
+      "disease": "Hyperthyroidism",
+      "chunk_type": "manifestations_diff",
+      "text": "Hyperthyroidism. Typical manifestations: Weight loss despite good appetite, palpitations or fast heart rate, nervousness, irritability, heat intolerance, sweating, tremor, goitre, diarrhoea and menstrual changes. Differential considerations: Anxiety disorders, diabetes, other causes of weight loss and palpitations."
+    },
+    {
+      "dataset_label": "Hypoglycemia",
+      "disease": "Hypoglycaemia (low blood sugar)",
+      "chunk_type": "overview",
+      "text": "Hypoglycaemia (low blood sugar). Abnormally low blood glucose, most often in people with diabetes treated with insulin or certain tablets."
+    },
+    {
+      "dataset_label": "Hypoglycemia",
+      "disease": "Hypoglycaemia (low blood sugar)",
+      "chunk_type": "manifestations_diff",
+      "text": "Hypoglycaemia (low blood sugar). Typical manifestations: Sweating, shakiness, hunger, palpitations, dizziness, headache, confusion, blurred vision and irritability; severe cases cause seizures or loss of consciousness. Differential considerations: Other causes of sweating, tremor or confusion, including stroke, anxiety and alcohol."
+    },
+    {
+      "dataset_label": "Hypothyroidism",
+      "disease": "Hypothyroidism",
+      "chunk_type": "overview",
+      "text": "Hypothyroidism. An underactive thyroid gland producing too little thyroid hormone."
+    },
+    {
+      "dataset_label": "Hypothyroidism",
+      "disease": "Hypothyroidism",
+      "chunk_type": "manifestations_diff",
+      "text": "Hypothyroidism. Typical manifestations: Tiredness, weight gain, feeling cold, constipation, dry skin, low mood, slow heart rate; a goitre may be present. Differential considerations: Depression, anaemia and other causes of fatigue and weight gain."
+    },
+    {
+      "dataset_label": "Impetigo",
+      "disease": "Impetigo",
+      "chunk_type": "overview",
+      "text": "Impetigo. A contagious superficial bacterial skin infection, common in children."
+    },
+    {
+      "dataset_label": "Impetigo",
+      "disease": "Impetigo",
+      "chunk_type": "manifestations_diff",
+      "text": "Impetigo. Typical manifestations: Red sores, often around the nose and mouth, that burst and leave golden-yellow crusts; sometimes blisters. Differential considerations: Cold sores, eczema, chickenpox, scabies."
+    },
+    {
+      "dataset_label": "Jaundice",
+      "disease": "Jaundice",
+      "chunk_type": "overview",
+      "text": "Jaundice. Yellowing of the skin and whites of the eyes caused by raised bilirubin; it is a sign, not a disease."
+    },
+    {
+      "dataset_label": "Jaundice",
+      "disease": "Jaundice",
+      "chunk_type": "manifestations_diff",
+      "text": "Jaundice. Typical manifestations: Yellow skin and eyes, dark urine, pale stools, itching, fatigue. Differential considerations: Haemolysis, hepatitis, gallstones or biliary obstruction, cirrhosis, drug-induced liver injury."
+    },
+    {
+      "dataset_label": "Malaria",
+      "disease": "Malaria",
+      "chunk_type": "overview",
+      "text": "Malaria. A mosquito-borne parasitic disease; WHO states first symptoms usually appear 10–15 days after the infective bite."
+    },
+    {
+      "dataset_label": "Malaria",
+      "disease": "Malaria",
+      "chunk_type": "manifestations_diff",
+      "text": "Malaria. Typical manifestations: Fever, chills, sweats, headache, nausea, vomiting, muscle pain and fatigue; typically after exposure in an endemic area. Differential considerations: Dengue, typhoid, influenza and other febrile illnesses of travellers."
+    },
+    {
+      "dataset_label": "Migraine",
+      "disease": "Migraine",
+      "chunk_type": "overview",
+      "text": "Migraine. A recurrent primary headache disorder."
+    },
+    {
+      "dataset_label": "Migraine",
+      "disease": "Migraine",
+      "chunk_type": "manifestations_diff",
+      "text": "Migraine. Typical manifestations: Moderate to severe, often one-sided, pulsating headache lasting hours to days, with nausea, vomiting and sensitivity to light and sound; aura in some patients. Differential considerations: Tension-type headache, cluster headache, and secondary headaches."
+    },
+    {
+      "dataset_label": "Osteoarthristis",
+      "disease": "Osteoarthritis",
+      "chunk_type": "overview",
+      "text": "Osteoarthritis. A degenerative joint disease, commonly affecting knees, hips and hands."
+    },
+    {
+      "dataset_label": "Osteoarthristis",
+      "disease": "Osteoarthritis",
+      "chunk_type": "manifestations_diff",
+      "text": "Osteoarthritis. Typical manifestations: Joint pain that worsens with activity, short-lasting morning stiffness, swelling, reduced movement and grating sensations. Differential considerations: Rheumatoid arthritis, gout, other joint disorders."
+    },
+    {
+      "dataset_label": "Paralysis (brain hemorrhage)",
+      "disease": "Paralysis from brain haemorrhage (haemorrhagic stroke)",
+      "chunk_type": "overview",
+      "text": "Paralysis from brain haemorrhage (haemorrhagic stroke). Bleeding within the brain can cause sudden weakness or paralysis; it is a type of stroke and a medical emergency."
+    },
+    {
+      "dataset_label": "Paralysis (brain hemorrhage)",
+      "disease": "Paralysis from brain haemorrhage (haemorrhagic stroke)",
+      "chunk_type": "manifestations_diff",
+      "text": "Paralysis from brain haemorrhage (haemorrhagic stroke). Typical manifestations: Sudden weakness or numbness of one side of the face, arm or leg; trouble speaking or understanding; sudden severe headache, vomiting, confusion, loss of balance, vision problems, reduced consciousness. Differential considerations: Ischaemic stroke, migraine with aura, hypoglycaemia, seizure."
+    },
+    {
+      "dataset_label": "Peptic ulcer diseae",
+      "disease": "Peptic ulcer disease",
+      "chunk_type": "overview",
+      "text": "Peptic ulcer disease. Sores in the lining of the stomach or duodenum, commonly linked to Helicobacter pylori infection or NSAID use."
+    },
+    {
+      "dataset_label": "Peptic ulcer diseae",
+      "disease": "Peptic ulcer disease",
+      "chunk_type": "manifestations_diff",
+      "text": "Peptic ulcer disease. Typical manifestations: Burning upper-abdominal pain, bloating, nausea, early fullness; complications include bleeding (black stools, vomiting blood). Differential considerations: GERD, gastritis, gallbladder disease, cardiac chest pain."
+    },
+    {
+      "dataset_label": "Pneumonia",
+      "disease": "Pneumonia",
+      "chunk_type": "overview",
+      "text": "Pneumonia. Infection of the lung tissue caused by bacteria, viruses or other organisms."
+    },
+    {
+      "dataset_label": "Pneumonia",
+      "disease": "Pneumonia",
+      "chunk_type": "manifestations_diff",
+      "text": "Pneumonia. Typical manifestations: Cough (sometimes with phlegm), fever, chills, breathlessness, chest pain on breathing and fatigue. Differential considerations: Bronchitis, tuberculosis, asthma, heart failure, pulmonary embolism."
+    },
+    {
+      "dataset_label": "Psoriasis",
+      "disease": "Psoriasis",
+      "chunk_type": "overview",
+      "text": "Psoriasis. A chronic immune-mediated skin disease."
+    },
+    {
+      "dataset_label": "Psoriasis",
+      "disease": "Psoriasis",
+      "chunk_type": "manifestations_diff",
+      "text": "Psoriasis. Typical manifestations: Red, scaly plaques with silvery-white scales on elbows, knees and scalp, itching, nail pitting and sometimes joint pain (psoriatic arthritis). Differential considerations: Eczema, fungal infection, seborrhoeic dermatitis."
+    },
+    {
+      "dataset_label": "Tuberculosis",
+      "disease": "Tuberculosis",
+      "chunk_type": "overview",
+      "text": "Tuberculosis. A bacterial infection (Mycobacterium tuberculosis) that mainly affects the lungs."
+    },
+    {
+      "dataset_label": "Tuberculosis",
+      "disease": "Tuberculosis",
+      "chunk_type": "manifestations_diff",
+      "text": "Tuberculosis. Typical manifestations: Persistent cough (sometimes with blood), chest pain, weakness or fatigue, weight loss, fever and night sweats. Differential considerations: Pneumonia, lung cancer, HIV-related infections."
+    },
+    {
+      "dataset_label": "Typhoid",
+      "disease": "Typhoid fever",
+      "chunk_type": "overview",
+      "text": "Typhoid fever. A bacterial infection (Salmonella Typhi) spread by contaminated food or water."
+    },
+    {
+      "dataset_label": "Typhoid",
+      "disease": "Typhoid fever",
+      "chunk_type": "manifestations_diff",
+      "text": "Typhoid fever. Typical manifestations: Prolonged high fever, fatigue, headache, nausea, abdominal pain, constipation or diarrhoea; sometimes a rash of rose-coloured spots. Differential considerations: Malaria, dengue, gastroenteritis, other enteric infections."
+    },
+    {
+      "dataset_label": "Urinary tract infection",
+      "disease": "Urinary tract infection (UTI)",
+      "chunk_type": "overview",
+      "text": "Urinary tract infection (UTI). Infection of the bladder or other parts of the urinary tract, most often bacterial."
+    },
+    {
+      "dataset_label": "Urinary tract infection",
+      "disease": "Urinary tract infection (UTI)",
+      "chunk_type": "manifestations_diff",
+      "text": "Urinary tract infection (UTI). Typical manifestations: Burning on urination, frequent urges to urinate, cloudy, foul-smelling or bloody urine, lower abdominal or suprapubic pain; kidney involvement can cause fever, loin pain, chills and vomiting. Differential considerations: Sexually transmitted infections, vaginitis, kidney stones, bladder conditions."
+    },
+    {
+      "dataset_label": "Varicose veins",
+      "disease": "Varicose veins",
+      "chunk_type": "overview",
+      "text": "Varicose veins. Enlarged, twisted veins, most often in the legs, caused by weakened valves."
+    },
+    {
+      "dataset_label": "Varicose veins",
+      "disease": "Varicose veins",
+      "chunk_type": "manifestations_diff",
+      "text": "Varicose veins. Typical manifestations: Visible bulging veins, aching or heavy legs, ankle swelling, cramps and itching. Differential considerations: Deep vein thrombosis and chronic venous insufficiency."
+    },
+    {
+      "dataset_label": "hepatitis A",
+      "disease": "Hepatitis A",
+      "chunk_type": "overview",
+      "text": "Hepatitis A. Viral liver infection spread mainly by the faecal–oral route (contaminated food or water)."
+    },
+    {
+      "dataset_label": "hepatitis A",
+      "disease": "Hepatitis A",
+      "chunk_type": "manifestations_diff",
+      "text": "Hepatitis A. Typical manifestations: Fever, malaise, loss of appetite, nausea, diarrhoea, abdominal discomfort, dark urine and jaundice; usually self-limiting. Differential considerations: Hepatitis E and other causes of acute hepatitis and jaundice."
+    }
+  ],
+  "documents": [
+    {
+      "dataset_label": "Fungal infection",
+      "display_name": "Fungal infection (skin)",
+      "overview": "Fungal skin infections (for example ringworm/tinea and candidiasis) are caused by fungi that colonise skin, nails or mucous membranes.",
+      "manifestations": "Itchy, red, scaly or ring-shaped skin patches; flaking or discoloured skin; nail changes; often in warm, moist skin folds.",
+      "differentials": "Eczema, psoriasis, contact dermatitis and bacterial skin infections can look similar.",
+      "assessment": "Clinical examination; skin scraping with microscopy or culture when uncertain.",
+      "management": "Topical or oral antifungal medicines depending on site and severity; keeping skin dry.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "MedlinePlus — Fungal Infections",
+          "url": "https://medlineplus.gov/fungalinfections.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Allergy",
+      "display_name": "Allergy",
+      "overview": "Allergic reactions occur when the immune system reacts to normally harmless substances such as pollen, dust mites, foods, insect stings or medicines.",
+      "manifestations": "Sneezing, runny or blocked nose, itchy or watery eyes, itchy skin, hives or rash; severe reactions may cause swelling, wheeze and breathing difficulty (anaphylaxis).",
+      "differentials": "Common cold, asthma, eczema and other causes of urticaria.",
+      "assessment": "History of triggers and timing; skin-prick or specific IgE testing may be used.",
+      "management": "Allergen avoidance, antihistamines and other anti-allergic medicines; emergency adrenaline for anaphylaxis.",
+      "red_flags": "Swelling of lips or throat, difficulty breathing or faintness after exposure need emergency care.",
+      "sources": [
+        {
+          "name": "MedlinePlus — Allergy",
+          "url": "https://medlineplus.gov/allergy.html",
+          "url_verified": true
+        },
+        {
+          "name": "NHS — Allergies",
+          "url": "https://www.nhs.uk/conditions/allergies/",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "GERD",
+      "display_name": "Gastro-oesophageal reflux disease (GERD)",
+      "overview": "Stomach contents flow back into the oesophagus, irritating its lining.",
+      "manifestations": "Heartburn, acid regurgitation, discomfort in the chest after meals or when lying down; sometimes chronic cough, hoarseness or sore throat.",
+      "differentials": "Cardiac chest pain, peptic ulcer disease, eosinophilic oesophagitis.",
+      "assessment": "Often clinical; endoscopy when alarm features (difficulty swallowing, bleeding, weight loss) are present.",
+      "management": "Lifestyle measures, antacids and acid-suppressing medicines.",
+      "red_flags": "Chest pain with breathlessness or sweating must be assessed for a cardiac cause.",
+      "sources": [
+        {
+          "name": "MedlinePlus — GERD",
+          "url": "https://medlineplus.gov/gerd.html",
+          "url_verified": true
+        },
+        {
+          "name": "NHS — Heartburn and acid reflux",
+          "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Chronic cholestasis",
+      "display_name": "Chronic cholestasis",
+      "overview": "Reduced or blocked flow of bile from the liver, from liver disease or bile-duct obstruction.",
+      "manifestations": "Itching (pruritus), jaundice, dark urine, pale stools, fatigue; fat malabsorption in prolonged cases.",
+      "differentials": "Viral hepatitis, gallstone obstruction, drug-induced liver injury, primary biliary cholangitis.",
+      "assessment": "Liver blood tests (bilirubin, alkaline phosphatase) and abdominal imaging.",
+      "management": "Treat the underlying cause; symptomatic measures for itching; specialist care.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "MedlinePlus — Liver Diseases",
+          "url": "https://medlineplus.gov/liverdiseases.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Drug Reaction",
+      "display_name": "Adverse drug reaction",
+      "overview": "Adverse reactions to medicines range from a mild rash to severe hypersensitivity reactions.",
+      "manifestations": "Itchy rash, hives, fever, swelling; in severe cases blistering, mouth sores, breathing difficulty or low blood pressure; usually shortly after starting a new medicine.",
+      "differentials": "Viral rashes and other allergic or skin conditions.",
+      "assessment": "Review of medication history and timing; clinical assessment; allergy evaluation.",
+      "management": "Any change to a medicine should be decided with a clinician; emergency care for severe reactions.",
+      "red_flags": "Skin blistering or peeling, mouth sores, facial swelling or breathing difficulty need urgent care.",
+      "sources": [
+        {
+          "name": "MedlinePlus — Drug Reactions",
+          "url": "https://medlineplus.gov/drugreactions.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Peptic ulcer diseae",
+      "display_name": "Peptic ulcer disease",
+      "overview": "Sores in the lining of the stomach or duodenum, commonly linked to Helicobacter pylori infection or NSAID use.",
+      "manifestations": "Burning upper-abdominal pain, bloating, nausea, early fullness; complications include bleeding (black stools, vomiting blood).",
+      "differentials": "GERD, gastritis, gallbladder disease, cardiac chest pain.",
+      "assessment": "H. pylori testing; endoscopy when indicated.",
+      "management": "Acid suppression, H. pylori eradication when present, review of NSAID use.",
+      "red_flags": "Vomiting blood or black tarry stools require urgent assessment.",
+      "sources": [
+        {
+          "name": "MedlinePlus — Peptic Ulcer",
+          "url": "https://medlineplus.gov/pepticulcer.html",
+          "url_verified": true
+        },
+        {
+          "name": "NHS — Stomach ulcer",
+          "url": "https://www.nhs.uk/conditions/stomach-ulcer/",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "AIDS",
+      "display_name": "AIDS (advanced HIV infection)",
+      "overview": "AIDS is the advanced stage of HIV infection, characterised by severe immune deficiency.",
+      "manifestations": "Persistent fever, weight loss, night sweats, chronic diarrhoea, swollen lymph nodes, fatigue, recurrent or opportunistic infections; early HIV may be silent or flu-like.",
+      "differentials": "Tuberculosis, other chronic infections, malignancy.",
+      "assessment": "HIV testing (antibody/antigen), CD4 count, viral load.",
+      "management": "Antiretroviral therapy and prevention/treatment of opportunistic infections.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "WHO fact sheet — HIV and AIDS",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Diabetes ",
+      "display_name": "Diabetes mellitus",
+      "overview": "A chronic condition of raised blood glucose caused by insufficient insulin production or action.",
+      "manifestations": "Increased thirst, frequent urination, increased hunger, unexplained weight loss, fatigue, blurred vision; slow-healing wounds and recurrent infections.",
+      "differentials": "Other causes of weight loss and polyuria such as hyperthyroidism, infection or diabetes insipidus.",
+      "assessment": "Fasting plasma glucose, HbA1c or oral glucose tolerance test.",
+      "management": "Lifestyle measures, glucose-lowering medicines or insulin; monitoring for complications.",
+      "red_flags": "Vomiting, abdominal pain, rapid breathing or drowsiness in a person with high glucose may indicate ketoacidosis (emergency).",
+      "sources": [
+        {
+          "name": "WHO fact sheet — Diabetes",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+          "url_verified": true
+        },
+        {
+          "name": "MedlinePlus — Diabetes",
+          "url": "https://medlineplus.gov/diabetes.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Gastroenteritis",
+      "display_name": "Gastroenteritis",
+      "overview": "Inflammation of the stomach and intestines, usually infectious (viral, bacterial or parasitic).",
+      "manifestations": "Diarrhoea, vomiting, nausea, abdominal cramps, fever and dehydration.",
+      "differentials": "Food poisoning, typhoid, appendicitis, inflammatory bowel disease.",
+      "assessment": "Clinical assessment; stool tests if severe or prolonged.",
+      "management": "Oral rehydration and fluids; medical review for dehydration, blood in stool, high fever or prolonged illness.",
+      "red_flags": "Signs of dehydration, bloody stools or persistent high fever.",
+      "sources": [
+        {
+          "name": "WHO fact sheet — Diarrhoeal disease",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Bronchial Asthma",
+      "display_name": "Bronchial asthma",
+      "overview": "A chronic inflammatory airway disease with variable airflow obstruction.",
+      "manifestations": "Wheezing, cough (often at night or early morning), chest tightness and shortness of breath, triggered by allergens, exercise, cold air or infections.",
+      "differentials": "COPD, heart-related breathlessness, respiratory infections.",
+      "assessment": "History and spirometry showing reversible obstruction.",
+      "management": "Inhaled controller and reliever medicines; trigger avoidance.",
+      "red_flags": "Severe breathlessness, inability to speak in full sentences, or no response to reliever medicine.",
+      "sources": [
+        {
+          "name": "WHO fact sheet — Asthma",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/asthma",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Hypertension ",
+      "display_name": "Hypertension",
+      "overview": "Persistently raised blood pressure, a major risk factor for stroke, heart attack and kidney disease.",
+      "manifestations": "Usually no symptoms; very high values may cause headache, chest pain, visual disturbance, dizziness or breathlessness.",
+      "differentials": "Secondary causes (kidney, endocrine disease, medicines).",
+      "assessment": "Repeated blood-pressure measurements.",
+      "management": "Lifestyle changes and antihypertensive medicines.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "WHO fact sheet — Hypertension",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Migraine",
+      "display_name": "Migraine",
+      "overview": "A recurrent primary headache disorder.",
+      "manifestations": "Moderate to severe, often one-sided, pulsating headache lasting hours to days, with nausea, vomiting and sensitivity to light and sound; aura in some patients.",
+      "differentials": "Tension-type headache, cluster headache, and secondary headaches.",
+      "assessment": "Clinical history; imaging only when red flags are present.",
+      "management": "Acute pain-relief and migraine-specific medicines, preventive treatment, trigger management.",
+      "red_flags": "Sudden thunderclap headache, headache with fever and neck stiffness, or new neurological deficits.",
+      "sources": [
+        {
+          "name": "MedlinePlus — Migraine",
+          "url": "https://medlineplus.gov/migraine.html",
+          "url_verified": true
+        },
+        {
+          "name": "NHS — Migraine",
+          "url": "https://www.nhs.uk/conditions/migraine/",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Cervical spondylosis",
+      "display_name": "Cervical spondylosis",
+      "overview": "Age-related degeneration of the discs and joints of the cervical spine.",
+      "manifestations": "Neck pain and stiffness, headaches from the neck, pain, numbness or tingling radiating to shoulders or arms; rarely myelopathy (unsteady walking, limb weakness, bladder or bowel problems).",
+      "differentials": "Muscle strain and other causes of neck pain.",
+      "assessment": "Clinical examination; MRI when neurological signs are present.",
+      "management": "Analgesia, physiotherapy and activity; surgery in selected cases.",
+      "red_flags": "Progressive limb weakness or bladder/bowel changes; fever with neck stiffness.",
+      "sources": [
+        {
+          "name": "NHS — Cervical spondylosis",
+          "url": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+          "url_verified": true
+        },
+        {
+          "name": "MedlinePlus — Neck Injuries and Disorders",
+          "url": "https://medlineplus.gov/neckinjuriesanddisorders.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Paralysis (brain hemorrhage)",
+      "display_name": "Paralysis from brain haemorrhage (haemorrhagic stroke)",
+      "overview": "Bleeding within the brain can cause sudden weakness or paralysis; it is a type of stroke and a medical emergency.",
+      "manifestations": "Sudden weakness or numbness of one side of the face, arm or leg; trouble speaking or understanding; sudden severe headache, vomiting, confusion, loss of balance, vision problems, reduced consciousness.",
+      "differentials": "Ischaemic stroke, migraine with aura, hypoglycaemia, seizure.",
+      "assessment": "Urgent brain imaging (CT or MRI).",
+      "management": "Time-critical hospital care.",
+      "red_flags": "Any sudden neurological deficit requires calling emergency services immediately.",
+      "sources": [
+        {
+          "name": "NHS — Stroke",
+          "url": "https://www.nhs.uk/conditions/stroke/",
+          "url_verified": true
+        },
+        {
+          "name": "MedlinePlus — Stroke",
+          "url": "https://medlineplus.gov/stroke.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Jaundice",
+      "display_name": "Jaundice",
+      "overview": "Yellowing of the skin and whites of the eyes caused by raised bilirubin; it is a sign, not a disease.",
+      "manifestations": "Yellow skin and eyes, dark urine, pale stools, itching, fatigue.",
+      "differentials": "Haemolysis, hepatitis, gallstones or biliary obstruction, cirrhosis, drug-induced liver injury.",
+      "assessment": "Bilirubin and liver tests, abdominal ultrasound.",
+      "management": "Depends on the underlying cause.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "MedlinePlus — Jaundice",
+          "url": "https://medlineplus.gov/jaundice.html",
+          "url_verified": true
+        },
+        {
+          "name": "NHS — Jaundice",
+          "url": "https://www.nhs.uk/conditions/jaundice/",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Malaria",
+      "display_name": "Malaria",
+      "overview": "A mosquito-borne parasitic disease; WHO states first symptoms usually appear 10–15 days after the infective bite.",
+      "manifestations": "Fever, chills, sweats, headache, nausea, vomiting, muscle pain and fatigue; typically after exposure in an endemic area.",
+      "differentials": "Dengue, typhoid, influenza and other febrile illnesses of travellers.",
+      "assessment": "Blood microscopy or rapid diagnostic test.",
+      "management": "Prompt antimalarial treatment (WHO recommends artemisinin-based combination therapy for P. falciparum); severe malaria is an emergency.",
+      "red_flags": "Fever after travel to a malaria area should be assessed urgently; confusion, severe weakness, breathing difficulty or jaundice are danger signs.",
+      "sources": [
+        {
+          "name": "WHO fact sheet — Malaria",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Chicken pox",
+      "display_name": "Chickenpox (varicella)",
+      "overview": "A highly contagious infection caused by the varicella-zoster virus.",
+      "manifestations": "Itchy rash in crops that progresses from spots to fluid-filled blisters to scabs, with fever, tiredness, headache and loss of appetite.",
+      "differentials": "Other vesicular rashes (herpes, impetigo, insect bites, scabies).",
+      "assessment": "Usually clinical; PCR if needed.",
+      "management": "Symptomatic care; antivirals in selected patients; vaccination for prevention; higher risk in pregnancy and immunosuppression.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "NHS — Chickenpox",
+          "url": "https://www.nhs.uk/conditions/chickenpox/",
+          "url_verified": true
+        },
+        {
+          "name": "MedlinePlus — Chickenpox",
+          "url": "https://medlineplus.gov/chickenpox.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Dengue",
+      "display_name": "Dengue",
+      "overview": "A mosquito-borne viral infection of tropical and subtropical regions.",
+      "manifestations": "High fever, severe headache, pain behind the eyes, muscle and joint pain, nausea, vomiting, swollen glands and rash; warning signs include severe abdominal pain, persistent vomiting, bleeding and lethargy.",
+      "differentials": "Malaria, typhoid, influenza, chikungunya.",
+      "assessment": "NS1 antigen, PCR or serology.",
+      "management": "Supportive care and fluids; no specific antiviral; analgesic choice should be advised by a clinician because some drugs increase bleeding risk.",
+      "red_flags": "Severe abdominal pain, persistent vomiting, bleeding or lethargy as fever subsides.",
+      "sources": [
+        {
+          "name": "WHO fact sheet — Dengue and severe dengue",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Typhoid",
+      "display_name": "Typhoid fever",
+      "overview": "A bacterial infection (Salmonella Typhi) spread by contaminated food or water.",
+      "manifestations": "Prolonged high fever, fatigue, headache, nausea, abdominal pain, constipation or diarrhoea; sometimes a rash of rose-coloured spots.",
+      "differentials": "Malaria, dengue, gastroenteritis, other enteric infections.",
+      "assessment": "Blood culture or molecular tests.",
+      "management": "Antibiotic treatment; prevention by safe water, sanitation and vaccination.",
+      "red_flags": "Persistent high fever with abdominal pain, confusion or gastrointestinal bleeding.",
+      "sources": [
+        {
+          "name": "WHO fact sheet — Typhoid",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/typhoid",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "hepatitis A",
+      "display_name": "Hepatitis A",
+      "overview": "Viral liver infection spread mainly by the faecal–oral route (contaminated food or water).",
+      "manifestations": "Fever, malaise, loss of appetite, nausea, diarrhoea, abdominal discomfort, dark urine and jaundice; usually self-limiting.",
+      "differentials": "Hepatitis E and other causes of acute hepatitis and jaundice.",
+      "assessment": "IgM antibody testing and liver tests.",
+      "management": "Supportive care; prevention by vaccination, hygiene and safe water.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "WHO fact sheet — Hepatitis A",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-a",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Hepatitis B",
+      "display_name": "Hepatitis B",
+      "overview": "Viral liver infection transmitted by blood and body fluids, including from mother to child.",
+      "manifestations": "Acute infection may be silent or cause jaundice, dark urine, extreme fatigue, nausea, vomiting and abdominal pain; chronic infection can lead to cirrhosis and liver cancer.",
+      "differentials": "Other viral hepatitis, alcohol-related and drug-induced liver disease.",
+      "assessment": "Hepatitis B serology (HBsAg, antibodies) and liver tests.",
+      "management": "Vaccination for prevention; antiviral therapy for chronic infection under specialist care.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "WHO fact sheet — Hepatitis B",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Hepatitis C",
+      "display_name": "Hepatitis C",
+      "overview": "Blood-borne viral liver infection (for example through unsafe injections or unscreened transfusion).",
+      "manifestations": "Often silent; acute illness may cause fever, fatigue, reduced appetite, nausea, abdominal pain, dark urine and jaundice; chronic infection can cause cirrhosis.",
+      "differentials": "Other viral hepatitis and chronic liver diseases.",
+      "assessment": "Antibody test followed by HCV RNA testing.",
+      "management": "Direct-acting antivirals can cure most infections; no vaccine is available.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "WHO fact sheet — Hepatitis C",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Hepatitis D",
+      "display_name": "Hepatitis D",
+      "overview": "Liver infection that occurs only in people infected with hepatitis B virus; transmitted by blood and body fluids.",
+      "manifestations": "Symptoms resemble other hepatitis (fatigue, jaundice, dark urine, abdominal pain) and are often more severe in co-infection or superinfection.",
+      "differentials": "Hepatitis B alone and other causes of hepatitis.",
+      "assessment": "Hepatitis D antibody/RNA testing in people with hepatitis B.",
+      "management": "Specialist care; hepatitis B vaccination prevents hepatitis D.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "WHO fact sheet — Hepatitis D",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-d",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Hepatitis E",
+      "display_name": "Hepatitis E",
+      "overview": "Viral liver infection spread mainly through contaminated drinking water.",
+      "manifestations": "Jaundice, dark urine, fatigue, nausea, abdominal pain and fever; usually self-limiting but can be severe in pregnancy.",
+      "differentials": "Hepatitis A and other causes of acute hepatitis.",
+      "assessment": "IgM antibody or RNA testing and liver tests.",
+      "management": "Supportive care; prevention through safe water and sanitation.",
+      "red_flags": "Pregnant women with jaundice need prompt medical assessment.",
+      "sources": [
+        {
+          "name": "WHO fact sheet — Hepatitis E",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-e",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Alcoholic hepatitis",
+      "display_name": "Alcohol-related hepatitis",
+      "overview": "Liver inflammation caused by heavy, long-term alcohol use.",
+      "manifestations": "Jaundice, abdominal pain or tenderness, nausea, loss of appetite, fever, fatigue, weight loss and abdominal fluid accumulation (ascites); severe forms can cause liver failure.",
+      "differentials": "Viral hepatitis and other liver diseases.",
+      "assessment": "Alcohol history, liver tests and imaging; exclusion of other causes.",
+      "management": "Stopping alcohol, nutritional support and specialist treatment for severe disease.",
+      "red_flags": "Confusion, vomiting blood or rapidly worsening jaundice.",
+      "sources": [
+        {
+          "name": "NHS — Alcohol-related liver disease",
+          "url": "https://www.nhs.uk/conditions/alcohol-related-liver-disease-arld/",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Tuberculosis",
+      "display_name": "Tuberculosis",
+      "overview": "A bacterial infection (Mycobacterium tuberculosis) that mainly affects the lungs.",
+      "manifestations": "Persistent cough (sometimes with blood), chest pain, weakness or fatigue, weight loss, fever and night sweats.",
+      "differentials": "Pneumonia, lung cancer, HIV-related infections.",
+      "assessment": "Molecular tests, sputum microscopy/culture and chest X-ray.",
+      "management": "Multi-drug antibiotic regimen taken for several months under supervision.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "WHO fact sheet — Tuberculosis",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Common Cold",
+      "display_name": "Common cold",
+      "overview": "A mild, self-limiting viral infection of the upper respiratory tract.",
+      "manifestations": "Blocked or runny nose, sneezing, sore throat, cough, mild fever, headache and tiredness; usually settles within 1–2 weeks.",
+      "differentials": "Influenza, allergic rhinitis, COVID-19 and other respiratory infections.",
+      "assessment": "Clinical assessment.",
+      "management": "Rest, fluids and symptom relief.",
+      "red_flags": "Breathing difficulty, chest pain or symptoms that worsen or persist.",
+      "sources": [
+        {
+          "name": "NHS — Common cold",
+          "url": "https://www.nhs.uk/conditions/common-cold/",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Pneumonia",
+      "display_name": "Pneumonia",
+      "overview": "Infection of the lung tissue caused by bacteria, viruses or other organisms.",
+      "manifestations": "Cough (sometimes with phlegm), fever, chills, breathlessness, chest pain on breathing and fatigue.",
+      "differentials": "Bronchitis, tuberculosis, asthma, heart failure, pulmonary embolism.",
+      "assessment": "Clinical examination and chest X-ray.",
+      "management": "Antibiotics for bacterial pneumonia, oxygen and hospital care when severe.",
+      "red_flags": "Severe breathlessness, confusion or blue lips.",
+      "sources": [
+        {
+          "name": "NHS — Pneumonia",
+          "url": "https://www.nhs.uk/conditions/pneumonia/",
+          "url_verified": true
+        },
+        {
+          "name": "MedlinePlus — Pneumonia",
+          "url": "https://medlineplus.gov/pneumonia.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Dimorphic hemmorhoids(piles)",
+      "display_name": "Haemorrhoids (piles)",
+      "overview": "Swollen blood vessels in or around the anus and lower rectum.",
+      "manifestations": "Bright red blood after passing stool, anal itching or irritation, lumps, discomfort or pain, mucus discharge.",
+      "differentials": "Anal fissure and other causes of rectal bleeding, including colorectal disease.",
+      "assessment": "Clinical and anal examination; rectal bleeding may need further evaluation to exclude other causes.",
+      "management": "Fibre, fluids and topical treatments; procedures for persistent cases.",
+      "red_flags": "Heavy or persistent rectal bleeding, or bleeding with weight loss or change in bowel habit.",
+      "sources": [
+        {
+          "name": "NHS — Piles (haemorrhoids)",
+          "url": "https://www.nhs.uk/conditions/piles-haemorrhoids/",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Heart attack",
+      "display_name": "Heart attack (myocardial infarction)",
+      "overview": "Sudden blockage of blood flow to part of the heart muscle; a medical emergency.",
+      "manifestations": "Chest pain, pressure or tightness that may spread to the arm, jaw, neck or back; breathlessness, sweating, nausea, light-headedness and anxiety; symptoms can be atypical in women, older people and people with diabetes.",
+      "differentials": "Angina, pulmonary embolism, aortic dissection, pericarditis, GERD, pneumonia.",
+      "assessment": "ECG and cardiac troponin blood test.",
+      "management": "Emergency hospital treatment to restore blood flow.",
+      "red_flags": "Suspected heart attack: call emergency services immediately.",
+      "sources": [
+        {
+          "name": "WHO fact sheet — Cardiovascular diseases",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
+          "url_verified": true
+        },
+        {
+          "name": "NHS — Heart attack",
+          "url": "https://www.nhs.uk/conditions/heart-attack/",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Varicose veins",
+      "display_name": "Varicose veins",
+      "overview": "Enlarged, twisted veins, most often in the legs, caused by weakened valves.",
+      "manifestations": "Visible bulging veins, aching or heavy legs, ankle swelling, cramps and itching.",
+      "differentials": "Deep vein thrombosis and chronic venous insufficiency.",
+      "assessment": "Clinical examination; duplex ultrasound when needed.",
+      "management": "Compression, activity and leg elevation; procedures in selected cases.",
+      "red_flags": "A painful, swollen, red or warm leg may be a blood clot and needs urgent assessment.",
+      "sources": [
+        {
+          "name": "NHS — Varicose veins",
+          "url": "https://www.nhs.uk/conditions/varicose-veins/",
+          "url_verified": true
+        },
+        {
+          "name": "MedlinePlus — Varicose Veins",
+          "url": "https://medlineplus.gov/varicoseveins.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Hypothyroidism",
+      "display_name": "Hypothyroidism",
+      "overview": "An underactive thyroid gland producing too little thyroid hormone.",
+      "manifestations": "Tiredness, weight gain, feeling cold, constipation, dry skin, low mood, slow heart rate; a goitre may be present.",
+      "differentials": "Depression, anaemia and other causes of fatigue and weight gain.",
+      "assessment": "Blood tests: TSH and thyroid hormones.",
+      "management": "Daily thyroid hormone replacement.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "NHS — Underactive thyroid",
+          "url": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/",
+          "url_verified": true
+        },
+        {
+          "name": "MedlinePlus — Hypothyroidism",
+          "url": "https://medlineplus.gov/hypothyroidism.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Hyperthyroidism",
+      "display_name": "Hyperthyroidism",
+      "overview": "An overactive thyroid gland producing too much thyroid hormone.",
+      "manifestations": "Weight loss despite good appetite, palpitations or fast heart rate, nervousness, irritability, heat intolerance, sweating, tremor, goitre, diarrhoea and menstrual changes.",
+      "differentials": "Anxiety disorders, diabetes, other causes of weight loss and palpitations.",
+      "assessment": "Blood tests: TSH and thyroid hormones.",
+      "management": "Anti-thyroid medicines, radioiodine or surgery.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "NHS — Overactive thyroid",
+          "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/",
+          "url_verified": true
+        },
+        {
+          "name": "MedlinePlus — Hyperthyroidism",
+          "url": "https://medlineplus.gov/hyperthyroidism.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Hypoglycemia",
+      "display_name": "Hypoglycaemia (low blood sugar)",
+      "overview": "Abnormally low blood glucose, most often in people with diabetes treated with insulin or certain tablets.",
+      "manifestations": "Sweating, shakiness, hunger, palpitations, dizziness, headache, confusion, blurred vision and irritability; severe cases cause seizures or loss of consciousness.",
+      "differentials": "Other causes of sweating, tremor or confusion, including stroke, anxiety and alcohol.",
+      "assessment": "Blood glucose measurement during symptoms.",
+      "management": "Fast-acting carbohydrate if the person can swallow safely; emergency treatment if unconscious.",
+      "red_flags": "Loss of consciousness or seizure requires emergency care.",
+      "sources": [
+        {
+          "name": "NHS — Low blood sugar",
+          "url": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/",
+          "url_verified": true
+        },
+        {
+          "name": "MedlinePlus — Hypoglycemia",
+          "url": "https://medlineplus.gov/hypoglycemia.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Osteoarthristis",
+      "display_name": "Osteoarthritis",
+      "overview": "A degenerative joint disease, commonly affecting knees, hips and hands.",
+      "manifestations": "Joint pain that worsens with activity, short-lasting morning stiffness, swelling, reduced movement and grating sensations.",
+      "differentials": "Rheumatoid arthritis, gout, other joint disorders.",
+      "assessment": "Clinical assessment; imaging when needed.",
+      "management": "Exercise, weight management, pain relief and joint replacement in selected cases.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "NHS — Osteoarthritis",
+          "url": "https://www.nhs.uk/conditions/osteoarthritis/",
+          "url_verified": true
+        },
+        {
+          "name": "MedlinePlus — Osteoarthritis",
+          "url": "https://medlineplus.gov/osteoarthritis.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Arthritis",
+      "display_name": "Arthritis (inflammatory arthritis, e.g. rheumatoid arthritis)",
+      "overview": "Arthritis is a group of conditions causing joint inflammation and pain; rheumatoid arthritis is an autoimmune form.",
+      "manifestations": "Joint pain, swelling and stiffness (prolonged in the morning in inflammatory forms), reduced mobility, fatigue.",
+      "differentials": "Osteoarthritis, gout, psoriatic arthritis and infectious arthritis.",
+      "assessment": "Examination, blood tests (inflammatory markers, autoantibodies) and imaging.",
+      "management": "Disease-modifying and symptom-relief medicines, physiotherapy.",
+      "red_flags": "A single hot, swollen joint with fever may be a joint infection and needs urgent assessment.",
+      "sources": [
+        {
+          "name": "NHS — Rheumatoid arthritis",
+          "url": "https://www.nhs.uk/conditions/rheumatoid-arthritis/",
+          "url_verified": true
+        },
+        {
+          "name": "MedlinePlus — Arthritis",
+          "url": "https://medlineplus.gov/arthritis.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "(vertigo) Paroymsal  Positional Vertigo",
+      "display_name": "Benign paroxysmal positional vertigo (BPPV)",
+      "overview": "A common inner-ear cause of vertigo triggered by changes in head position.",
+      "manifestations": "Brief episodes of spinning dizziness when turning in bed or tilting the head, often with nausea and unsteadiness; hearing is usually normal.",
+      "differentials": "Vestibular neuritis, Ménière disease, vestibular migraine, and central causes such as stroke.",
+      "assessment": "Positional manoeuvres (for example Dix–Hallpike) during examination.",
+      "management": "Canalith repositioning manoeuvres performed by a trained clinician.",
+      "red_flags": "Vertigo with weakness, speech or vision changes, severe headache or inability to walk needs urgent assessment.",
+      "sources": [
+        {
+          "name": "NHS — Vertigo",
+          "url": "https://www.nhs.uk/conditions/vertigo/",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Acne",
+      "display_name": "Acne",
+      "overview": "A common skin condition affecting hair follicles and oil glands.",
+      "manifestations": "Blackheads, whiteheads, red pimples, pus-filled spots and nodules on the face, chest or back; may leave scars.",
+      "differentials": "Rosacea, folliculitis and other skin eruptions.",
+      "assessment": "Clinical examination.",
+      "management": "Topical treatments, antibiotics or other prescription therapy depending on severity.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "NHS — Acne",
+          "url": "https://www.nhs.uk/conditions/acne/",
+          "url_verified": true
+        },
+        {
+          "name": "MedlinePlus — Acne",
+          "url": "https://medlineplus.gov/acne.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Urinary tract infection",
+      "display_name": "Urinary tract infection (UTI)",
+      "overview": "Infection of the bladder or other parts of the urinary tract, most often bacterial.",
+      "manifestations": "Burning on urination, frequent urges to urinate, cloudy, foul-smelling or bloody urine, lower abdominal or suprapubic pain; kidney involvement can cause fever, loin pain, chills and vomiting.",
+      "differentials": "Sexually transmitted infections, vaginitis, kidney stones, bladder conditions.",
+      "assessment": "Urine dipstick and culture.",
+      "management": "Antibiotics when indicated and adequate fluids.",
+      "red_flags": "Fever with loin pain or vomiting suggests kidney involvement and needs prompt assessment.",
+      "sources": [
+        {
+          "name": "NHS — Urinary tract infections",
+          "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+          "url_verified": true
+        },
+        {
+          "name": "MedlinePlus — Urinary Tract Infections",
+          "url": "https://medlineplus.gov/urinarytractinfections.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Psoriasis",
+      "display_name": "Psoriasis",
+      "overview": "A chronic immune-mediated skin disease.",
+      "manifestations": "Red, scaly plaques with silvery-white scales on elbows, knees and scalp, itching, nail pitting and sometimes joint pain (psoriatic arthritis).",
+      "differentials": "Eczema, fungal infection, seborrhoeic dermatitis.",
+      "assessment": "Clinical examination.",
+      "management": "Topical treatments, phototherapy and systemic medicines for more severe disease.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "NHS — Psoriasis",
+          "url": "https://www.nhs.uk/conditions/psoriasis/",
+          "url_verified": true
+        },
+        {
+          "name": "MedlinePlus — Psoriasis",
+          "url": "https://medlineplus.gov/psoriasis.html",
+          "url_verified": true
+        }
+      ]
+    },
+    {
+      "dataset_label": "Impetigo",
+      "display_name": "Impetigo",
+      "overview": "A contagious superficial bacterial skin infection, common in children.",
+      "manifestations": "Red sores, often around the nose and mouth, that burst and leave golden-yellow crusts; sometimes blisters.",
+      "differentials": "Cold sores, eczema, chickenpox, scabies.",
+      "assessment": "Clinical examination.",
+      "management": "Topical or oral antibiotics, hygiene measures and keeping the child away from school until no longer infectious.",
+      "red_flags": "",
+      "sources": [
+        {
+          "name": "NHS — Impetigo",
+          "url": "https://www.nhs.uk/conditions/impetigo/",
+          "url_verified": true
+        },
+        {
+          "name": "MedlinePlus — Impetigo",
+          "url": "https://medlineplus.gov/impetigo.html",
+          "url_verified": true
+        }
+      ]
+    }
+  ],
+  "kb_structural_audit": [
+    {
+      "class": "(vertigo) Paroymsal Positional Vertigo",
+      "document": "Benign paroxysmal positional vertigo (BPPV)",
+      "words": 61,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": true
+    },
+    {
+      "class": "AIDS",
+      "document": "AIDS (advanced HIV infection)",
+      "words": 55,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": false
+    },
+    {
+      "class": "Acne",
+      "document": "Acne",
+      "words": 45,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": false
+    },
+    {
+      "class": "Alcoholic hepatitis",
+      "document": "Alcohol-related hepatitis",
+      "words": 58,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": true
+    },
+    {
+      "class": "Allergy",
+      "document": "Allergy",
+      "words": 79,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": true
+    },
+    {
+      "class": "Arthritis",
+      "document": "Arthritis (inflammatory arthritis, e.g. rheumatoid arthritis)",
+      "words": 52,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": true
+    },
+    {
+      "class": "Bronchial Asthma",
+      "document": "Bronchial asthma",
+      "words": 49,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": true
+    },
+    {
+      "class": "Cervical spondylosis",
+      "document": "Cervical spondylosis",
+      "words": 62,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": true
+    },
+    {
+      "class": "Chicken pox",
+      "document": "Chickenpox (varicella)",
+      "words": 58,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": false
+    },
+    {
+      "class": "Chronic cholestasis",
+      "document": "Chronic cholestasis",
+      "words": 57,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": false
+    },
+    {
+      "class": "Common Cold",
+      "document": "Common cold",
+      "words": 43,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": true
+    },
+    {
+      "class": "Dengue",
+      "document": "Dengue",
+      "words": 68,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": true
+    },
+    {
+      "class": "Diabetes",
+      "document": "Diabetes mellitus",
+      "words": 63,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": true
+    },
+    {
+      "class": "Dimorphic hemmorhoids(piles)",
+      "document": "Haemorrhoids (piles)",
+      "words": 61,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": true
+    },
+    {
+      "class": "Drug Reaction",
+      "document": "Adverse drug reaction",
+      "words": 71,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": true
+    },
+    {
+      "class": "Fungal infection",
+      "document": "Fungal infection (skin)",
+      "words": 72,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": false
+    },
+    {
+      "class": "GERD",
+      "document": "Gastro-oesophageal reflux disease (GERD)",
+      "words": 57,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": true
+    },
+    {
+      "class": "Gastroenteritis",
+      "document": "Gastroenteritis",
+      "words": 51,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": true
+    },
+    {
+      "class": "Heart attack",
+      "document": "Heart attack (myocardial infarction)",
+      "words": 68,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": true
+    },
+    {
+      "class": "Hepatitis B",
+      "document": "Hepatitis B",
+      "words": 67,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": false
+    },
+    {
+      "class": "Hepatitis C",
+      "document": "Hepatitis C",
+      "words": 58,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": false
+    },
+    {
+      "class": "Hepatitis D",
+      "document": "Hepatitis D",
+      "words": 62,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": false
+    },
+    {
+      "class": "Hepatitis E",
+      "document": "Hepatitis E",
+      "words": 50,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": true
+    },
+    {
+      "class": "Hypertension",
+      "document": "Hypertension",
+      "words": 45,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": false
+    },
+    {
+      "class": "Hyperthyroidism",
+      "document": "Hyperthyroidism",
+      "words": 51,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": false
+    },
+    {
+      "class": "Hypoglycemia",
+      "document": "Hypoglycaemia (low blood sugar)",
+      "words": 64,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": true
+    },
+    {
+      "class": "Hypothyroidism",
+      "document": "Hypothyroidism",
+      "words": 47,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": false
+    },
+    {
+      "class": "Impetigo",
+      "document": "Impetigo",
+      "words": 49,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": false
+    },
+    {
+      "class": "Jaundice",
+      "document": "Jaundice",
+      "words": 51,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": false
+    },
+    {
+      "class": "Malaria",
+      "document": "Malaria",
+      "words": 64,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": true
+    },
+    {
+      "class": "Migraine",
+      "document": "Migraine",
+      "words": 54,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": true
+    },
+    {
+      "class": "Osteoarthristis",
+      "document": "Osteoarthritis",
+      "words": 47,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": false
+    },
+    {
+      "class": "Paralysis (brain hemorrhage)",
+      "document": "Paralysis from brain haemorrhage (haemorrhagic stroke)",
+      "words": 65,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": true
+    },
+    {
+      "class": "Peptic ulcer diseae",
+      "document": "Peptic ulcer disease",
+      "words": 56,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": true
+    },
+    {
+      "class": "Pneumonia",
+      "document": "Pneumonia",
+      "words": 47,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": true
+    },
+    {
+      "class": "Psoriasis",
+      "document": "Psoriasis",
+      "words": 42,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": false
+    },
+    {
+      "class": "Tuberculosis",
+      "document": "Tuberculosis",
+      "words": 47,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": false
+    },
+    {
+      "class": "Typhoid",
+      "document": "Typhoid fever",
+      "words": 48,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": true
+    },
+    {
+      "class": "Urinary tract infection",
+      "document": "Urinary tract infection (UTI)",
+      "words": 59,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": true
+    },
+    {
+      "class": "Varicose veins",
+      "document": "Varicose veins",
+      "words": 46,
+      "n_sources": 2,
+      "n_urls": 2,
+      "has_red_flags": true
+    },
+    {
+      "class": "hepatitis A",
+      "document": "Hepatitis A",
+      "words": 53,
+      "n_sources": 1,
+      "n_urls": 1,
+      "has_red_flags": false
+    }
+  ],
+  "class_to_document": {
+    "(vertigo) Paroymsal  Positional Vertigo": "Benign paroxysmal positional vertigo (BPPV)",
+    "AIDS": "AIDS (advanced HIV infection)",
+    "Acne": "Acne",
+    "Alcoholic hepatitis": "Alcohol-related hepatitis",
+    "Allergy": "Allergy",
+    "Arthritis": "Arthritis (inflammatory arthritis, e.g. rheumatoid arthritis)",
+    "Bronchial Asthma": "Bronchial asthma",
+    "Cervical spondylosis": "Cervical spondylosis",
+    "Chicken pox": "Chickenpox (varicella)",
+    "Chronic cholestasis": "Chronic cholestasis",
+    "Common Cold": "Common cold",
+    "Dengue": "Dengue",
+    "Diabetes ": "Diabetes mellitus",
+    "Dimorphic hemmorhoids(piles)": "Haemorrhoids (piles)",
+    "Drug Reaction": "Adverse drug reaction",
+    "Fungal infection": "Fungal infection (skin)",
+    "GERD": "Gastro-oesophageal reflux disease (GERD)",
+    "Gastroenteritis": "Gastroenteritis",
+    "Heart attack": "Heart attack (myocardial infarction)",
+    "Hepatitis B": "Hepatitis B",
+    "Hepatitis C": "Hepatitis C",
+    "Hepatitis D": "Hepatitis D",
+    "Hepatitis E": "Hepatitis E",
+    "Hypertension ": "Hypertension",
+    "Hyperthyroidism": "Hyperthyroidism",
+    "Hypoglycemia": "Hypoglycaemia (low blood sugar)",
+    "Hypothyroidism": "Hypothyroidism",
+    "Impetigo": "Impetigo",
+    "Jaundice": "Jaundice",
+    "Malaria": "Malaria",
+    "Migraine": "Migraine",
+    "Osteoarthristis": "Osteoarthritis",
+    "Paralysis (brain hemorrhage)": "Paralysis from brain haemorrhage (haemorrhagic stroke)",
+    "Peptic ulcer diseae": "Peptic ulcer disease",
+    "Pneumonia": "Pneumonia",
+    "Psoriasis": "Psoriasis",
+    "Tuberculosis": "Tuberculosis",
+    "Typhoid": "Typhoid fever",
+    "Urinary tract infection": "Urinary tract infection (UTI)",
+    "Varicose veins": "Varicose veins",
+    "hepatitis A": "Hepatitis A"
+  },
+  "strategies_compared": {
+    "all3|note": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.5135135135135135,
+        "hit@3": 0.8108108108108109,
+        "hit@5": 0.918918918918919,
+        "mrr": 0.6684209053774272,
+        "wrong_top1_chunk_types": {
+          "manifestations_diff": 10,
+          "dataset_profile": 6,
+          "overview": 2
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.5714285714285714,
+        "hit@3": 0.7857142857142857,
+        "hit@5": 0.8571428571428571,
+        "mrr": 0.7000089509488007,
+        "wrong_top1_chunk_types": {
+          "manifestations_diff": 6,
+          "dataset_profile": 4,
+          "overview": 2
+        }
+      }
+    },
+    "all3|note+symptoms": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.6216216216216216,
+        "hit@3": 0.8648648648648649,
+        "hit@5": 0.8918918918918919,
+        "mrr": 0.7481928356928357,
+        "wrong_top1_chunk_types": {
+          "dataset_profile": 7,
+          "overview": 1,
+          "manifestations_diff": 6
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.5714285714285714,
+        "hit@3": 0.8214285714285714,
+        "hit@5": 0.9285714285714286,
+        "mrr": 0.7306277056277056,
+        "wrong_top1_chunk_types": {
+          "manifestations_diff": 7,
+          "dataset_profile": 4,
+          "overview": 1
+        }
+      }
+    },
+    "text2|note": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.5675675675675675,
+        "hit@3": 0.8648648648648649,
+        "hit@5": 0.9459459459459459,
+        "mrr": 0.7143668513233731,
+        "wrong_top1_chunk_types": {
+          "manifestations_diff": 14,
+          "overview": 2
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.6071428571428571,
+        "hit@3": 0.8214285714285714,
+        "hit@5": 0.8571428571428571,
+        "mrr": 0.7275722789115645,
+        "wrong_top1_chunk_types": {
+          "manifestations_diff": 8,
+          "overview": 3
+        }
+      }
+    },
+    "text2|note+symptoms": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.6756756756756757,
+        "hit@3": 0.8918918918918919,
+        "hit@5": 0.8918918918918919,
+        "mrr": 0.7871621621621622,
+        "wrong_top1_chunk_types": {
+          "manifestations_diff": 11,
+          "overview": 1
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.6071428571428571,
+        "hit@3": 0.8571428571428571,
+        "hit@5": 1.0,
+        "mrr": 0.744642857142857,
+        "wrong_top1_chunk_types": {
+          "manifestations_diff": 10,
+          "overview": 1
+        }
+      }
+    },
+    "fields4|note": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.5405405405405406,
+        "hit@3": 0.8108108108108109,
+        "hit@5": 0.8918918918918919,
+        "mrr": 0.688147213147213,
+        "wrong_top1_chunk_types": {
+          "manifestations": 13,
+          "overview": 2,
+          "assessment_management": 1,
+          "differentials": 1
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.5357142857142857,
+        "hit@3": 0.8214285714285714,
+        "hit@5": 0.8571428571428571,
+        "mrr": 0.6850069573283858,
+        "wrong_top1_chunk_types": {
+          "manifestations": 9,
+          "differentials": 2,
+          "overview": 1,
+          "assessment_management": 1
+        }
+      }
+    },
+    "fields4|note+symptoms": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.6216216216216216,
+        "hit@3": 0.8378378378378378,
+        "hit@5": 0.8918918918918919,
+        "mrr": 0.7439832689832688,
+        "wrong_top1_chunk_types": {
+          "manifestations": 11,
+          "differentials": 2,
+          "assessment_management": 1
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.5,
+        "hit@3": 0.8214285714285714,
+        "hit@5": 0.9642857142857143,
+        "mrr": 0.6783163265306122,
+        "wrong_top1_chunk_types": {
+          "manifestations": 12,
+          "differentials": 1,
+          "overview": 1
+        }
+      }
+    },
+    "manif_only|note": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.5135135135135135,
+        "hit@3": 0.7567567567567568,
+        "hit@5": 0.8918918918918919,
+        "mrr": 0.6680802285661621,
+        "wrong_top1_chunk_types": {
+          "manifestations": 18
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.5357142857142857,
+        "hit@3": 0.8214285714285714,
+        "hit@5": 0.8571428571428571,
+        "mrr": 0.7048558897243108,
+        "wrong_top1_chunk_types": {
+          "manifestations": 13
+        }
+      }
+    },
+    "manif_only|note+symptoms": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.6216216216216216,
+        "hit@3": 0.8648648648648649,
+        "hit@5": 0.9459459459459459,
+        "mrr": 0.7519773019773021,
+        "wrong_top1_chunk_types": {
+          "manifestations": 14
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.4642857142857143,
+        "hit@3": 0.8214285714285714,
+        "hit@5": 0.9285714285714286,
+        "mrr": 0.6652210884353742,
+        "wrong_top1_chunk_types": {
+          "manifestations": 15
+        }
+      }
+    },
+    "single|note": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.5135135135135135,
+        "hit@3": 0.7027027027027027,
+        "hit@5": 0.8108108108108109,
+        "mrr": 0.6341698841698842,
+        "wrong_top1_chunk_types": {
+          "whole": 18
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.5357142857142857,
+        "hit@3": 0.8928571428571429,
+        "hit@5": 0.8928571428571429,
+        "mrr": 0.6820790816326529,
+        "wrong_top1_chunk_types": {
+          "whole": 13
+        }
+      }
+    },
+    "single|note+symptoms": {
+      "dev": {
+        "n_queries": 37,
+        "hit@1": 0.6486486486486487,
+        "hit@3": 0.7567567567567568,
+        "hit@5": 0.8108108108108109,
+        "mrr": 0.7323715809009925,
+        "wrong_top1_chunk_types": {
+          "whole": 13
+        }
+      },
+      "heldout": {
+        "n_queries": 28,
+        "hit@1": 0.6428571428571429,
+        "hit@3": 0.8571428571428571,
+        "hit@5": 0.9285714285714286,
+        "mrr": 0.7611819727891156,
+        "wrong_top1_chunk_types": {
+          "whole": 10
+        }
+      }
+    }
+  },
+  "url_check": {
+    "https://medlineplus.gov/acne.html": 200,
+    "https://medlineplus.gov/allergy.html": 200,
+    "https://medlineplus.gov/arthritis.html": 200,
+    "https://medlineplus.gov/chickenpox.html": 200,
+    "https://medlineplus.gov/diabetes.html": 200,
+    "https://medlineplus.gov/drugreactions.html": 200,
+    "https://medlineplus.gov/fungalinfections.html": 200,
+    "https://medlineplus.gov/gerd.html": 200,
+    "https://medlineplus.gov/hyperthyroidism.html": 200,
+    "https://medlineplus.gov/hypoglycemia.html": 200,
+    "https://medlineplus.gov/hypothyroidism.html": 200,
+    "https://medlineplus.gov/impetigo.html": 200,
+    "https://medlineplus.gov/jaundice.html": 200,
+    "https://medlineplus.gov/liverdiseases.html": 200,
+    "https://medlineplus.gov/migraine.html": 200,
+    "https://medlineplus.gov/neckinjuriesanddisorders.html": 200,
+    "https://medlineplus.gov/osteoarthritis.html": 200,
+    "https://medlineplus.gov/pepticulcer.html": 200,
+    "https://medlineplus.gov/pneumonia.html": 200,
+    "https://medlineplus.gov/psoriasis.html": 200,
+    "https://medlineplus.gov/stroke.html": 200,
+    "https://medlineplus.gov/urinarytractinfections.html": 200,
+    "https://medlineplus.gov/varicoseveins.html": 200,
+    "https://www.nhs.uk/conditions/acne/": 200,
+    "https://www.nhs.uk/conditions/alcohol-related-liver-disease-arld/": 200,
+    "https://www.nhs.uk/conditions/allergies/": 200,
+    "https://www.nhs.uk/conditions/cervical-spondylosis/": 200,
+    "https://www.nhs.uk/conditions/chickenpox/": 200,
+    "https://www.nhs.uk/conditions/common-cold/": 200,
+    "https://www.nhs.uk/conditions/heart-attack/": 200,
+    "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/": 200,
+    "https://www.nhs.uk/conditions/impetigo/": 200,
+    "https://www.nhs.uk/conditions/jaundice/": 200,
+    "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/": 200,
+    "https://www.nhs.uk/conditions/migraine/": 200,
+    "https://www.nhs.uk/conditions/osteoarthritis/": 200,
+    "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/": 200,
+    "https://www.nhs.uk/conditions/piles-haemorrhoids/": 200,
+    "https://www.nhs.uk/conditions/pneumonia/": 200,
+    "https://www.nhs.uk/conditions/psoriasis/": 200,
+    "https://www.nhs.uk/conditions/rheumatoid-arthritis/": 200,
+    "https://www.nhs.uk/conditions/stomach-ulcer/": 200,
+    "https://www.nhs.uk/conditions/stroke/": 200,
+    "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/": 200,
+    "https://www.nhs.uk/conditions/urinary-tract-infections-utis/": 200,
+    "https://www.nhs.uk/conditions/varicose-veins/": 200,
+    "https://www.nhs.uk/conditions/vertigo/": 200,
+    "https://www.who.int/news-room/fact-sheets/detail/asthma": 200,
+    "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)": 200,
+    "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue": 200,
+    "https://www.who.int/news-room/fact-sheets/detail/diabetes": 200,
+    "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease": 200,
+    "https://www.who.int/news-room/fact-sheets/detail/hepatitis-a": 200,
+    "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b": 200,
+    "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c": 200,
+    "https://www.who.int/news-room/fact-sheets/detail/hepatitis-d": 200,
+    "https://www.who.int/news-room/fact-sheets/detail/hepatitis-e": 200,
+    "https://www.who.int/news-room/fact-sheets/detail/hiv-aids": 200,
+    "https://www.who.int/news-room/fact-sheets/detail/hypertension": 200,
+    "https://www.who.int/news-room/fact-sheets/detail/malaria": 200,
+    "https://www.who.int/news-room/fact-sheets/detail/tuberculosis": 200,
+    "https://www.who.int/news-room/fact-sheets/detail/typhoid": 200
+  }
+}
