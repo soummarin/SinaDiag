@@ -2,15 +2,18 @@
   "model_version": "RF-v2.0",
   "symptom_count": 132,
   "disease_count": 41,
+  "feature_schema_sha256": "ea4f16af0bcb95e82fd76440845b9e977c7a559a511c678892741eabe45c121d",
   "training_samples": 4920,
   "unique_patterns": 304,
+  "duplicate_rows_removed": 4616,
   "validation_accuracy": 100.0,
   "deduplicated_cv_accuracy": 100.0,
   "macro_precision": 100.0,
   "macro_recall": 100.0,
   "macro_f1": 100.0,
   "testing_csv_accuracy": 97.62,
+  "testing_csv_rows_identical_to_training": 41,
   "deterministic": true,
   "clinical_disclaimer": "Synthetic-benchmark metrics measure separation on Training.csv/Testing.csv patterns only and do NOT constitute clinical diagnostic validation.",
-  "trained_at": "2026-11-27T23:24:50.449351+00:00"
+  "trained_at": "2026-12-04T13:05:01.905921+00:00"
 }

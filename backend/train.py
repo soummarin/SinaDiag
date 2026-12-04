@@ -11,9 +11,11 @@ Outputs (under backend/data/):
   - evaluation_report.json: per-class precision/recall/F1 and confusion matrix summary
 """
 
+import hashlib
 import json
 import os
 import pickle
+import re
 from datetime import datetime, timezone
 
 import numpy as np
@@ -37,6 +39,7 @@ TEST_CSV = os.path.join(DATA_DIR, "Testing.csv")
 MODEL_PATH = os.path.join(DATA_DIR, "model.pkl")
 SYMPTOMS_PATH = os.path.join(DATA_DIR, "symptoms.pkl")
 CLASSES_PATH = os.path.join(DATA_DIR, "classes.pkl")
+SCHEMA_PATH = os.path.join(DATA_DIR, "feature_schema.json")
 METRICS_PATH = os.path.join(DATA_DIR, "metrics.json")
 EVAL_REPORT_PATH = os.path.join(DATA_DIR, "evaluation_report.json")
 
@@ -148,12 +151,17 @@ def main() -> None:
     deterministic = bool(np.allclose(final_clf.predict_proba(X_unique), repro_clf.predict_proba(X_unique)))
     print(f"Prediction determinism check: {deterministic}")
 
-    # 4. External Testing.csv holdout evaluation
+    # 4. External Testing.csv holdout evaluation (explicitly audited for Training.csv overlap)
     holdout_metrics = None
     holdout_confusions = []
+    testing_overlap_rows = 0
     if os.path.exists(TEST_CSV):
         df_test = _load_clean_csv(TEST_CSV)
         if target_col in df_test.columns and all(c in df_test.columns for c in symptom_cols):
+            train_row_set = set(map(tuple, df[symptom_cols + [target_col]].to_numpy()))
+            testing_overlap_rows = int(
+                sum(tuple(r) in train_row_set for r in df_test[symptom_cols + [target_col]].to_numpy())
+            )
             X_holdout = df_test[symptom_cols].values
             y_holdout = df_test[target_col].values
             y_holdout_pred = final_clf.predict(X_holdout)
@@ -164,6 +172,8 @@ def main() -> None:
             holdout_confusions = _extract_confusions(y_holdout, y_holdout_pred, list(final_clf.classes_))
             holdout_metrics = {
                 "samples": int(len(df_test)),
+                "rows_identical_to_training": testing_overlap_rows,
+                "is_contaminated_for_generalization": testing_overlap_rows > 0,
                 "accuracy": round(holdout_acc * 100, 2),
                 "macro_precision": round(holdout_precision * 100, 2),
                 "macro_recall": round(holdout_recall * 100, 2),
@@ -172,11 +182,11 @@ def main() -> None:
                 "per_class": classification_report(y_holdout, y_holdout_pred, output_dict=True, zero_division=0),
             }
             print(
-                f"Testing.csv accuracy ({len(df_test)} samples): {holdout_acc * 100:.2f} % "
-                f"(errors: {len(holdout_confusions)})"
+                f"Testing.csv accuracy ({len(df_test)} samples, {testing_overlap_rows}/{len(df_test)} identical to Training.csv): "
+                f"{holdout_acc * 100:.2f} % (errors: {len(holdout_confusions)})"
             )
 
-    # 5. Serialize artifacts & audit reports
+    # 5. Serialize artifacts, canonical shared schema & audit reports
     with open(MODEL_PATH, "wb") as f:
         pickle.dump(final_clf, f)
     with open(SYMPTOMS_PATH, "wb") as f:
@@ -184,19 +194,50 @@ def main() -> None:
     with open(CLASSES_PATH, "wb") as f:
         pickle.dump(list(final_clf.classes_), f)
 
+    raw_df = pd.read_csv(TRAIN_CSV)
+    raw_labels = sorted(raw_df["prognosis"].astype(str).unique())
+    canonical_labels = list(final_clf.classes_)
+    schema_sha256 = hashlib.sha256(json.dumps(symptom_cols).encode("utf-8")).hexdigest()
+
+    def _col_slug(col: str) -> str:
+        return re.sub(r"_+", "_", str(col).strip().lower().replace(" ", "_"))
+
+    def _display_label(lab: str) -> str:
+        return re.sub(r"\s+", " ", str(lab).strip())
+
+    feature_schema = {
+        "schema_version": "sinadiag-feature-schema-v1.0",
+        "n_features": len(symptom_cols),
+        "n_classes": len(canonical_labels),
+        "feature_columns_in_model_order": symptom_cols,
+        "feature_schema_sha256": schema_sha256,
+        "class_labels_canonical": canonical_labels,
+        "class_labels_verbatim": raw_labels,
+        "class_label_verbatim_to_canonical": {v: v.strip() for v in raw_labels},
+        "class_label_canonical_to_verbatim": {v.strip(): v for v in raw_labels},
+        "class_label_display_map": {v: _display_label(v) for v in raw_labels},
+        "slug_to_column": {_col_slug(c): c for c in symptom_cols},
+        "space_containing_columns": [c for c in symptom_cols if " " in c],
+    }
+    with open(SCHEMA_PATH, "w", encoding="utf-8") as f:
+        json.dump(feature_schema, f, indent=2, ensure_ascii=False)
+
     trained_at = datetime.now(timezone.utc).isoformat()
     metrics = {
         "model_version": "RF-v2.0",
         "symptom_count": len(symptom_cols),
         "disease_count": len(final_clf.classes_),
+        "feature_schema_sha256": schema_sha256,
         "training_samples": int(len(X_raw)),
         "unique_patterns": int(len(X_unique)),
+        "duplicate_rows_removed": int(len(X_raw) - len(X_unique)),
         "validation_accuracy": round(val_acc * 100, 2),
         "deduplicated_cv_accuracy": round(dedup_cv_acc * 100, 2),
         "macro_precision": round(macro_precision * 100, 2),
         "macro_recall": round(macro_recall * 100, 2),
         "macro_f1": round(macro_f1 * 100, 2),
         "testing_csv_accuracy": holdout_metrics["accuracy"] if holdout_metrics else None,
+        "testing_csv_rows_identical_to_training": testing_overlap_rows,
         "deterministic": deterministic,
         "clinical_disclaimer": (
             "Synthetic-benchmark metrics measure separation on Training.csv/Testing.csv patterns only "
@@ -218,6 +259,10 @@ def main() -> None:
             "raw_samples_per_class_max": int(class_counts.max()),
             "unique_patterns_per_class_min": int(unique_class_counts.min()),
             "unique_patterns_per_class_max": int(unique_class_counts.max()),
+            "testing_csv_overlap": {
+                "total_rows": holdout_metrics["samples"] if holdout_metrics else 0,
+                "rows_identical_to_training": testing_overlap_rows,
+            },
         },
         "deduplicated_5fold_cv": {
             "off_diagonal_errors": cv_confusions,
@@ -231,6 +276,7 @@ def main() -> None:
     print(f"\nSaved model             -> {MODEL_PATH}")
     print(f"Saved symptoms          -> {SYMPTOMS_PATH}")
     print(f"Saved classes           -> {CLASSES_PATH}")
+    print(f"Saved feature schema    -> {SCHEMA_PATH}")
     print(f"Saved metrics           -> {METRICS_PATH}")
     print(f"Saved evaluation report -> {EVAL_REPORT_PATH}")
 
