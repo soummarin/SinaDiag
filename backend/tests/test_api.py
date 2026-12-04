@@ -769,3 +769,53 @@ class TestAiNlpRagXai:
         assert "85.4%" in report_text
         assert "8540" not in report_text
         assert "RÉFÉRENTIEL RAG" in report_text
+
+    def test_schema_validation_space_features_and_external_nb_models(self, doc_user):
+        import hashlib
+        import json
+        import pickle
+        from pathlib import Path
+        import main
+
+        repo_root = Path(__file__).resolve().parents[2]
+        schema = json.loads((repo_root / "notebooks" / "shared_feature_schema.json").read_text(encoding="utf-8"))
+        expected_sha = schema["feature_schema_sha256"]
+        canonical_cols = schema["feature_columns_in_model_order"]
+
+        assert hashlib.sha256(json.dumps(canonical_cols).encode("utf-8")).hexdigest() == expected_sha
+        assert main._validate_ml_schema(main.ml_model, main.symptom_cols, main.disease_classes, str(repo_root / "backend" / "data")) == expected_sha
+
+        # Verify NB1 and NB3 exported RF + LabelEncoder artifacts also pass backend schema validation
+        for ext_dir in (repo_root / "notebooks" / "sinadiag_model_v3", repo_root / "notebooks" / "sinadiag_production"):
+            with open(ext_dir / "model.pkl", "rb") as f:
+                ext_model = pickle.load(f)
+            with open(ext_dir / "symptoms.pkl", "rb") as f:
+                ext_syms = pickle.load(f)
+            with open(ext_dir / "classes.pkl", "rb") as f:
+                ext_le = pickle.load(f)
+            ext_cls = [str(c) for c in (ext_le.classes_ if hasattr(ext_le, "classes_") else ext_le)]
+            assert main._validate_ml_schema(ext_model, ext_syms, ext_cls, str(ext_dir)) == expected_sha
+
+        # Reject corrupted renamed symptom columns cleanly
+        bad_cols = list(canonical_cols)
+        bad_cols[bad_cols.index("spotting_ urination")] = "spotting__urination"
+        with pytest.raises(ValueError):
+            main._validate_ml_schema(main.ml_model, bad_cols, main.disease_classes, str(repo_root / "backend" / "data"))
+
+        # Verify /api/ai/extract-symptoms and /api/predict handle space-containing & fluid_overload.1 features
+        r_ext = client.post(
+            "/api/ai/extract-symptoms",
+            json={"text": "Patient avec saignement urinaire, urine malodorante, taches depigmentees et ascite."},
+            headers=doc_user["headers"],
+        )
+        assert r_ext.status_code == 200, r_ext.text
+        detected = set(r_ext.json()["detected_symptoms"])
+        assert {"spotting_ urination", "foul_smell_of urine", "dischromic _patches", "fluid_overload.1"} <= detected
+
+        r_pred = client.post(
+            "/api/predict",
+            json={"symptoms": ["burning_micturition", "spotting_ urination", "foul_smell_of urine", "continuous_feel_of_urine"]},
+            headers=doc_user["headers"],
+        )
+        assert r_pred.status_code == 200, r_pred.text
+        assert r_pred.json()["predictions"][0]["disease"] == "Urinary tract infection"
