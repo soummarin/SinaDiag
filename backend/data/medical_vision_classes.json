@@ -1,0 +1,9 @@
+{
+  "classes": [
+    "NORMAL",
+    "PNEUMONIA"
+  ],
+  "modality": "chest_xray",
+  "architecture": "EfficientNet-B3",
+  "img_size": 224
+}
