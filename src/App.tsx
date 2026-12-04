@@ -39,7 +39,7 @@ const DashboardLayout = () => (
     <SidebarProvider>
       <div className="min-h-screen flex w-full">
         <AppSidebar />
-        <main className="flex-1 p-6 bg-slate-50 dark:bg-slate-800/50 dark:bg-slate-900 transition-colors duration-200">
+        <main className="flex-1 min-w-0 p-4 sm:p-6 bg-slate-50 dark:bg-slate-900 transition-colors duration-200">
           <Suspense fallback={<RouteFallback />}>
             <Outlet />
           </Suspense>

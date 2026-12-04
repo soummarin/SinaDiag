@@ -168,6 +168,7 @@ export interface AiStatusResponse {
   ollama_available: boolean;
   ollama_model: string;
   gemini_available: boolean;
+  gemini_model?: string;
   spacy_available: boolean;
   rag_available?: boolean;
   xai_available?: boolean;
@@ -231,6 +232,7 @@ export interface ModelInfo {
   unique_patterns?: number | null;
   trained_at?: string | null;
   vision_model_ready?: boolean;
+  vision_architecture?: string | null;
   vision_classes?: string[];
   vision_supported_modalities?: string[];
   vision_supported_formats?: string[];
