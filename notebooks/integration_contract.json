@@ -1,0 +1,103 @@
+{
+  "contract_version": "sinadiag-integration-contract-v1.0",
+  "project": "SinaDiag (IASD Engineering Audit & Final Integration)",
+  "feature_schema": {
+    "schema_file": "shared_feature_schema.json",
+    "backend_schema_file": "backend/data/feature_schema.json",
+    "n_features": 132,
+    "feature_schema_sha256": "ea4f16af0bcb95e82fd76440845b9e977c7a559a511c678892741eabe45c121d",
+    "column_normalization_rule": "Drop Unnamed:* columns; strip leading/trailing whitespace (.str.strip()) ONLY; NEVER replace spaces with underscores.",
+    "space_containing_columns_preserved": [
+      "spotting_ urination",
+      "foul_smell_of urine",
+      "dischromic _patches"
+    ],
+    "duplicate_column_handling": {
+      "constant_zero_column": "fluid_overload",
+      "active_signal_column": "fluid_overload.1",
+      "rule": "Retain all 132 columns in exact Training.csv order; NLP phrase extraction maps fluid-overload/ascites concepts to active signal column 'fluid_overload.1'."
+    }
+  },
+  "class_labels": {
+    "n_classes": 41,
+    "canonical_rule": "str.strip() removes trailing whitespace on 'Diabetes ' -> 'Diabetes' and 'Hypertension ' -> 'Hypertension'; preserves internal spacing '(vertigo) Paroymsal  Positional Vertigo'.",
+    "producers_canonical": ["NB1", "NB3", "backend/train.py", "backend/main.py", "backend/ai_engine.py"],
+    "consumer_verbatim_compatibility": "NB4 supports both stripped canonical labels and verbatim CSV labels via ModelAdapter canonical bijection check against shared_feature_schema.json."
+  },
+  "artifacts_and_locations": {
+    "datasets": {
+      "local": ["backend/data/Training.csv", "backend/data/Testing.csv"],
+      "kaggle": "/kaggle/input/**/Training.csv and Testing.csv"
+    },
+    "nb1_symptom_ml": {
+      "notebook": "notebooks/sinadiag_01_symptom_ml.ipynb",
+      "output_dir_local": "notebooks/sinadiag_model_v3/",
+      "output_dir_kaggle": "/kaggle/working/sinadiag_model_v3/",
+      "artifacts": ["model.pkl", "classes.pkl", "symptoms.pkl", "feature_schema.json", "metrics.json"],
+      "model_type": "RandomForestClassifier (n_estimators=500, random_state=42)",
+      "classes_format": "sklearn.preprocessing.LabelEncoder over canonical stripped labels"
+    },
+    "nb2_vision_cnn": {
+      "notebook": "notebooks/sinadiag_02_vision_cnn.ipynb",
+      "backend_artifacts": [
+        "backend/data/medical_vision_model_v1.pth",
+        "backend/data/medical_vision_classes.json"
+      ],
+      "architecture": "EfficientNet-B3",
+      "classes": ["NORMAL", "PNEUMONIA"],
+      "status": "Preserved untouched; already integrated with FastAPI /api/predict_image."
+    },
+    "nb3_production_pipeline": {
+      "notebook": "notebooks/sinadiag_03_production_pipeline.ipynb",
+      "output_dir_local": "notebooks/sinadiag_production/",
+      "output_dir_kaggle": "/kaggle/working/sinadiag_production/",
+      "artifacts": ["model.pkl", "model_xgb.pkl", "classes.pkl", "symptoms.pkl", "feature_schema.json", "metrics.json"],
+      "primary_backend_model": "model.pkl (RandomForestClassifier n_estimators=500)",
+      "calibrated_model": "model_xgb.pkl (CalibratedClassifierCV + Optuna-tuned XGBClassifier)",
+      "classes_format": "sklearn.preprocessing.LabelEncoder over canonical stripped labels"
+    },
+    "nb4_llm_nlp": {
+      "notebook": "notebooks/sinadiag_04_llm_nlp.ipynb",
+      "output_dir_local": "notebooks/sinadiag_nlp_final/",
+      "output_dir_kaggle": "/kaggle/working/sinadiag_nlp_final/",
+      "model_resolution_order": [
+        "1. Explicit env var SINADIAG_RF_PATH (+ optional SINADIAG_LABEL_ENCODER_PATH / SINADIAG_FEATURE_SCHEMA)",
+        "2. Known NB3 production export: sinadiag_production/model.pkl (local or /kaggle/input/**)",
+        "3. Known NB1 export: sinadiag_model_v3/model.pkl (local or /kaggle/input/**)",
+        "4. Backend canonical artifact: ../backend/data/model.pkl",
+        "5. Explicit fallback: train local reference RandomForest on deduplicated Training.csv if no compatible external artifact is present"
+      ],
+      "result_schema_version": "nb4-result-v2",
+      "artifacts": [
+        "disease_kb.index",
+        "disease_kb_metadata.json",
+        "fr_symptom_vocabulary.json",
+        "feature_schema.json",
+        "evaluation_results.json",
+        "ml_evaluation.json",
+        "pipeline_test_results.json",
+        "nlp_config.json",
+        "nb3_integration_contract.json",
+        "model_and_run_metadata.json",
+        "symptom_semantic_descriptions.json",
+        "nlp_evaluation_per_note.csv",
+        "MANIFEST.json"
+      ]
+    },
+    "backend": {
+      "trainer": "backend/train.py",
+      "server": "backend/main.py",
+      "ai_engine": "backend/ai_engine.py",
+      "data_dir": "backend/data/",
+      "artifacts": ["model.pkl", "symptoms.pkl", "classes.pkl", "feature_schema.json", "metrics.json", "evaluation_report.json"]
+    }
+  },
+  "data_leakage_and_evaluation_policy": {
+    "raw_training_rows": 4920,
+    "unique_patterns": 304,
+    "duplicate_rows_removed": 4616,
+    "testing_csv_rows": 42,
+    "testing_csv_rows_identical_to_training": 41,
+    "policy": "Testing.csv (97.62% on 42 rows, 41/42 identical to Training.csv) must NEVER be cited as independent generalization or clinical validation. Report deduplicated 5-fold Stratified CV alongside explicit technical vs clinical validation disclaimers."
+  }
+}
