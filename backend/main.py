@@ -13,6 +13,7 @@ import json
 import logging
 import os
 import pickle
+import re
 import secrets
 import smtplib
 import time
@@ -148,24 +149,77 @@ app.mount("/avatars", StaticFiles(directory=AVATARS_DIR), name="avatars")
 MODEL_PATH = os.path.join(DATA_DIR, "model.pkl")
 SYMPTOMS_PATH = os.path.join(DATA_DIR, "symptoms.pkl")
 CLASSES_PATH = os.path.join(DATA_DIR, "classes.pkl")
+SCHEMA_PATH = os.path.join(DATA_DIR, "feature_schema.json")
 METRICS_PATH = os.path.join(DATA_DIR, "metrics.json")
 
 ml_model: Any = None
 symptom_cols: List[str] = []
 disease_classes: List[str] = []
 model_metrics: Dict[str, Any] = {}
+schema_sha256: Optional[str] = None
+
+
+def _validate_ml_schema(
+    loaded_model: Any,
+    loaded_symptoms: List[str],
+    loaded_classes: List[str],
+    data_dir: str = DATA_DIR,
+) -> Optional[str]:
+    """Verify 132-feature ordering, uniqueness, class bijection, and feature_schema.json SHA-256."""
+    import hashlib
+
+    if not isinstance(loaded_symptoms, list) or not loaded_symptoms:
+        raise ValueError("symptoms.pkl must be a non-empty ordered list.")
+    if len(loaded_symptoms) != len(set(loaded_symptoms)):
+        raise ValueError("Duplicate symptom columns detected in symptoms.pkl.")
+    n_in = getattr(loaded_model, "n_features_in_", None)
+    if n_in is not None and int(n_in) != len(loaded_symptoms):
+        raise ValueError(f"Model n_features_in_={n_in} != len(symptoms.pkl)={len(loaded_symptoms)}.")
+    feat_names_in = getattr(loaded_model, "feature_names_in_", None)
+    if feat_names_in is not None and list(feat_names_in) != loaded_symptoms:
+        raise ValueError("Model feature_names_in_ does not match symptoms.pkl order/names.")
+    raw_model_classes = list(getattr(loaded_model, "classes_", []))
+    if raw_model_classes and all(isinstance(c, (int, np.integer)) for c in raw_model_classes):
+        if not loaded_classes or len(loaded_classes) < max(int(c) for c in raw_model_classes) + 1:
+            raise ValueError("Integer model classes_ require compatible classes.pkl label list/encoder.")
+    elif loaded_classes and set(map(str, raw_model_classes)) != set(map(str, loaded_classes)):
+        raise ValueError("Model classes_ do not match classes.pkl.")
+
+    computed_sha = hashlib.sha256(json.dumps(loaded_symptoms).encode("utf-8")).hexdigest()
+    schema_file = os.path.join(data_dir, "feature_schema.json")
+    if os.path.exists(schema_file):
+        with open(schema_file, "r", encoding="utf-8") as sf:
+            schema_doc = json.load(sf)
+        expected_cols = schema_doc.get("feature_columns_in_model_order")
+        expected_sha = schema_doc.get("feature_schema_sha256")
+        if expected_cols and list(expected_cols) != loaded_symptoms:
+            raise ValueError("symptoms.pkl mismatches feature_schema.json column order/names.")
+        if expected_sha and expected_sha != computed_sha:
+            raise ValueError(f"Feature schema SHA-256 mismatch: {computed_sha} != {expected_sha}.")
+    return computed_sha
 
 
 def _load_ml() -> None:
-    global ml_model, symptom_cols, disease_classes, model_metrics
+    global ml_model, symptom_cols, disease_classes, model_metrics, schema_sha256
     if os.path.exists(MODEL_PATH) and os.path.exists(SYMPTOMS_PATH):
         with open(MODEL_PATH, "rb") as f:
-            ml_model = pickle.load(f)
+            loaded_model = pickle.load(f)
         with open(SYMPTOMS_PATH, "rb") as f:
-            symptom_cols = pickle.load(f)
+            loaded_symptoms = pickle.load(f)
+        loaded_classes: List[str] = []
         if os.path.exists(CLASSES_PATH):
             with open(CLASSES_PATH, "rb") as f:
-                disease_classes = pickle.load(f)
+                raw_cls = pickle.load(f)
+                loaded_classes = (
+                    [str(c) for c in raw_cls.classes_]
+                    if hasattr(raw_cls, "classes_")
+                    else [str(c) for c in raw_cls]
+                )
+        sha = _validate_ml_schema(loaded_model, loaded_symptoms, loaded_classes, DATA_DIR)
+        ml_model = loaded_model
+        symptom_cols = loaded_symptoms
+        disease_classes = loaded_classes or [str(c) for c in getattr(loaded_model, "classes_", [])]
+        schema_sha256 = sha
         if os.path.exists(METRICS_PATH):
             try:
                 with open(METRICS_PATH, "r", encoding="utf-8") as f:
@@ -173,9 +227,10 @@ def _load_ml() -> None:
             except Exception:
                 model_metrics = {}
         logger.info(
-            "ML model loaded: %d symptoms, %d diseases",
+            "ML model loaded: %d symptoms, %d diseases (schema_sha256=%s)",
             len(symptom_cols),
             len(disease_classes),
+            (schema_sha256 or "")[:12],
         )
     else:
         logger.warning("ML model artifacts not found in %s. Run train.py first.", DATA_DIR)
@@ -2177,7 +2232,7 @@ async def get_stats(
 # ─── ML Symptoms, Model Info & Prediction Endpoints ───────────────────────────
 
 def _format_symptom(raw: str) -> str:
-    return raw.replace("_", " ").strip().capitalize()
+    return re.sub(r"\s+", " ", raw.replace("_", " ")).strip().capitalize()
 
 
 def _categorize_symptom(raw: str) -> str:
@@ -2199,6 +2254,9 @@ def _categorize_symptom(raw: str) -> str:
     return "Général"
 
 
+_vision_model_cache: Dict[str, Any] = {}
+
+
 def _find_vision_artifacts() -> tuple[Optional[str], Optional[str]]:
     for base in (DATA_DIR, BASE_DIR):
         weights = os.path.join(base, "medical_vision_model_v1.pth")
@@ -2208,18 +2266,109 @@ def _find_vision_artifacts() -> tuple[Optional[str], Optional[str]]:
     return None, None
 
 
+def _parse_vision_metadata(classes_path: str) -> Dict[str, Any]:
+    """Read medical_vision_classes.json supporting both list and dict schemas."""
+    try:
+        with open(classes_path, "r", encoding="utf-8") as f:
+            loaded = json.load(f)
+        if isinstance(loaded, list):
+            return {"classes": [str(c) for c in loaded], "architecture": "ResNet-18", "img_size": 224}
+        if isinstance(loaded, dict):
+            raw_classes = loaded.get("classes", [])
+            return {
+                "classes": [str(c) for c in raw_classes] if isinstance(raw_classes, list) else [],
+                "architecture": str(loaded.get("architecture", "EfficientNet-B3")),
+                "img_size": int(loaded.get("img_size", 224)),
+                "modality": loaded.get("modality"),
+            }
+    except Exception:
+        pass
+    return {"classes": [], "architecture": "Unknown", "img_size": 224}
+
+
+def _load_cached_vision_model(weights_path: str, classes_path: str):
+    """Load and cache PyTorch vision model (EfficientNet-B3, ResNet-50, or ResNet-18)."""
+    mtime = os.path.getmtime(weights_path)
+    cached = _vision_model_cache.get(weights_path)
+    if cached and cached.get("mtime") == mtime:
+        return cached
+
+    import torch
+    import torch.nn as nn
+    from torchvision import models
+
+    meta = _parse_vision_metadata(classes_path)
+    ckpt = torch.load(weights_path, map_location="cpu", weights_only=False)
+
+    if isinstance(ckpt, dict) and "model_state_dict" in ckpt:
+        state_dict = ckpt["model_state_dict"]
+        class_names = [str(c) for c in ckpt.get("class_names", meta["classes"])]
+        arch = str(ckpt.get("architecture", meta["architecture"]))
+        img_size = int(ckpt.get("img_size", meta["img_size"]))
+    else:
+        state_dict = ckpt
+        class_names = meta["classes"]
+        arch = meta["architecture"]
+        img_size = meta["img_size"]
+
+    n_classes = len(class_names)
+    arch_norm = arch.lower().replace("-", "").replace("_", "")
+
+    if "efficientnet" in arch_norm:
+        import timm
+
+        backbone = timm.create_model("efficientnet_b3", pretrained=False, num_classes=0, global_pool="")
+        head = nn.Sequential(
+            nn.AdaptiveAvgPool2d(1),
+            nn.Flatten(),
+            nn.Dropout(p=0.4),
+            nn.Linear(backbone.num_features, 256),
+            nn.BatchNorm1d(256),
+            nn.ReLU(),
+            nn.Dropout(p=0.3),
+            nn.Linear(256, n_classes),
+        )
+        model = nn.Sequential(backbone, head)
+        model_version = f"SinaDiag-Vision-{arch}-v1"
+    elif "resnet50" in arch_norm:
+        model = models.resnet50(weights=None)
+        model.fc = nn.Sequential(
+            nn.Dropout(p=0.4),
+            nn.Linear(model.fc.in_features, 256),
+            nn.BatchNorm1d(256),
+            nn.ReLU(),
+            nn.Dropout(p=0.3),
+            nn.Linear(256, n_classes),
+        )
+        model_version = "SinaDiag-Vision-ResNet50-v1"
+    else:
+        model = models.resnet18(weights=None)
+        model.fc = nn.Linear(model.fc.in_features, n_classes)
+        model_version = "SinaDiag-Vision-ResNet18-v1"
+
+    model.load_state_dict(state_dict, strict=True)
+    model.eval()
+
+    entry = {
+        "mtime": mtime,
+        "model": model,
+        "class_names": class_names,
+        "img_size": img_size,
+        "model_version": model_version,
+    }
+    _vision_model_cache[weights_path] = entry
+    return entry
+
+
 @app.get("/api/model/info")
 async def get_model_info():
     vision_weights, vision_classes_path = _find_vision_artifacts()
     vision_classes: List[str] = []
+    vision_arch: Optional[str] = None
     if vision_classes_path:
-        try:
-            with open(vision_classes_path, "r", encoding="utf-8") as f:
-                loaded = json.load(f)
-                if isinstance(loaded, list):
-                    vision_classes = [str(c) for c in loaded]
-        except Exception:
-            vision_classes = []
+        v_meta = _parse_vision_metadata(vision_classes_path)
+        vision_classes = v_meta["classes"]
+        vision_arch = v_meta.get("architecture")
 
     return {
         "ml_ready": ml_model is not None,
@@ -2235,6 +2384,7 @@ async def get_model_info():
         "unique_patterns": model_metrics.get("unique_patterns"),
         "trained_at": model_metrics.get("trained_at"),
         "vision_model_ready": bool(vision_weights and vision_classes_path),
+        "vision_architecture": vision_arch,
         "vision_classes": vision_classes,
         "vision_supported_modalities": [
             "Radiographie thoracique",
@@ -2286,8 +2436,25 @@ async def predict_disease(
             detail="Aucun symptôme reconnu fourni pour la prédiction.",
         )
 
-    proba = ml_model.predict_proba([input_vec])[0]
-    classes = ml_model.classes_
+    if getattr(ml_model, "n_features_in_", len(symptom_cols)) != len(symptom_cols):
+        raise HTTPException(
+            status_code=500,
+            detail="Incohérence de schéma entre model.pkl et symptoms.pkl.",
+        )
+
+    if hasattr(ml_model, "feature_names_in_"):
+        import pandas as pd
+
+        model_input: Any = pd.DataFrame([input_vec], columns=symptom_cols)
+    else:
+        model_input = [input_vec]
+
+    proba = ml_model.predict_proba(model_input)[0]
+    raw_classes = list(ml_model.classes_)
+    if raw_classes and all(isinstance(c, (int, np.integer)) for c in raw_classes) and disease_classes:
+        classes = [disease_classes[int(c)] for c in raw_classes]
+    else:
+        classes = [str(c) for c in raw_classes]
     top_indices = np.argsort(proba)[::-1][:5]
 
     results = []
@@ -2359,42 +2526,46 @@ async def predict_image(
             import io
             import torch
             from PIL import Image
-            from torchvision import models, transforms
-
-            with open(vision_classes_path, "r", encoding="utf-8") as f:
-                class_names = json.load(f)
+            from torchvision import transforms
 
             def _infer():
+                loaded = _load_cached_vision_model(vision_weights, vision_classes_path)
+                img_size = loaded["img_size"]
+                class_names = loaded["class_names"]
+                model = loaded["model"]
+
                 img = Image.open(io.BytesIO(contents)).convert("RGB")
                 tf = transforms.Compose([
-                    transforms.Resize((224, 224)),
+                    transforms.Resize((img_size, img_size)),
                     transforms.ToTensor(),
                     transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
                 ])
                 tensor = tf(img).unsqueeze(0)
-                model = models.resnet18(weights=None)
-                model.fc = torch.nn.Linear(model.fc.in_features, len(class_names))
-                model.load_state_dict(torch.load(vision_weights, map_location="cpu"))
-                model.eval()
                 with torch.no_grad():
                     probs = torch.softmax(model(tensor)[0], dim=0).numpy()
                 top_idx = probs.argsort()[::-1][:3]
-                return [
+                preds_out = [
                     {"disease": class_names[i], "confidence": round(float(probs[i]) * 100, 1), "icd10": "N/A"}
                     for i in top_idx
                 ]
+                return preds_out, loaded["model_version"]
 
-            preds = await run_in_threadpool(_infer)
+            preds, model_version = await run_in_threadpool(_infer)
             return {
                 "predictions": preds,
-                "model_version": "SinaDiag-Vision-ResNet18-v1",
+                "model_version": model_version,
                 "is_simulated": False,
                 "model_available": True,
-                "image_info": {"format": img_format, "size_bytes": len(contents)},
+                "image_info": {
+                    "filename": file.filename or "upload",
+                    "format": img_format,
+                    "size_bytes": len(contents),
+                    "symptoms_context": symptoms or "",
+                },
                 "disclaimer": "Outil d'aide à la décision visuelle. Le diagnostic final reste sous la responsabilité du médecin.",
             }
         except ImportError:
-            logger.info("PyTorch/Pillow not installed; falling back to vision unavailability notice.")
+            logger.info("PyTorch/Pillow/timm not installed; falling back to vision unavailability notice.")
         except Exception as exc:
             logger.error("Vision inference error: %s", exc)
 
@@ -2520,11 +2691,12 @@ async def ai_status(current_user: Dict[str, Any] = Depends(get_current_user)):
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
     gemini_ok = bool(gemini_key and len(gemini_key) > 10)
     ollama_model = os.getenv("OLLAMA_MODEL", "mistral")
+    gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
 
     provider = (
         f"Ollama ({ollama_model})"
         if ollama_ok
-        else "Gemini 1.5 Flash"
+        else f"Gemini ({gemini_model})"
         if gemini_ok
         else "RAG Clinique + XAI + RF"
     )
@@ -2533,6 +2705,7 @@ async def ai_status(current_user: Dict[str, Any] = Depends(get_current_user)):
         "ollama_available": ollama_ok,
         "ollama_model": ollama_model,
         "gemini_available": gemini_ok,
+        "gemini_model": gemini_model,
         "spacy_available": spacy_ok,
         "rag_available": True,
         "xai_available": ml_model is not None,

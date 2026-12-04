@@ -12,8 +12,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY main.py database.py security.py train.py train_vision.py create_admin.py ./
-COPY data/Training.csv data/Testing.csv data/model.pkl data/symptoms.pkl data/classes.pkl data/metrics.json ./data/
+COPY main.py database.py security.py ai_engine.py train.py train_vision.py create_admin.py ./
+COPY data/Training.csv data/Testing.csv data/model.pkl data/symptoms.pkl data/classes.pkl data/feature_schema.json data/metrics.json data/evaluation_report.json ./data/
 
 RUN addgroup --system sinadiag && adduser --system --ingroup sinadiag sinadiag \
     && mkdir -p /app/data/avatars /app/data/backups /app/data/dataset/radios \
