@@ -205,8 +205,8 @@ FR_SYMPTOM_MAP: Dict[str, str] = {
     "ballonnements": "passage_of_gases",
     "gonflement de l estomac": "swelling_of_stomach",
     "distension abdominale": "distention_of_abdomen",
-    "ascite": "fluid_overload",
-    "surcharge hydrique": "fluid_overload",
+    "ascite": "fluid_overload.1",
+    "surcharge hydrique": "fluid_overload.1",
     "hemorragie gastrique": "stomach_bleeding",
     "douleur a la defecation": "pain_during_bowel_movements",
     "douleur anale": "pain_in_anal_region",
@@ -802,7 +802,13 @@ def explain_rf_prediction(
     for row_i, sym_idx in enumerate(active_indices):
         cf_batch[row_i, sym_idx] = 0
 
-    cf_probas = ml_model.predict_proba(cf_batch)[:, top_class_idx]
+    if hasattr(ml_model, "feature_names_in_"):
+        import pandas as pd
+
+        cf_input = pd.DataFrame(cf_batch, columns=symptom_cols)
+    else:
+        cf_input = cf_batch
+    cf_probas = ml_model.predict_proba(cf_input)[:, top_class_idx]
 
     explanations: List[Dict[str, Any]] = []
     for row_i, sym_idx in enumerate(active_indices):
@@ -855,16 +861,14 @@ async def _call_gemini(prompt: str) -> str:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise ValueError("GEMINI_API_KEY not configured")
-    url = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-1.5-flash:generateContent?key={api_key}"
-    )
+    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     payload = {
         "contents": [{"parts": [{"text": f"{SYSTEM_PROMPT_FR}\n\nMédecin : {prompt}"}]}],
         "generationConfig": {"temperature": 0.25, "maxOutputTokens": 300},
     }
     async with httpx.AsyncClient(timeout=15.0) as client:
-        resp = await client.post(url, json=payload)
+        resp = await client.post(url, headers={"x-goog-api-key": api_key}, json=payload)
         resp.raise_for_status()
         return resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
 
