@@ -244,20 +244,21 @@ export default function Scanner() {
   };
 
   const visionReady = Boolean(modelInfo?.vision_model_ready);
+  const visionArch = modelInfo?.vision_architecture || "EfficientNet-B3 / PyTorch CNN";
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto animate-fade-in">
+    <div className="space-y-6 max-w-6xl mx-auto min-w-0 animate-fade-in">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <SidebarTrigger />
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-              <Scan className="w-7 h-7 text-medical-600" aria-hidden="true" />
-              Scanner Médical IA
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
+        <div className="flex items-start sm:items-center gap-3 min-w-0">
+          <SidebarTrigger className="shrink-0 mt-1 sm:mt-0" />
+          <div className="min-w-0">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+              <Scan className="w-6 h-6 sm:w-7 sm:h-7 text-medical-600 shrink-0" aria-hidden="true" />
+              <span className="break-words">Scanner Médical IA</span>
             </h1>
-            <p className="text-slate-500 dark:text-slate-400 mt-1">
-              Analyse d'imagerie médicale par réseau de neurones convolutif (ResNet-18) et collecte de dataset.
+            <p className="text-slate-500 dark:text-slate-400 mt-1 text-sm sm:text-base break-words">
+              Analyse d'imagerie médicale par réseau de neurones convolutif ({visionReady ? visionArch : "PyTorch CNN"}) et collecte de dataset.
             </p>
           </div>
         </div>
@@ -310,7 +311,7 @@ export default function Scanner() {
             <div className="space-y-1">
               <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                 {visionReady
-                  ? "Pipeline d'inférence visuelle ResNet-18 actif"
+                  ? `Pipeline d'inférence visuelle ${visionArch} actif`
                   : "Aucun poids entraîné (medical_vision_model_v1.pth) déployé"}
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -341,9 +342,9 @@ export default function Scanner() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2 min-w-0">
         {/* Upload & Analysis Form */}
-        <Card className="border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <Card className="min-w-0 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <CardHeader>
             <CardTitle>Importer une image médicale</CardTitle>
             <CardDescription>
@@ -366,7 +367,7 @@ export default function Scanner() {
                   required
                   aria-describedby={fileError ? "scanner-file-error" : undefined}
                   aria-invalid={fileError ? "true" : undefined}
-                  className="cursor-pointer bg-slate-50 dark:bg-slate-800"
+                  className="cursor-pointer w-full min-w-0 max-w-full bg-slate-50 dark:bg-slate-800"
                 />
                 {fileError && (
                   <p id="scanner-file-error" role="alert" className="text-sm text-red-600 dark:text-red-400">
@@ -382,10 +383,10 @@ export default function Scanner() {
                     alt={`Aperçu de ${selectedFile.name}`}
                     className="w-full max-h-72 object-contain mx-auto"
                   />
-                  <div className="flex items-center justify-between px-3 py-2 bg-white/90 dark:bg-slate-900/90 border-t border-slate-200 dark:border-slate-800 text-xs">
-                    <span className="flex items-center gap-1.5 font-medium truncate">
+                  <div className="flex items-center justify-between gap-2 px-3 py-2 bg-white/90 dark:bg-slate-900/90 border-t border-slate-200 dark:border-slate-800 text-xs min-w-0">
+                    <span className="flex items-center gap-1.5 font-medium min-w-0 flex-1">
                       <FileImage className="w-4 h-4 text-medical-600 shrink-0" aria-hidden="true" />
-                      {selectedFile.name} ({(selectedFile.size / 1024).toFixed(1)} Ko)
+                      <span className="truncate">{selectedFile.name} ({(selectedFile.size / 1024).toFixed(1)} Ko)</span>
                     </span>
                     <Button
                       type="button"
@@ -438,7 +439,7 @@ export default function Scanner() {
               <Button
                 type="submit"
                 disabled={!selectedFile || isAnalyzing}
-                className="w-full bg-medical-600 hover:bg-medical-700 text-white"
+                className="w-full h-auto min-h-10 py-2.5 whitespace-normal text-center bg-medical-600 hover:bg-medical-700 text-white"
               >
                 {isAnalyzing ? (
                   <>
@@ -457,11 +458,11 @@ export default function Scanner() {
         </Card>
 
         {/* Results & Dataset Contribution */}
-        <div className="space-y-6">
-          <Card className="border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <div className="min-w-0 space-y-6">
+          <Card className="min-w-0 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
             <CardHeader>
               <CardTitle>Résultat de l'analyse</CardTitle>
-              <CardDescription>
+              <CardDescription className="break-words">
                 Sortie directe de l'API `/api/predict_image`. Aucune prédiction simulée n'est générée.
               </CardDescription>
             </CardHeader>
@@ -524,13 +525,13 @@ export default function Scanner() {
           </Card>
 
           {/* Dataset Contribution */}
-          <Card className="border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <Card className="min-w-0 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg">
-                <Database className="w-5 h-5 text-medical-600" aria-hidden="true" />
+                <Database className="w-5 h-5 text-medical-600 shrink-0" aria-hidden="true" />
                 Contribuer au dataset médical
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="break-words">
                 Enregistrez une image annotée dans le répertoire d'entraînement (`POST /api/dataset/upload`) pour
                 entraîner `train_vision.py`.
               </CardDescription>
@@ -572,7 +573,7 @@ export default function Scanner() {
                   type="submit"
                   variant="outline"
                   disabled={!selectedFile || !datasetLabel.trim() || isUploadingDataset}
-                  className="w-full"
+                  className="w-full h-auto min-h-10 py-2.5 whitespace-normal text-center"
                 >
                   {isUploadingDataset ? (
                     <>
