@@ -41,21 +41,23 @@ interface Message {
   content: string;
   timestamp: Date;
   symptoms?: string[];
+  semanticMatches?: Array<{ symptom: string; similarity: number }>;
   predictions?: PredictionResult[];
   explanations?: SymptomExplanation[];
   ragContext?: RagClinicalContext | null;
+  provider?: string;
   report?: string;
   loading?: boolean;
   error?: boolean;
 }
 
 const QUICK_PROMPTS = [
-  { label: "🤒 Fièvre + toux", text: "Patient avec fièvre élevée, toux persistante et fatigue depuis 3 jours." },
-  { label: "🫁 Douleur thoracique", text: "Douleur thoracique, essoufflement et palpitations rapides." },
-  { label: "🤢 Troubles digestifs", text: "Nausées, vomissements, douleurs abdominales et perte d'appétit." },
-  { label: "🧠 Neurologique", text: "Maux de tête sévères, vertiges, vision floue et raideur de la nuque." },
-  { label: "🩺 Peau", text: "Démangeaisons intenses, éruption cutanée et éruptions nodulaires sur la peau." },
-  { label: "💉 Diabète ?", text: "Faim excessive, polyurie, fatigue chronique, vision floue et perte de poids." },
+  { label: "Fièvre & toux", text: "Patient avec fièvre élevée, toux persistante et fatigue depuis 3 jours." },
+  { label: "Douleur thoracique", text: "Douleur thoracique, essoufflement et palpitations rapides." },
+  { label: "Troubles digestifs", text: "Nausées, vomissements, douleurs abdominales et perte d'appétit." },
+  { label: "Signes neurologiques", text: "Maux de tête sévères, vertiges, vision floue et raideur de la nuque." },
+  { label: "Dermatologie", text: "Démangeaisons intenses, éruption cutanée et éruptions nodulaires sur la peau." },
+  { label: "Profil métabolique", text: "Faim excessive, polyurie, fatigue chronique, vision floue et perte de poids." },
 ];
 
 function normalizeConfidencePct(value: number): number {
@@ -128,9 +130,9 @@ function MessageBubble({
         {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
       </div>
 
-      <div className={`group max-w-[80%] ${isUser ? "items-end" : "items-start"} flex flex-col gap-1`}>
+      <div className={`group min-w-0 flex-1 max-w-[calc(100%-3rem)] sm:max-w-[80%] ${isUser ? "items-end" : "items-start"} flex flex-col gap-1`}>
         <div
-          className={`rounded-2xl px-4 py-3 shadow-sm ${
+          className={`max-w-full break-words rounded-2xl px-4 py-3 shadow-sm ${
             isUser
               ? "bg-medical-600 text-white rounded-tr-sm"
               : msg.error
@@ -163,13 +165,27 @@ function MessageBubble({
                       </Badge>
                     ))}
                   </div>
+                  {msg.semanticMatches && msg.semanticMatches.length > 0 && (
+                    <div className="mt-2 pt-2 border-t border-dashed border-slate-200 dark:border-slate-700">
+                      <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
+                        Correspondances sémantiques TF-IDF (score cosinus)
+                      </p>
+                      <div className="flex flex-wrap gap-1">
+                        {msg.semanticMatches.map((m) => (
+                          <Badge key={m.symptom} variant="outline" className="text-[11px] font-mono">
+                            {m.symptom.replace(/_/g, " ")} ({m.similarity.toFixed(2)})
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
 
               {msg.predictions && msg.predictions.length > 0 && (
                 <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-600">
                   <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wide">
-                    Hypothèses diagnostiques (Random Forest)
+                    Hypothèses diagnostiques (Random Forest · vote non calibré)
                   </p>
                   {msg.predictions.slice(0, 5).map((p) => (
                     <ConfidenceBar
@@ -270,12 +286,21 @@ function MessageBubble({
         </div>
 
         <div
-          className={`flex items-center gap-2 transition-opacity ${
+          className={`flex flex-wrap items-center gap-2 max-w-full transition-opacity ${
             isUser ? "flex-row-reverse" : ""
           } ${isCopied ? "opacity-100" : "opacity-60 group-hover:opacity-100"}`}
         >
           <span className="text-xs text-slate-400">
             {msg.timestamp.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}
+            {!msg.loading && !isUser && msg.provider
+              ? ` · ${
+                  msg.provider === "rag_clinical_kb"
+                    ? "Fallback RAG déterministe (sans LLM)"
+                    : msg.provider === "gemini"
+                      ? "Gemini Flash"
+                      : `Ollama (${msg.provider})`
+                }`
+              : ""}
           </span>
           {!msg.loading && !isUser && (
             <button
@@ -402,6 +427,7 @@ export default function Assistant() {
         let predictions: PredictionResult[] = [];
         let explanations: SymptomExplanation[] = [];
         let ragContext: RagClinicalContext | null = null;
+        let providerUsed: string | undefined;
 
         if (extract.symptom_count === 0) {
           const chatResp = await apiFetch<AiChatResponse>("/api/ai/chat", {
@@ -410,6 +436,7 @@ export default function Assistant() {
             ...authOpt,
           });
           replyContent = chatResp.reply;
+          providerUsed = chatResp.provider;
           if (chatResp.rag_references && chatResp.rag_references.length > 0) {
             ragContext = chatResp.rag_references[0];
           }
@@ -428,7 +455,7 @@ export default function Assistant() {
 
           replyContent =
             `Extraction NLP (${extract.method}) : ${extract.symptom_count} symptôme(s) identifié(s).\n\n` +
-            `Hypothèse principale : ${top1?.disease} (${topPct}% de confiance).`;
+            `Hypothèse principale : ${top1?.disease} (${topPct}% — vote Random Forest).`;
 
           try {
             const commentary = await apiFetch<AiChatResponse>("/api/ai/chat", {
@@ -441,6 +468,7 @@ export default function Assistant() {
               },
               ...authOpt,
             });
+            providerUsed = commentary.provider;
             replyContent += `\n\n${commentary.reply}`;
           } catch {
             // Commentaire LLM optionnel — le diagnostic ML + RAG reste complet
@@ -454,9 +482,11 @@ export default function Assistant() {
                   ...m,
                   content: replyContent,
                   symptoms: extract.detected_symptoms,
+                  semanticMatches: extract.semantic_matches,
                   predictions,
                   explanations,
                   ragContext,
+                  provider: providerUsed,
                   loading: false,
                 }
               : m
@@ -491,15 +521,15 @@ export default function Assistant() {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-4rem)] max-w-4xl mx-auto gap-4">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-3">
-          <SidebarTrigger />
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-md">
+    <div className="flex flex-col h-[calc(100vh-4rem)] max-w-4xl w-full min-w-0 mx-auto gap-4">
+      <div className="flex items-center justify-between gap-2 min-w-0">
+        <div className="flex items-center gap-3 min-w-0">
+          <SidebarTrigger className="shrink-0" />
+          <div className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-md">
             <Sparkles className="w-5 h-5 text-white" />
           </div>
-          <div>
-            <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">
+          <div className="min-w-0">
+            <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100 truncate">
               Assistant IA Médical
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -548,15 +578,15 @@ export default function Assistant() {
             {aiStatus.ollama_available
               ? `Ollama (${aiStatus.ollama_model})`
               : aiStatus.gemini_available
-                ? "Gemini 1.5 Flash"
-                : "RAG Clinique local"}
+                ? `Gemini (${aiStatus.gemini_model || "2.5-flash"})`
+                : "RAG Clinique local (fallback sans LLM)"}
           </Badge>
         </div>
       )}
 
-      <Card className="flex-1 overflow-hidden border-slate-200 dark:border-slate-700 shadow-sm">
-        <ScrollArea className="h-full">
-          <div className="p-4 space-y-1">
+      <Card className="flex-1 min-w-0 overflow-hidden border-slate-200 dark:border-slate-700 shadow-sm">
+        <ScrollArea className="h-full w-full [&_[data-radix-scroll-area-viewport]>div]:!block">
+          <div className="p-3 sm:p-4 space-y-1 max-w-full">
             {messages.map((msg) => (
               <MessageBubble
                 key={msg.id}
@@ -588,21 +618,21 @@ export default function Assistant() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="flex gap-2">
+      <form onSubmit={handleSubmit} className="flex gap-2 min-w-0">
         <Input
           ref={inputRef}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Décrivez les symptômes du patient en français ou en anglais…"
           disabled={isLoading}
-          className="flex-1 h-12 rounded-xl border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-sm"
+          className="flex-1 min-w-0 h-12 rounded-xl border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-sm"
           autoComplete="off"
         />
         <Button
           type="submit"
           disabled={isLoading || !input.trim()}
           aria-label="Envoyer"
-          className="h-12 px-5 rounded-xl bg-medical-600 hover:bg-medical-700"
+          className="h-12 px-5 rounded-xl bg-medical-600 hover:bg-medical-700 shrink-0"
         >
           {isLoading ? (
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -613,7 +643,7 @@ export default function Assistant() {
       </form>
 
       <p className="text-center text-xs text-slate-400 dark:text-slate-500">
-        ⚕️ Outil d'aide à la décision clinique uniquement — ne remplace pas l'examen médical
+        Outil expérimental d'aide à la décision clinique uniquement — ne remplace pas l'examen médical.
       </p>
     </div>
   );
